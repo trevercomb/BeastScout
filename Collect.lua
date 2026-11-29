@@ -738,6 +738,9 @@ function ns.StartCollecting(frame)
     pcall(frame.RegisterEvent, frame, "ZONE_CHANGED_NEW_AREA")
     -- Vendors' food, for find food (Food.lua).
     pcall(frame.RegisterEvent, frame, "MERCHANT_SHOW")
+    -- Bag food: learn its kind from the pet you have out (Food.lua).
+    pcall(frame.RegisterEvent, frame, "BAG_UPDATE_DELAYED")
+    C_Timer.After(6, function() pcall(ns.LearnBagFood) end)
     C_Timer.After(10, function() pcall(ns.AnnounceZoneUpgrades) end)
     -- Beast Training window events (Classic names); unknown ones are skipped.
     for _, event in ipairs({ "CRAFT_SHOW", "CRAFT_UPDATE", "TRAINER_SHOW", "TRAINER_UPDATE" }) do
@@ -938,7 +941,10 @@ function ns.OnCollectEvent(event, ...)
         C_Timer.After(1.5, function()
             pcall(ns.MeasurePet)
             pcall(ns.RememberPet)
+            pcall(ns.LearnBagFood)
         end)
+    elseif event == "BAG_UPDATE_DELAYED" then
+        pcall(ns.LearnBagFood)
     elseif event == "PET_BAR_UPDATE" or event == "SPELLS_CHANGED" then
         ns.RecheckPet(1)
     elseif event == "MERCHANT_SHOW" then

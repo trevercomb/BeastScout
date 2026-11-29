@@ -1454,6 +1454,71 @@ check("a vendor that stopped selling food is forgotten", BeastScoutDB.vendors[12
 GetMerchantNumItems, GetMerchantItemID, GetMerchantItemInfo, units.npc, BeastScoutDB.vendors = nil, nil, nil, nil, nil
 C_Map, UiMapPoint = nil, nil
 
+-- Diet food in your bags: learned from your pets, shown in green on wild beasts.
+do
+    local GREEN = "|cff40ff40"
+    local bag = { 117, 159, 4592, 2589, 117 } -- jerky, water, fish, cloth, jerky again
+    local names = { [117] = "Tough Jerky", [159] = "Refreshing Spring Water", [4592] = "Longjaw Mud Snapper" }
+    C_Container = {
+        GetContainerNumSlots = function(b) return b == 0 and #bag or 0 end,
+        GetContainerItemID = function(b, s) return b == 0 and bag[s] or nil end,
+    }
+    C_Item.GetItemNameByID = function(id) return names[id] end
+    local diet = { "Meat", "Fish" }
+    C_PetInfo.GetPetFoodTypes = function() return diet end
+    edible = { [117] = true, [4592] = true }
+    BeastScoutDB.foodKinds = nil
+    local function beast(name, family, id)
+        units.mouseover = { name = name, family = family, level = 10, guid = "Creature-0-1-2-3-" .. id .. "-0000ABCD" }
+        resetTooltip("mouseover")
+        hooked(tooltip)
+        return tooltipText()
+    end
+    text = beast("Prowler", "Wolf", 118)
+    check("diet food: nothing learned, nothing claimed", text:find("Diet: Meat|r", 1, true)
+        and not text:find("Food in your bags", 1, true), text)
+    text = beast("Wild Cat", "Cat", 990301)
+    check("diet food: a summoned cat answers for wild cats", text:find("Food in your bags: " .. GREEN
+        .. "Longjaw Mud Snapper, Tough Jerky|r", 1, true) and not text:find("Water", 1, true), text)
+    check("diet food: no kind known, no green word", not text:find(GREEN .. "Meat", 1, true), text)
+
+    ns.LearnBagFood()
+    local fk = BeastScoutDB.foodKinds
+    check("learned: the cat ate jerky and fish", fk[117].yes.Meat and fk[117].yes.Fish and fk[4592].yes.Fish)
+    check("learned: water refused, cloth skipped", fk[159].no.Meat and not fk[159].yes and fk[2589] == nil)
+    text = beast("Prowler", "Wolf", 118)
+    check("diet food: Meat-or-Fish jerky isn't claimed for a wolf", not text:find("Food in your bags", 1, true), text)
+
+    -- A wolf out (Meat only) pins the jerky to Meat and the fish to Fish.
+    units.pet = { name = "Fang", family = "Wolf", level = 12, guid = "Pet-0-1-2-3-118-FANG" }
+    diet, edible = { "Meat" }, { [117] = true }
+    ns.OnCollectEvent("BAG_UPDATE_DELAYED")
+    check("learned: jerky is Meat, the fish is Fish", fk[117].yes.Meat and not fk[117].yes.Fish
+        and fk[4592].no.Meat and fk[4592].yes.Fish)
+    units.pet = nil
+    text = beast("Prowler", "Wolf", 118)
+    check("diet food: Meat green for a wolf, with the jerky", text:find("Diet: " .. GREEN .. "Meat|r", 1, true)
+        and text:find("Food in your bags: " .. GREEN .. "Tough Jerky|r", 1, true) and not text:find("Snapper", 1, true), text)
+    text = beast("Loch Crocolisk", "Crocolisk", 1693)
+    check("diet food: both kinds green for a crocolisk", text:find(GREEN .. "Meat|r", 1, true)
+        and text:find(GREEN .. "Fish|r", 1, true) and text:find("Longjaw Mud Snapper, Tough Jerky", 1, true), text)
+    text = beast("Mistvale Gorilla", "Gorilla", 1108)
+    check("diet food: nothing for a gorilla", text:find("Diet: Fungus, Fruit|r", 1, true)
+        and not text:find("Food in your bags", 1, true), text)
+    -- Answers that don't fit (a cat refusing Meat jerky) start the item over.
+    units.pet = { name = "Shal'ma", family = "Cat", level = 11, guid = "Pet-0-1-2-3-165189-SHAL" }
+    diet, edible = { "Meat", "Fish" }, { [4592] = true }
+    ns.LearnBagFood()
+    check("conflicting answers start over", fk[117].yes == nil and fk[117].no.Meat)
+    bag = {}
+    for i = 1, 5 do bag[i] = 6000 + i; names[6000 + i] = "Food " .. i; edible[6000 + i] = true end
+    text = beast("Wild Cat", "Cat", 990301)
+    check("diet food: a long list is cut to three and a count", text:find("Food 1, Food 2, Food 3|r", 1, true)
+        and text:find("and 2 more", 1, true), text)
+    C_Container, BeastScoutDB.foodKinds, units.mouseover, C_Item.GetItemNameByID = nil, nil, nil, nil
+    edible = { [117] = true }
+end
+
 local foods = ns.PetFoodTypes()
 check("food types listed", foods[1] == "Fish" and foods[2] == "Meat")
 C_PetInfo.GetPetFoodTypes = function() return "Bread" end

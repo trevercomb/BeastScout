@@ -80,6 +80,118 @@ function ns.HookFoodTooltip()
     end
 end
 
+-- Diet food in your bags -------------------------------------------------------
+-- The client can't say what kind of food an item is (Meat, Fish...), only
+-- whether the pet you have out eats it. So BeastScout learns it from your
+-- pets: each food in your bags remembers the diets of pets that ate it (its
+-- kind is in every one) and of pets that wouldn't (it's in none).
+-- BeastScoutDB.foodKinds[itemID] = { yes = { Meat=true, Fish=true }, no = { Bread=true } }.
+-- Only food some pet has eaten counts, so water never passes for food.
+
+local function BagItems()
+    local c = C_Container or {}
+    local slots = c.GetContainerNumSlots or GetContainerNumSlots
+    local itemAt = c.GetContainerItemID or GetContainerItemID
+    local ids, seen = {}, {}
+    if not slots or not itemAt then return ids end
+    for bag = 0, 4 do
+        local ok, n = Call(slots, bag)
+        if ok and type(n) == "number" and not ns.IsSecret(n) then
+            for slot = 1, n do
+                local okID, id = Call(itemAt, bag, slot)
+                if okID and type(id) == "number" and not ns.IsSecret(id) and not seen[id] and IsConsumable(id) then
+                    seen[id] = true
+                    ids[#ids + 1] = id
+                end
+            end
+        end
+    end
+    return ids
+end
+
+local function SetOf(list)
+    local s = {}
+    for _, v in ipairs(list) do s[v] = true end
+    return s
+end
+
+-- The kinds an item can still be, or nil until some pet has eaten it.
+local function KindsOf(rec)
+    if not rec or not rec.yes then return nil end
+    local out = {}
+    for k in pairs(rec.yes) do
+        if not (rec.no and rec.no[k]) then out[k] = true end
+    end
+    return out
+end
+
+-- With a pet out: what each food in your bags tells us about its kind.
+function ns.LearnBagFood()
+    if not UnitExists("pet") then return end
+    local diet = ns.PetFoodTypes()
+    if #diet == 0 then return end
+    local dietSet = SetOf(diet)
+    BeastScoutDB.foodKinds = BeastScoutDB.foodKinds or {}
+    local db = BeastScoutDB.foodKinds
+    for _, id in ipairs(BagItems()) do
+        local eats = ns.PetCanEat(id)
+        if eats == nil then return end -- the client can't tell right now
+        local rec = db[id] or {}
+        if eats then
+            local yes = {}
+            for k in pairs(dietSet) do
+                if not rec.yes or rec.yes[k] then yes[k] = true end
+            end
+            rec.yes = yes
+        else
+            rec.no = rec.no or {}
+            for k in pairs(dietSet) do rec.no[k] = true end
+        end
+        local kinds = KindsOf(rec)
+        if kinds and not next(kinds) then
+            -- Answers that don't fit together (a patch changed the item?): start over from this one.
+            rec = eats and { yes = dietSet } or { no = dietSet }
+        end
+        db[id] = rec
+    end
+end
+
+local function ItemName(id)
+    local name = (C_Item and C_Item.GetItemNameByID and select(2, Call(C_Item.GetItemNameByID, id)))
+    if type(name) ~= "string" and GetItemInfo then name = select(2, Call(GetItemInfo, id)) end
+    if type(name) ~= "string" or ns.IsSecret(name) then return nil end
+    return name
+end
+
+-- Food in your bags a beast of this family eats. Returns the diet kinds you
+-- have food for ({ Meat = true }) and the food's names, sorted. A summoned pet
+-- of the same family answers exactly; otherwise what your pets taught us.
+function ns.DietFood(family, diet)
+    local dietSet = SetOf(diet)
+    local have, names = {}, {}
+    local petFamily = UnitExists("pet") and ns.FamilyOf("pet") or nil
+    local db = BeastScoutDB.foodKinds or {}
+    for _, id in ipairs(BagItems()) do
+        local kinds, sure = KindsOf(db[id]), false
+        if kinds and next(kinds) then
+            sure = true
+            local count, only = 0, nil
+            for k in pairs(kinds) do
+                count, only = count + 1, k
+                if not dietSet[k] then sure = false end
+            end
+            if count == 1 and dietSet[only] then have[only] = true end
+        end
+        if petFamily == family then
+            local eats = ns.PetCanEat(id)
+            if eats ~= nil then sure = eats end
+        end
+        if sure then names[#names + 1] = ItemName(id) or ("item " .. id) end
+    end
+    table.sort(names)
+    return have, names
+end
+
 -- Food vendors ----------------------------------------------------------------
 -- Opening a vendor's window remembers the food and drink it sells, and where
 -- you stood: BeastScoutDB.vendors[npcId] = { name, spot = { zone, x, y },

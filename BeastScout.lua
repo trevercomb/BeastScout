@@ -2,6 +2,8 @@ local ADDON, ns = ...
 
 local HEADER = "|cffabd473BeastScout|r"
 local GREY = "|cff9d9d9d"
+local FOOD_GREEN = "|cff40ff40"
+local unpack = unpack or table.unpack
 
 -- Lines we add, so Beast Lore reading can skip them.
 function ns.IsOwnLine(text)
@@ -143,7 +145,21 @@ local function AddLines(tooltip, unit)
             parts[#parts + 1] = a[2] > 1 and (a[1] .. " (" .. a[2] .. ")") or a[1]
         end
         tooltip:AddLine(GREY .. "Family: " .. table.concat(parts, ", ") .. "|r", nil, nil, nil, true)
-        tooltip:AddLine(GREY .. "Diet: " .. info.diet .. "|r", nil, nil, nil, true)
+        -- Diet kinds you have food for in green, then that food.
+        local kinds = {}
+        for kind in info.diet:gmatch("[^,]+") do kinds[#kinds + 1] = kind:match("^%s*(.-)%s*$") end
+        local ok, have, food = pcall(ns.DietFood, family, kinds)
+        if not ok then have, food = {}, {} end
+        for i, kind in ipairs(kinds) do
+            if have[kind] then kinds[i] = FOOD_GREEN .. kind .. "|r" .. GREY end
+        end
+        tooltip:AddLine(GREY .. "Diet: " .. table.concat(kinds, ", ") .. "|r", nil, nil, nil, true)
+        if #food > 0 then
+            local shown = { unpack(food, 1, math.min(#food, 3)) }
+            local more = #food > 3 and (" and " .. (#food - 3) .. " more") or ""
+            tooltip:AddLine(GREY .. "Food in your bags: " .. FOOD_GREEN .. table.concat(shown, ", ") .. "|r"
+                .. GREY .. more .. "|r", nil, nil, nil, true)
+        end
     end
     tooltip:Show()
 end

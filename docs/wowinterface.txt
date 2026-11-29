@@ -12,7 +12,7 @@ Hover any tameable beast to see:
 [list]
 [*][b]Attack speed[/b] your pet will have. In Forever it comes from the Faster/Slower Attack passive the beast carries (Faster Attack V = 1.3, no passive = 2.0), and the tooltip names it.
 [*][b]Skills it teaches[/b], with ranks.
-[*][b]Family abilities[/b] and the pet level for each, plus [b]diet[/b].
+[*][b]Family abilities[/b] and the pet level for each, plus [b]diet[/b]. The kinds you carry food for show in green, and the food in your bags it eats is named. BeastScout learns each food's kind from the pets you have out.
 [*][b]Pet food[/b] on item tooltips: whether your summoned pet will eat it.
 [*][b]Upgrades for your current pet[/b], e.g. [i]Upgrade for Shalma: Claw 2 (new)[/i], or [i]Claw 3 (at pet level 16)[/i] when your pet is too young.
 [/list]

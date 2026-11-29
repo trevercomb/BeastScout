@@ -1,5 +1,9 @@
 # BeastScout changelog
 
+## Unreleased
+
+- New: the **Diet** line on a beast's tooltip shows the kinds you carry food for in green, and names the food in your bags it eats. The game doesn't say what kind of food an item is, so BeastScout learns it from the pets you have out: a pet of the same family always knows, and the more pets you use, the more it can tell.
+
 ## 0.14.3
 
 - New from players' tames: King Bangalash (Claw 6, Faster Attack 4, Prowl 2), Angerclaw Mauler (Claw 7, Swipe 4), Twilight Runner (Cower 2, Faster Attack 5), Crag Stalker (Cower 3, Faster Attack 2), Savannah Highmane (Faster Attack 3), Mudrock Tortoise (Bite 5), High Plains Buzzard (Claw 5), Highland Razormaw (Savage Rend 2), Greater Fleshripper (Demoralizing Screech 1), Moonstalker (Faster Attack 5), Bonepaw Hyena (Dash 1), Mountain Boar and Dire Mottled Boar (Charge 1), Flatland Cougar and Foreststrider Fledgling (Cower 1), Corrupted Scorpid (Scorpid Poison 1), Wildthorn Stalker (Web 1) and Elder Moss Creeper (Bite 4).
