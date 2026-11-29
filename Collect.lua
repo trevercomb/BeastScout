@@ -550,16 +550,22 @@ local function CheckTamedPet(guid, key, known)
         local link = links[npcId]
         link.guid, link.key = guid or link.guid, key
         local r = BeastScoutDB.npcs[npcId]
-        if passive and r and r.teachesSource == "tame" then
-            local teaches, old = {}, nil
+        -- A tame still being recorded: the pet out is the new one, and may
+        -- share an old tame's default name ("Cat"), so correct nothing yet.
+        local taming = pending and GetTime() - pending.at < 60
+        if passive and r and r.teachesSource == "tame" and not taming then
+            local teaches, old, oldName, oldRank = {}, nil, nil, nil
             for _, t in ipairs(r.teaches or {}) do
                 if t[1] == "Faster Attack" or t[1] == "Slower Attack" then
-                    old = t[1] .. " " .. t[2]
+                    old, oldName, oldRank = t[1] .. " " .. t[2], t[1], t[2]
                 else
                     teaches[#teaches + 1] = t
                 end
             end
-            if old ~= passive .. " " .. rank then
+            -- Misreads were one rank off (or no passive at all); anything
+            -- further is a different pet that took over the name.
+            local plausible = not old or (oldName == passive and math.abs(oldRank - rank) == 1)
+            if old ~= passive .. " " .. rank and plausible then
                 teaches[#teaches + 1] = { passive, rank }
                 table.sort(teaches, function(a, b) return a[1] < b[1] end)
                 r.teaches = teaches

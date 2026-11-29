@@ -13,6 +13,7 @@ Training.lua
 Locale.lua
 Community.lua
 PetStats.lua
+FoodKinds.lua
 Handbook.lua
 Collect.lua
 Advice.lua

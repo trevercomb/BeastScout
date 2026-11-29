@@ -13,7 +13,9 @@ per beast, so a report it drops (or /beastscout forget shared) doesn't remove
 it here. A player's newer report for the same beast replaces their old one.
 Pet health and armor readings (yours in BeastScoutDB.petStats, other players'
 in BeastScoutDB.guildStats) go into contributions/pets/stats.lua, one line per
-player, family and pet level, and are kept the same way.
+player, family and pet level, and are kept the same way. Food kinds (yours in
+BeastScoutDB.foodKinds, other players' in BeastScoutDB.guildFood) go into
+contributions/food/kinds.lua the same way, one line per player and food.
 If the addon folder is linked to this repo, a /reload in game picks it up.
 
 First run (remembers the path in tools/local.json, which is not committed):
@@ -33,8 +35,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from build_bestiary import (TRUST, build, fill_missing_passive, fix_old_beast, parse_ours_text, parse_pet_stats,  # noqa: E402
-                            pet_stat_line, to_line)
+from build_bestiary import (TRUST, build, fill_missing_passive, fix_old_beast, food_kind_names,  # noqa: E402
+                            food_line, parse_food_kinds, parse_ours_text, parse_pet_stats, pet_stat_line, to_line)
 from pull_contributions import author_hash, known_names, problems  # noqa: E402
 
 CONFIG = ROOT / "tools" / "local.json"
@@ -42,6 +44,7 @@ OUT = ROOT / "contributions" / "local.lua"
 SHARED_DIR = ROOT / "contributions"
 SHARED_GLOB = "shared-*.lua"
 PET_STATS = ROOT / "contributions" / "pets" / "stats.lua"
+FOOD_KINDS = ROOT / "contributions" / "food" / "kinds.lua"
 MIN_AGREEING = 2  # players who must report the same thing before it's bundled
 PASSED_MARK = " -- passed on"  # ends a shared file's line bundled from passed-on reports
 
@@ -381,6 +384,61 @@ def write_pet_stats(readings):
     return True
 
 
+def food_kinds(saved_list, salt):
+    """What pets taught about foods: {(author, itemID): {"yes": set, "no": set}}.
+    Only foods some pet ate, and only the English kind names. Yours count as
+    one player across accounts; others' are hashed."""
+    known = set(food_kind_names())
+    out = {}
+
+    def kinds(t):
+        return {k for k, v in t.items() if v is True and k in known} if isinstance(t, dict) else set()
+
+    def items(t):
+        if isinstance(t, list):
+            return enumerate(t, 1)
+        return t.items() if isinstance(t, dict) else ()
+
+    def add(author, item, r):
+        if not (isinstance(item, int) and 1 <= item <= 10_000_000 and isinstance(r, dict)):
+            return
+        yes, no = kinds(r.get("yes")), kinds(r.get("no"))
+        if not yes or not yes - no:
+            return
+        old = out.get((author, item))
+        if old:
+            yes, no = yes & old["yes"], no | old["no"]
+            if not yes - no:
+                return
+        out[(author, item)] = {"yes": yes, "no": no}
+
+    for saved in saved_list:
+        db = saved.get("BeastScoutDB") or {}
+        for item, r in items(db.get("foodKinds")):
+            add("maintainer", item, r)
+        for item, by_sender in items(db.get("guildFood")):
+            for sender, r in items(by_sender):
+                if isinstance(sender, str):
+                    add(author_hash("wow:" + sender, salt), item, r)
+    return out
+
+
+def write_food_kinds(records):
+    """Adds the new food reports to contributions/food/kinds.lua, keeping older
+    ones nobody has replaced; returns whether anything changed."""
+    kept = parse_food_kinds(FOOD_KINDS)
+    merged = {**kept, **records}
+    if merged == kept and FOOD_KINDS.exists():
+        return False
+    lines = ["-- Which diets ate (yes) or refused (no) each food, from your saved data and",
+             "-- other players' shares, synced by tools/sync_local.py. One line per player",
+             "-- and food; kept until that player reports it again. Player names are hashed."]
+    lines += [food_line(k, merged[k]) for k in sorted(merged)]
+    FOOD_KINDS.parent.mkdir(parents=True, exist_ok=True)
+    FOOD_KINDS.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return True
+
+
 def sync(wtf):
     files = saved_files(wtf)
     if not files:
@@ -428,6 +486,8 @@ def sync(wtf):
     shared_changed = write_shared(shared)
     readings = pet_stats(saved_list, config["author_salt"], families)
     shared_changed = write_pet_stats(readings) or shared_changed
+    foods = food_kinds(saved_list, config["author_salt"])
+    shared_changed = write_food_kinds(foods) or shared_changed
     shared_count = len({i for beasts_ in shared.values() for i in beasts_})
 
     if OUT.exists() and OUT.read_text(encoding="utf-8") == text and not shared_changed:
@@ -438,7 +498,7 @@ def sync(wtf):
     OUT.write_text(text, encoding="utf-8", newline="\n")
     print(f"{time.strftime('%H:%M:%S')} synced {len(beasts)} beasts"
           + (f" ({skipped} skipped as invalid)" if skipped else "")
-          + f", {shared_count} shared by other players, {len(readings)} pet readings")
+          + f", {shared_count} shared by other players, {len(readings)} pet readings, {len(foods)} food reports")
     build()
     print("/reload in game to see it.")
     return True

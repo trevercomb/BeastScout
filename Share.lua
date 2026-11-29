@@ -14,6 +14,8 @@ local unpack = unpack or table.unpack
 -- Pet stats go the same way: each family and level's lowest health and armor
 -- reading (S1 messages), kept per player in BeastScoutDB.guildStats, so find
 -- tank can work out Forever's family bonuses from everyone's pets.
+-- So do food kinds (F1 messages): which diets ate or refused a food, kept per
+-- player in BeastScoutDB.guildFood (Food.lua uses them once two agree).
 -- Your own observations are sent, plus beasts at least two other players
 -- saw themselves and agreed on (passed on, counted half), never passed-on data,
 -- and guild data never goes into /beastscout export. /beastscout sharing
@@ -393,6 +395,90 @@ function ns.SharedStats()
     return out
 end
 
+-- Food kinds: F1;itemID;kinds that ate it;kinds that refused it, e.g.
+-- F1;117;Meat,Fish; (a Cat ate the jerky). English kind names only, so
+-- every client reads them the same. Older versions ignore F1.
+local FOOD = "F1"
+local MAX_ITEM_ID = 10000000
+local MAX_FOOD_ITEMS = 2000 -- foods kept from other players
+local KNOWN_KIND
+local function KnownKind(k)
+    if not KNOWN_KIND then
+        KNOWN_KIND = {}
+        for _, name in ipairs(ns.FOOD_KIND_NAMES) do KNOWN_KIND[name] = true end
+    end
+    return KNOWN_KIND[k]
+end
+
+local function KindList(set)
+    local out = {}
+    for k in pairs(set or {}) do
+        if KnownKind(k) then out[#out + 1] = k end
+    end
+    table.sort(out)
+    return out
+end
+
+-- Only food a pet of yours ate: a refusal alone (a potion) isn't worth sending.
+function ns.EncodeFood(itemID, rec)
+    if not (rec and rec.yes and type(itemID) == "number") then return nil end
+    local yes = KindList(rec.yes)
+    if #yes == 0 then return nil end
+    return table.concat({ FOOD, itemID, table.concat(yes, ","), table.concat(KindList(rec.no), ",") }, SEP)
+end
+
+local function KindSet(text)
+    local set, n = {}, 0
+    for k in (text or ""):gmatch("[^,]+") do
+        if not KnownKind(k) then return nil end
+        set[k], n = true, n + 1
+    end
+    return n > 0 and set or nil, n
+end
+
+-- Returns itemID, { yes = set, no = set }, or nil for anything malformed.
+function ns.DecodeFood(msg)
+    local f = {}
+    for field in (msg .. SEP):gmatch("(.-)" .. SEP) do f[#f + 1] = field end
+    if f[1] ~= FOOD or #f < 4 then return nil end
+    local id = tonumber(f[2])
+    if not (id and id >= 1 and id <= MAX_ITEM_ID and id == math.floor(id)) then return nil end
+    local yes, nYes = KindSet(f[3])
+    local no, nNo = KindSet(f[4])
+    if not yes or (f[4] ~= "" and not no) then return nil end
+    -- A kind can't both eat and refuse it.
+    for k in pairs(yes) do if no and no[k] then return nil end end
+    if nYes + (nNo or 0) > #ns.FOOD_KIND_NAMES then return nil end
+    return id, { yes = yes, no = no }
+end
+
+function ns.ReceiveFood(sender, msg)
+    local id, rec = ns.DecodeFood(msg)
+    if not id then return false end
+    rec.time = time and time() or 0
+    BeastScoutDB.guildFood = BeastScoutDB.guildFood or {}
+    local db = BeastScoutDB.guildFood
+    if not db[id] then
+        local n = 0
+        for _ in pairs(db) do n = n + 1 end
+        if n >= MAX_FOOD_ITEMS then return false end
+        db[id] = {}
+    end
+    local by = db[id]
+    if not by[sender] then
+        accepted[sender] = (accepted[sender] or 0) + 1
+        if accepted[sender] > MAX_PER_SENDER then return false end
+        local count, oldestName, oldestTime = 0, nil, math.huge
+        for name, r in pairs(by) do
+            count = count + 1
+            if (r.time or 0) < oldestTime then oldestName, oldestTime = name, r.time or 0 end
+        end
+        if count >= MAX_REPORTS then by[oldestName] = nil end
+    end
+    by[sender] = rec
+    return true
+end
+
 -- Sending -------------------------------------------------------------------------
 -- Everyone running BeastScout joins a hidden chat channel, so sharing reaches
 -- every BeastScout user online on your current virtual realm, guild or not. If the channel
@@ -458,7 +544,9 @@ local function Pump()
     end
     queued[item.key] = nil
     local msg
-    if item.stat then
+    if item.food then
+        msg = ns.EncodeFood(item.itemID, BeastScoutDB.foodKinds and BeastScoutDB.foodKinds[item.itemID])
+    elseif item.stat then
         local byLevel = BeastScoutDB.petStats and BeastScoutDB.petStats[item.family]
         msg = ns.EncodeStat(item.family, item.level, byLevel and byLevel[item.level])
     elseif item.passed then
@@ -496,6 +584,27 @@ local function EnqueueStat(family, level, channels)
         pumping = true
         C_Timer.After(SEND_GAP, Pump)
     end
+end
+
+local function EnqueueFood(itemID, channels)
+    for _, channel in ipairs(channels) do
+        local key = "F" .. itemID .. channel
+        if not queued[key] then
+            queued[key] = true
+            queue[#queue + 1] = { food = true, itemID = itemID, channel = channel, key = key }
+        end
+    end
+    if not pumping and #queue > 0 then
+        pumping = true
+        C_Timer.After(SEND_GAP, Pump)
+    end
+end
+
+-- Something new about a food's kind: right away.
+function ns.QueueFoodShare(itemID)
+    if not ns.SharingOn() then return end
+    local rec = BeastScoutDB.foodKinds and BeastScoutDB.foodKinds[itemID]
+    if ns.EncodeFood(itemID, rec) then EnqueueFood(itemID, Channels()) end
 end
 
 -- A new lowest pet reading: right away.
@@ -543,7 +652,14 @@ function ns.ShareAll(force)
             end
         end
     end
-    return #ids + math.min(#passing, MAX_PASS_ON) + stats
+    local foods = 0
+    for itemID, rec in pairs(BeastScoutDB.foodKinds or {}) do
+        if ns.EncodeFood(itemID, rec) then
+            EnqueueFood(itemID, channels)
+            foods = foods + 1
+        end
+    end
+    return #ids + math.min(#passing, MAX_PASS_ON) + stats + foods
 end
 
 -- Events --------------------------------------------------------------------------
@@ -611,6 +727,13 @@ local function CleanSavedReports()
         end
         if not next(byLevel) then BeastScoutDB.guildStats[family] = nil end
     end
+    for id, by in pairs(BeastScoutDB.guildFood or {}) do
+        for sender, r in pairs(by) do
+            r.time = r.time or now
+            if IsMe(sender) or now - r.time > REPORT_DAYS * 86400 then by[sender] = nil end
+        end
+        if not next(by) then BeastScoutDB.guildFood[id] = nil end
+    end
     -- Saved by a version with no limit: trim to it.
     for _ = MAX_BEASTS + 1, CountBeasts() do DropOldestBeast() end
 end
@@ -667,6 +790,8 @@ function ns.OnAddonMessage(prefix, msg, channel, sender, _, _, _, channelName)
     end
     if msg:sub(1, #STAT + 1) == STAT .. SEP then
         ns.ReceiveStat(sender, msg)
+    elseif msg:sub(1, #FOOD + 1) == FOOD .. SEP then
+        ns.ReceiveFood(sender, msg)
     else
         ns.ReceiveRecord(sender, msg)
     end

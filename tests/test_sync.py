@@ -167,9 +167,11 @@ def main():
     sync_local.SHARED_DIR = tmp / "contributions"
     sync_local.CONFIG = tmp / "local.json"
     sync_local.PET_STATS = tmp / "contributions" / "pets" / "stats.lua"
+    sync_local.FOOD_KINDS = tmp / "contributions" / "food" / "kinds.lua"
     sync_local.build = lambda: build_bestiary.build(str(tmp / "contributions" / "*.lua"),
                                                     build_bestiary.DEFAULT_HANDBOOK, out_dir,
-                                                    pet_stats_path=sync_local.PET_STATS)
+                                                    pet_stats_path=sync_local.PET_STATS,
+                                                    food_path=sync_local.FOOD_KINDS)
 
     parsed = sync_local.read_saved_variables(ACCOUNT_A)["BeastScoutDB"]["npcs"]
     first = sync_local.sync(str(wtf))
@@ -221,6 +223,30 @@ def main():
     kept_stats = build_bestiary.parse_pet_stats(sync_local.PET_STATS)
     build_bestiary.write_pet_stats_table(out_dir / "PetStats.lua", kept_stats)
     pet_table = (out_dir / "PetStats.lua").read_text(encoding="utf-8")
+
+    # Food kinds: yours as one player (merged across accounts), others hashed,
+    # refusal-only foods and unknown kinds dropped, old reports kept.
+    every = {k: True for k in ("Meat", "Fish", "Cheese", "Bread", "Fungus", "Fruit")}
+    food_saved = [
+        {"BeastScoutDB": {"foodKinds": {117: {"yes": dict(every)}, 159: {"no": dict(every)},
+                                        4592: {"yes": {"Meat": True, "Fish": True}},
+                                        5000: {"yes": {"Fleisch": True}}},
+                          "guildFood": {117: {"Arwen": {"yes": {"Meat": True}, "time": 5}},
+                                        4592: {"Arwen": {"yes": {"Fish": True}}, "Bob": {"yes": {"Fish": True}}},
+                                        2287: {"Arwen": {"yes": {"Meat": True}}},
+                                        99999999: {"Arwen": {"yes": {"Meat": True}}}}}},
+        {"BeastScoutDB": {"foodKinds": {117: {"yes": {"Meat": True}, "no": {"Fish": True}}}}},
+    ]
+    foods = sync_local.food_kinds(food_saved, "salt")
+    sync_local.write_food_kinds(foods)
+    sync_local.write_food_kinds({})  # the game forgot them: kept anyway
+    food_file = sync_local.FOOD_KINDS.read_text(encoding="utf-8")
+    kept_food = build_bestiary.parse_food_kinds(sync_local.FOOD_KINDS)
+    bundled_food, held_food = build_bestiary.combine_food(kept_food)
+    disagree, disagree_held = build_bestiary.combine_food({
+        ("p-a", 7): {"yes": {"Meat"}, "no": set()}, ("p-b", 7): {"yes": {"Fish"}, "no": set()}})
+    build_bestiary.write_food_kinds_table(out_dir / "FoodKinds.lua", bundled_food)
+    food_table = (out_dir / "FoodKinds.lua").read_text(encoding="utf-8")
 
     # Reports earlier syncs bundled are kept when the game has dropped them.
     hash_of = lambda name: sync_local.author_hash("wow:" + name, "salt")
@@ -297,6 +323,17 @@ def main():
         "one player passing on: not bundled": "[1198]" not in shared_text,
         "two relays of one report (same spot): not bundled": "[1199]" not in shared_text,
         "your own tame passed back to you isn't a second source": "[1185]" not in shared_text,
+        "food: your accounts merge into one report": foods[("maintainer", 117)] == {"yes": {"Meat"}, "no": {"Fish"}},
+        "food: refusal-only and unknown kinds dropped": ("maintainer", 159) not in foods
+            and ("maintainer", 5000) not in foods,
+        "food: odd item IDs dropped": not any(item == 99999999 for _, item in foods),
+        "food: others hashed, not named": "Arwen" not in food_file and 'author="p-' in food_file,
+        "food: kept when the game forgets": len(kept_food) == len(foods),
+        "food: your word and agreement bundle; a lone player's doesn't": bundled_food.get(117) == ["Meat"]
+            and bundled_food.get(4592) == ["Fish"] and 2287 not in bundled_food,
+        "food: disagreeing players are held back": disagree == {} and disagree_held == [7],
+        "food: FoodKinds.lua lists kinds, not players": '[117] = { "Meat" },' in food_table
+            and "maintainer" not in food_table and "p-" not in food_table,
     }
     # Faster Attack ranks from before 0.13.15 are translated (II and III were
     # read a rank low, IV as V); a saved file from 0.13.15 on is left alone.

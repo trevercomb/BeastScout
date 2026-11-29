@@ -87,6 +87,12 @@ end
 -- kind is in every one) and of pets that wouldn't (it's in none).
 -- BeastScoutDB.foodKinds[itemID] = { yes = { Meat=true, Fish=true }, no = { Bread=true } }.
 -- Only food some pet has eaten counts, so water never passes for food.
+-- Other players' pets teach it too: what BeastScout players learned is
+-- bundled (ns.FOOD_KINDS, FoodKinds.lua) and shared in game (Share.lua,
+-- BeastScoutDB.guildFood[itemID][player], used once two players agree).
+
+-- The kinds of food, as the English client names them. Only these are shared.
+ns.FOOD_KIND_NAMES = { "Meat", "Fish", "Cheese", "Bread", "Fungus", "Fruit", "Raw Meat", "Raw Fish" }
 
 local function BagItems()
     local c = C_Container or {}
@@ -125,6 +131,58 @@ local function KindsOf(rec)
     return out
 end
 
+-- Everything known about an item, merged: its kind is in every diet that
+-- ate it and in none that didn't.
+local function Merge(recs)
+    local yes, no = nil, {}
+    for _, r in ipairs(recs) do
+        if r.yes then
+            if not yes then
+                yes = {}
+                for k in pairs(r.yes) do yes[k] = true end
+            else
+                for k in pairs(yes) do
+                    if not r.yes[k] then yes[k] = nil end
+                end
+            end
+        end
+        for k in pairs(r.no or {}) do no[k] = true end
+    end
+    return KindsOf({ yes = yes, no = no })
+end
+
+local function Count(t)
+    local n = 0
+    for _ in pairs(t or {}) do n = n + 1 end
+    return n
+end
+
+-- The kinds an item can be, from your pets, the bundled player data and (once
+-- two players agree) in-game shares; nil if no pet anyone knows of ate it.
+-- When they disagree, your own pets win, then the bundled data.
+function ns.FoodKindsFor(id)
+    local own = BeastScoutDB.foodKinds and BeastScoutDB.foodKinds[id]
+    local bundled = ns.FOOD_KINDS and ns.FOOD_KINDS[id]
+    local heard = BeastScoutDB.guildFood and BeastScoutDB.guildFood[id]
+    local recs = {}
+    if own then recs[#recs + 1] = own end
+    if bundled then recs[#recs + 1] = { yes = SetOf(bundled) } end
+    if Count(heard) >= 2 then
+        for _, r in pairs(heard) do recs[#recs + 1] = r end
+    end
+    local kinds = Merge(recs)
+    if kinds and next(kinds) then return kinds end
+    kinds = KindsOf(own)
+    if kinds and next(kinds) then return kinds end
+    return bundled and SetOf(bundled) or nil
+end
+
+local function SameSet(a, b)
+    for k in pairs(a or {}) do if not (b and b[k]) then return false end end
+    for k in pairs(b or {}) do if not (a and a[k]) then return false end end
+    return true
+end
+
 -- With a pet out: what each food in your bags tells us about its kind.
 function ns.LearnBagFood()
     if not UnitExists("pet") then return end
@@ -136,7 +194,13 @@ function ns.LearnBagFood()
     for _, id in ipairs(BagItems()) do
         local eats = ns.PetCanEat(id)
         if eats == nil then return end -- the client can't tell right now
-        local rec = db[id] or {}
+        local old = db[id]
+        -- A copy, so it can be compared with what was saved before.
+        local rec = { yes = old and old.yes }
+        if old and old.no then
+            rec.no = {}
+            for k in pairs(old.no) do rec.no[k] = true end
+        end
         if eats then
             local yes = {}
             for k in pairs(dietSet) do
@@ -153,6 +217,9 @@ function ns.LearnBagFood()
             rec = eats and { yes = dietSet } or { no = dietSet }
         end
         db[id] = rec
+        if ns.QueueFoodShare and not (old and SameSet(old.yes, rec.yes) and SameSet(old.no, rec.no)) then
+            ns.QueueFoodShare(id)
+        end
     end
 end
 
@@ -170,9 +237,8 @@ function ns.DietFood(family, diet)
     local dietSet = SetOf(diet)
     local have, names = {}, {}
     local petFamily = UnitExists("pet") and ns.FamilyOf("pet") or nil
-    local db = BeastScoutDB.foodKinds or {}
     for _, id in ipairs(BagItems()) do
-        local kinds, sure = KindsOf(db[id]), false
+        local kinds, sure = ns.FoodKindsFor(id), false
         if kinds and next(kinds) then
             sure = true
             local count, only = 0, nil

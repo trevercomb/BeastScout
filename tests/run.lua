@@ -88,7 +88,7 @@ end
 -- Load the addon in .toc order ---------------------------------------------------
 
 local ns = {}
-for _, file in ipairs({ "Data.lua", "Training.lua", "Locale.lua", "Community.lua", "PetStats.lua", "Handbook.lua", "Collect.lua", "Advice.lua", "Food.lua", "Share.lua", "UI.lua", "BeastScout.lua" }) do
+for _, file in ipairs({ "Data.lua", "Training.lua", "Locale.lua", "Community.lua", "PetStats.lua", "FoodKinds.lua", "Handbook.lua", "Collect.lua", "Advice.lua", "Food.lua", "Share.lua", "UI.lua", "BeastScout.lua" }) do
     local chunk = assert(loadfile(file))
     chunk("BeastScout", ns)
 end
@@ -1515,6 +1515,60 @@ do
     text = beast("Wild Cat", "Cat", 990301)
     check("diet food: a long list is cut to three and a count", text:find("Food 1, Food 2, Food 3|r", 1, true)
         and text:find("and 2 more", 1, true), text)
+    -- Other players' pets: the bundled data and, once two agree, in-game shares.
+    BeastScoutDB.foodKinds = nil
+    bag = { 117, 4592, 2287 }
+    names[2287] = "Haunch of Meat"
+    ns.FOOD_KINDS = { [117] = { "Meat" } }
+    text = beast("Prowler", "Wolf", 118)
+    check("shared food: the bundled kind works with no pet of yours", text:find("Diet: " .. GREEN .. "Meat|r", 1, true)
+        and text:find("Food in your bags: " .. GREEN .. "Tough Jerky|r", 1, true), text)
+    local f1 = ns.EncodeFood(4592, { yes = { Fish = true, Meat = true }, no = { Meat = true, Fleisch = true } })
+    check("food message: English kinds only", f1 == "F1;4592;Fish,Meat;Meat", tostring(f1))
+    check("food message: refusals alone aren't sent", ns.EncodeFood(159, { no = { Meat = true } }) == nil)
+    check("food message: bad ones rejected", ns.DecodeFood("F1;4592;Fish;Fish") == nil
+        and ns.DecodeFood("F1;4592;Fleisch;") == nil and ns.DecodeFood("F1;0;Fish;") == nil
+        and ns.DecodeFood("F1;4592;;Fish") == nil and ns.DecodeFood("F1;4592.5;Fish;") == nil)
+    local fid, frec = ns.DecodeFood("F1;4592;Fish;Meat")
+    check("food message: round trip", fid == 4592 and frec.yes.Fish and frec.no.Meat)
+    ns.OnAddonMessage("BeastScout", "F1;4592;Fish;", "GUILD", "Arwen")
+    text = beast("Prowler", "Wolf", 118)
+    check("shared food: one player's word isn't enough", not text:find("Snapper", 1, true)
+        and BeastScoutDB.guildFood[4592].Arwen.yes.Fish, text)
+    ns.OnAddonMessage("BeastScout", "F1;4592;Fish,Meat;", "GUILD", "Bob")
+    text = beast("Loch Crocolisk", "Crocolisk", 1693)
+    check("shared food: two players agreeing count", text:find(GREEN .. "Fish|r", 1, true)
+        and text:find("Longjaw Mud Snapper", 1, true), text)
+    ns.OnAddonMessage("BeastScout", "F1;117;Fish;", "GUILD", "Arwen")
+    ns.OnAddonMessage("BeastScout", "F1;117;Fish;", "GUILD", "Bob")
+    text = beast("Prowler", "Wolf", 118)
+    check("shared food: disagreeing with the bundled data, the bundled data wins",
+        text:find("Tough Jerky", 1, true), text)
+    -- What your pets learn is sent, and goes out with everything else.
+    local sent = {}
+    local saveChat = C_ChatInfo
+    C_ChatInfo = { SendAddonMessage = function(_, msg) sent[#sent + 1] = msg end }
+    local saveGuild = IsInGuild
+    IsInGuild = function() return true end
+    units.pet = { name = "Fang", family = "Wolf", level = 12, guid = "Pet-0-1-2-3-118-FANG" }
+    diet, edible = { "Meat" }, { [117] = true, [2287] = true }
+    ns.LearnBagFood()
+    runTimers()
+    local sentText = table.concat(sent, "\n")
+    check("learning a food shares it", sentText:find("F1;117;Meat;", 1, true)
+        and sentText:find("F1;2287;Meat;", 1, true), sentText)
+    sent = {}
+    ns.LearnBagFood()
+    runTimers()
+    check("nothing new learned, nothing sent", not table.concat(sent, "\n"):find("F1;", 1, true))
+    BeastScoutDB.sharedAt = nil
+    ns.ShareAll(true)
+    runTimers()
+    check("a full share includes foods", table.concat(sent, "\n"):find("F1;117;Meat;", 1, true))
+    C_ChatInfo, IsInGuild = saveChat, saveGuild
+    units.pet = { name = "Shal'ma", family = "Cat", level = 11, guid = "Pet-0-1-2-3-165189-SHAL" }
+    ns.FOOD_KINDS, BeastScoutDB.guildFood = {}, nil
+    C_PetInfo.GetPetFoodTypes = function() return { "Meat", "Fish" } end
     C_Container, BeastScoutDB.foodKinds, units.mouseover, C_Item.GetItemNameByID = nil, nil, nil, nil
     edible = { [117] = true }
 end
@@ -2332,6 +2386,23 @@ do
     BeastScoutDB.npcs[1199].teaches, BeastScoutDB.npcs[1199].speed = { { "Cower", 1 }, { "Faster Attack", 2 } }, 1.6
     SlashCmdList.BEASTSCOUT("pet")
     check("/beastscout pet: fresh tame corrected", BeastScoutDB.npcs[1199].speed == 1.5)
+
+    -- A new cat also called "Cat" (a Feral Mountain Lion, Faster Attack 6):
+    -- it isn't the Snow Leopard, so the Snow Leopard keeps Faster Attack 3.
+    units.pet = { name = "Cat", family = "Cat", level = 28, guid = "Pet-0-1-2-3-165189-FFFF" }
+    petSpells = { { "Cower", "Rank 3" }, { "Faster Attack VI", "" } }
+    ns.RememberPet()
+    check("tame link: a different pet with the same name isn't a correction",
+        BeastScoutDB.npcs[1199].teaches[2][2] == 3 and BeastScoutDB.npcs[1199].speed == 1.5,
+        BeastScoutDB.npcs[1199].teaches[2][2])
+    -- Even a one-rank change waits while a tame is being recorded.
+    petSpells = { { "Cower", "Rank 1" }, { "Faster Attack IV", "" } }
+    units.target = { name = "Feral Mountain Lion", family = "Cat", level = 28, guid = "Creature-0-1-2-3-2385-0000ABCD" }
+    ns.OnCollectEvent("UNIT_SPELLCAST_SENT", "player", "Feral Mountain Lion", "cast-1", 1515)
+    ns.RememberPet()
+    check("tame link: no corrections while a tame is being recorded", BeastScoutDB.npcs[1199].teaches[2][2] == 3)
+    ns.OnCollectEvent("UNIT_SPELLCAST_INTERRUPTED", "player", "cast-1", 1515)
+    units.target = nil
 
     ns.QueueShare, units.pet, petSpells = realQueue, nil, {}
     BeastScoutDB.npcs, BeastScoutDB.tamedPets, BeastScoutDB.pets = saveNpcs, saveLinks, savePets

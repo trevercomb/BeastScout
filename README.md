@@ -5,7 +5,7 @@ A small World of Warcraft: Forever addon for hunters. Hover over a wild beast an
 - **Attack speed:** the swing timer your pet will have. In Forever that's set by the Faster/Slower Attack passive the beast comes with: Faster Attack I–VII gives 1.7, 1.6, 1.5, 1.4, 1.3, 1.2, 1.0; no passive gives 2.0. The tooltip names the passive, e.g. `1.3 (Faster Attack V, Handbook)`. Once a tame has listed a beast's skills and none of them is a speed passive, it shows `2.0 (no attack speed skill)`.
 - **Teaches:** the exact ability ranks the beast teaches, including Faster/Slower Attack passives.
 - **Family:** the abilities its family can learn and the pet level for each.
-- **Diet:** what the family eats. The kinds you carry food for show in green, and the food in your bags it eats is named. BeastScout learns each food's kind from the pets you have out, so it knows more the more pets you use.
+- **Diet:** what the family eats. The kinds you carry food for show in green, and the food in your bags it eats is named. BeastScout learns each food's kind from the pets you have out, and from other BeastScout players' pets, so a hunter with only a bear still sees Meat in green on a spider.
 - **Pet food:** item tooltips say whether your summoned pet will eat it.
 - **Upgrade for your pet:** if your current pet could use something the beast teaches, e.g. `Upgrade for Shal'ma: Bite 2 (has 1, 4 TP)`, or `Claw 3 (at pet level 16)` when your pet is too young. Only skills your pet's family can learn and that beat what it already knows are shown. Faster/Slower Attack never are: they only come with a tame.
 
