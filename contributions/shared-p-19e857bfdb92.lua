@@ -2,6 +2,7 @@
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-19e857bfdb92
     [1015] = { name="Raptor des hautes-terres", family="Raptor", levelMin=23, levelMax=24, speed=2, speedSource="tame", teaches={ {"Savage Rend", 2} }, teachesSource="tame", spots={ {"Wetlands", 50.81, 25.77} }, zones={ "Wetlands" } },
+    [1417] = { name="Jeune crocilisque des Paluns", family="Crocolisk", levelMin=21, levelMax=22, speed=2, speedSource="tame", teaches={ {"Dismember", 1} }, teachesSource="tame", spots={ {"Wetlands", 38.02, 36.69} }, zones={ "Wetlands" } },
     [2349] = { name="Rampemousse géante", family="Spider", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Bite", 4}, {"Web", 2} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 75.93, 51.84} }, zones={ "Hillsbrad Foothills" } },
     [2356] = { name="Vieil ours gris", family="Bear", levelMin=25, levelMax=26, speed=2, speedSource="tame", teaches={ {"Swipe", 2} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 79.11, 52.99} }, zones={ "Hillsbrad Foothills" } },
     [2406] = { name="Lion des montagnes", family="Cat", levelMin=32, levelMax=33, speed=1.4, speedSource="tame", teaches={ {"Faster Attack", 4}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Alterac Mountains", 37.71, 83.99} }, zones={ "Alterac Mountains" } },
