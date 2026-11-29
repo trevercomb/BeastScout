@@ -1,9 +1,11 @@
 # BeastScout changelog
 
-## Unreleased
+## 0.14.4
 
 - New: the **Diet** line on a beast's tooltip shows the kinds you carry food for in green, and names the food in your bags it eats. The game doesn't say what kind of food an item is, so BeastScout learns it from pets: yours (a pet of the same family always knows) and other BeastScout players', shared in game and bundled with each update. Your pet doesn't need to be out.
 - Fixed: taming a new pet with the same default name as one you tamed in the last two weeks (two cats both called "Cat") could rewrite the older tame's Faster Attack rank with the new pet's.
+- New from players' tames: Fernfeather (Bite 2, Faster Attack 5: a 1.3 tallstrider), Ironfur Patriarch (Claw 7), Ghost Saber (Claw 3), Salt Flats Vulture (Demoralizing Screech 2) and Young Fleshripper (Demoralizing Screech 1); from Beast Lore, Great Goretusk (Charge 2). More players confirming 14 other beasts.
+- Hunters like you have now shared skills and speeds for 157 beasts (10 the Handbook never had), plus spawn points for 44 more.
 
 ## 0.14.3
 
