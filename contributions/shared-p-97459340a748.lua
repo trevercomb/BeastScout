@@ -5,3 +5,4 @@
     [4697] = { name="Scorpashi Lasher", family="Scorpid", levelMin=34, levelMax=35, speed=2, speedSource="tame", teaches={ {"Claw", 5}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 73.52, 57.34} }, zones={ "Desolace" } },
     [5286] = { name="Longtooth Runner", family="Wolf", levelMin=40, levelMax=41, speed=2, speedSource="tame", teaches={ {"Bite", 6}, {"Dash", 2}, {"Furious Howl", 3} }, teachesSource="tame", spots={ {"Feralas", 78.74, 45.12} }, zones={ "Feralas" } },
     [5425] = { name="Starving Blisterpaw", family="Hyena", levelMin=41, levelMax=42, speed=2, speedSource="tame", teaches={ {"Dash", 2} }, teachesSource="tame", spots={ {"Tanaris", 47.78, 27.7} }, zones={ "Tanaris" } },
+    [251707] = { name="Ornery Galestrider", family="Tallstrider", levelMin=8, levelMax=9, speed=1.3, speedSource="tame", teaches={ {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Zephras Isle", 50.75, 77.48} }, zones={ "Zephras Isle" } }, -- passed on
