@@ -552,7 +552,7 @@ HH.HunterServiceData = {
     -- treat his corrected role as provisional until checked inside Forever.
     { kind="STABLE", zone="Hillsbrad Foothills", area="Southshore", name="Wesley", mapID=1424, x=50.41, y=58.81, faction="Alliance" },
     { kind="STABLE", zone="Dustwallow Marsh", area="Theramore Isle", name="Michael", mapID=1445, x=66.00, y=45.50, faction="Alliance" },
-    { kind="STABLE", zone="Arathi Highlands", area="Refuge Pointe", name="Emily Jackson", x=45.8, y=47.6, faction="Alliance" },
+    { kind="STABLE", zone="Desolace", area="Nijel's Point", name="Shelgrayn", mapID=1443, x=65.62, y=7.84, faction="Alliance" },
     { kind="STABLE", zone="Zephras Isle", area="Skyborne Hub", name="Mystmane", x=48.2, y=62.4, faction="Alliance" },
     { kind="STABLE", zone="Stormwind City", area="Dwarven District", name="Jenova Stoneshield", x=67.2, y=37.7, faction="Alliance" },
     { kind="PET",    zone="Stormwind City", area="Dwarven District", name="Karrina Mekenda", x=67.3, y=36.8, faction="Alliance" },
@@ -586,6 +586,7 @@ HH.HunterServiceData = {
     { kind="STABLE", zone="Tirisfal Glades", area="Brill", name="Morganus", x=61.8, y=52.6, faction="Horde" },
     { kind="STABLE", zone="Hillsbrad Foothills", area="Tarren Mill", name="Theodore Mont Claire", x=62.2, y=20.8, faction="Horde" },
     { kind="STABLE", zone="Arathi Highlands", area="Hammerfall", name="Tharlidun", x=73.4, y=32.8, faction="Horde" },
+    { kind="STABLE", zone="Desolace", area="Shadowprey Village", name="Aboda", mapID=1443, x=24.9, y=68.7, faction="Horde" },
     { kind="STABLE", zone="The Barrens", area="The Crossroads", name="Kilskigg", x=52.0, y=29.8, faction="Horde" },
     { kind="STABLE", zone="Stranglethorn Vale", area="Grom'gol Base Camp", name="Durik", x=32.4, y=29.2, faction="Horde" },
     { kind="STABLE", zone="Swamp of Sorrows", area="Stonard", name="Hekkru", x=46.8, y=54.8, faction="Horde" },

@@ -242,7 +242,7 @@ ns.HANDBOOK = {
     [2957] = { name="Elder Plainstrider", family="Tallstrider", levelMin=8, levelMax=9, speed=2, teaches={ {"Cower", 1} }, spots={ {"Mulgore", 33, 26.4}, {"Mulgore", 53.8, 44}, {"Mulgore", 68.2, 59.8} }, zones={ "Mulgore", "Thunder Bluff" } },
     [2958] = { name="Prairie Wolf", family="Wolf", levelMin=5, levelMax=6, speed=1.5, teaches={ {"Bite", 1}, {"Faster Attack", 3} }, passive={"Faster Attack", 3}, zones={ "Mulgore" } },
     [2959] = { name="Prairie Stalker", family="Wolf", levelMin=7, levelMax=8, speed=1.5, teaches={ {"Bite", 1} }, zones={ "Mulgore", "Thunder Bluff" } },
-    [2960] = { name="Prairie Wolf Alpha", family="Wolf", levelMin=9, levelMax=10, speed=1.4, teaches={ {"Bite", 2}, {"Faster Attack", 4}, {"Furious Howl", 1} }, passive={"Faster Attack", 4}, zones={ "Mulgore", "Thunder Bluff" } },
+    [2960] = { name="Prairie Wolf Alpha", family="Wolf", levelMin=9, levelMax=10, speed=1.4, teaches={ {"Bite", 2}, {"Faster Attack", 4} }, passive={"Faster Attack", 4}, zones={ "Mulgore", "Thunder Bluff" } },
     [2961] = { name="Mountain Cougar", family="Cat", levelMin=3, levelMax=3, speed=2, spots={ {"Mulgore", 40, 83.4}, {"Mulgore", 44.2, 89.4}, {"Mulgore", 52.2, 90} }, zones={ "Mulgore" } },
     [2966] = { name="Battleboar", family="Boar", levelMin=3, levelMax=4, speed=2, teaches={ {"Charge", 1} }, spots={ {"Mulgore", 52.4, 75.2}, {"Mulgore", 55.4, 84.6}, {"Mulgore", 60, 88.6} }, zones={ "Mulgore" } },
     [2969] = { name="Wiry Swoop", family="Carrion Bird", levelMin=5, levelMax=7, speed=2, spots={ {"Mulgore", 34.2, 78.4}, {"Mulgore", 35.4, 66.4} }, zones={ "Mulgore" } },

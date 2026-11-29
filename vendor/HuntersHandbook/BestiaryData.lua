@@ -326,8 +326,8 @@ AddWolf(254589, {
 
 AddWolf(2960, {
     name="Prairie Wolf Alpha", levelMin=9, levelMax=10, attackSpeed=1.4,
-    knownAbilities={ ["Bite"]=2, ["Faster Attack"]=4, ["Furious Howl"]=1 },
-    teaches={ {ability="Bite", rank=2}, {ability="Faster Attack", rank=4}, {ability="Furious Howl", rank=1} },
+    knownAbilities={ ["Bite"]=2, ["Faster Attack"]=4 },
+    teaches={ {ability="Bite", rank=2}, {ability="Faster Attack", rank=4} },
     zoneHints={
         {zone="Mulgore", levelText="9-10"},
         {zone="Thunder Bluff", levelText="9-10"},
