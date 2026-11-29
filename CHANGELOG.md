@@ -1,5 +1,13 @@
 # BeastScout changelog
 
+## 0.14.3
+
+- New from players' tames: King Bangalash (Claw 6, Faster Attack 4, Prowl 2), Angerclaw Mauler (Claw 7, Swipe 4), Twilight Runner (Cower 2, Faster Attack 5), Crag Stalker (Cower 3, Faster Attack 2), Savannah Highmane (Faster Attack 3), Mudrock Tortoise (Bite 5), High Plains Buzzard (Claw 5), Highland Razormaw (Savage Rend 2), Greater Fleshripper (Demoralizing Screech 1), Moonstalker (Faster Attack 5), Bonepaw Hyena (Dash 1), Mountain Boar and Dire Mottled Boar (Charge 1), Flatland Cougar and Foreststrider Fledgling (Cower 1), Corrupted Scorpid (Scorpid Poison 1), Wildthorn Stalker (Web 1) and Elder Moss Creeper (Bite 4).
+- From Beast Lore: Tarantula (Bite 2), Pesterhide Hyena and Pesterhide Snarler (Tendon Rip 2).
+- New spawn points from players: Sarltooth, Hulking Mountain Lion, Marsh Owl, Highland Lashtail and Highland Scytheclaw, and more players confirming dozens of other beasts.
+- Many more pets measured for the Tank ranking: readings from 89 players now.
+- Hunters like you have now shared skills and speeds for 151 beasts (10 the Handbook never had), plus spawn points for 46 more.
+
 ## 0.14.2
 
 - New: a **Hidden** button on the Upgrades for my pet screen, shown once you've hidden a skill, lists every pet's hidden skills with a **Show** button to bring each one back. Your pet doesn't need to be out. `/beastscout find hidden` opens the same list.
