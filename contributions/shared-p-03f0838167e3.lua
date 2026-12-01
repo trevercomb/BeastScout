@@ -1,8 +1,8 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-03f0838167e3
-    [1185] = { name="Wood Lurker", family="Spider", levelMin=17, levelMax=18, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Loch Modan", 58.37, 27.03} }, zones={ "Loch Modan" } }, -- passed on
     [2163] = { name="Thistle Bear", family="Bear", levelMin=11, levelMax=12, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Darkshore", 42.56, 46.52} }, zones={ "Darkshore" } },
     [2563] = { name="Plains Creeper", family="Spider", levelMin=32, levelMax=33, speed=2, speedSource="tame", teaches={ {"Bite", 5} }, teachesSource="tame", spots={ {"Arathi Highlands", 40.83, 49.95} }, zones={ "Arathi Highlands" } },
     [3809] = { name="Ashenvale Bear", family="Bear", levelMin=21, levelMax=22, speed=2, speedSource="tame", teaches={ {"Claw", 3} }, teachesSource="tame", spots={ {"Ashenvale", 50.44, 47.83} }, zones={ "Ashenvale" } },
     [4697] = { name="Scorpashi Lasher", family="Scorpid", levelMin=34, levelMax=35, speed=2, speedSource="tame", teaches={ {"Claw", 5}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 40.77, 75.34} }, zones={ "Desolace" } },
+    [5422] = { name="Scorpid Hunter", family="Scorpid", levelMin=41, levelMax=41, speed=2, speedSource="tame", teaches={ {"Claw", 6}, {"Scorpid Poison", 3} }, teachesSource="tame", spots={ {"Tanaris", 52.96, 31.17} }, zones={ "Tanaris" } },

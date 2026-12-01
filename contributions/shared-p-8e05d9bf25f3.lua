@@ -6,3 +6,5 @@
     [3823] = { name="Ghostpaw Runner", family="Wolf", levelMin=19, levelMax=20, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Ashenvale", 26.85, 23.39} }, zones={ "Ashenvale" } },
     [4688] = { name="Bonepaw Hyena", family="Hyena", levelMin=33, levelMax=35, speed=2, speedSource="tame", teaches={ {"Dash", 1} }, teachesSource="tame", spots={ {"Desolace", 45.53, 35.92} }, zones={ "Desolace" } },
     [4696] = { name="Scorpashi Snapper", family="Scorpid", levelMin=30, levelMax=31, speed=2, speedSource="tame", teaches={ {"Claw", 4}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 66.8, 25.5} }, zones={ "Desolace" } },
+    [259267] = { name="Plains Coyote", family="Wolf", levelMin=36, levelMax=37, speed=2, speedSource="tame", teaches={ {"Bite", 5} }, teachesSource="tame", spots={ {"Riverglades", 53.71, 83.24} }, zones={ "Riverglades" } },
+    [259269] = { name="High Plains Buzzard", family="Carrion Bird", levelMin=38, levelMax=39, speed=2, speedSource="tame", teaches={ {"Claw", 5} }, teachesSource="tame", spots={ {"Riverglades", 38.94, 45.24} }, zones={ "Riverglades" } },

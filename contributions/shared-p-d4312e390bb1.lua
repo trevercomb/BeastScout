@@ -9,3 +9,4 @@
     [2731] = { name="Ridge Stalker", family="Cat", levelMin=36, levelMax=37, speed=1.3, speedSource="tame", teaches={ {"Cower", 4}, {"Faster Attack", 5}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Badlands", 54.96, 18.37} }, zones={ "Badlands" } },
     [4697] = { name="Scorpashi Lasher", family="Scorpid", levelMin=34, levelMax=34, speed=2, speedSource="tame", teaches={ {"Claw", 5}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 67.33, 66.3} }, zones={ "Desolace" } },
     [4724] = { name="Sandstrider", family="Tallstrider", levelMin=31, levelMax=31, speed=2, speedSource="tame", teaches={ {"Dash", 1}, {"Dust Cloud", 2} }, teachesSource="tame", spots={ {"Desolace", 40.86, 28.05} }, zones={ "Desolace" } },
+    [270693] = { name="Daggerfang", family="Crocolisk", levelMin=15, levelMax=15, speed=2, speedSource="tame", teaches={ {"Bite", 2}, {"Dismember", 1} }, teachesSource="tame", spots={ {"Loch Modan", 62.98, 50.61} }, zones={ "Loch Modan" } },

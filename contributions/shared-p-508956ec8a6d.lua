@@ -1,4 +1,8 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-508956ec8a6d
+    [1997] = { name="Strigid Hunter", family="Bird of Prey", levelMin=8, levelMax=9, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Teldrassil", 42.55, 45.25} }, zones={ "Teldrassil" } },
+    [2000] = { name="Webwood Silkspinner", family="Spider", levelMin=8, levelMax=9, speed=2, speedSource="tame", teaches={ {"Bite", 2} }, teachesSource="tame", spots={ {"Teldrassil", 33.72, 32.4} }, zones={ "Teldrassil" } },
+    [2001] = { name="Giant Webwood Spider", family="Spider", levelMin=11, levelMax=11, speed=2, speedSource="tame", teaches={ {"Bite", 2} }, teachesSource="tame", spots={ {"Teldrassil", 37.96, 28.4} }, zones={ "Teldrassil" } },
+    [2034] = { name="Feral Nightsaber", family="Cat", levelMin=11, levelMax=11, speed=1.5, speedSource="tame", teaches={ {"Faster Attack", 3} }, teachesSource="tame", spots={ {"Teldrassil", 41.74, 29.37} }, zones={ "Teldrassil" } },
     [259388] = { name="Mystmane", family="Bear", levelMin=13, levelMax=13, speed=1.6, speedSource="tame", teaches={ {"Faster Attack", 2}, {"Swipe", 1} }, teachesSource="tame", spots={ {"Zephras Isle", 59.83, 34.15} }, zones={ "Zephras Isle" } },
