@@ -1,5 +1,13 @@
 # BeastScout changelog
 
+## 0.14.5
+
+- Food kinds shared by players: 52 foods are now bundled, so the green **Diet** line works for many more foods before your own pets have tried them.
+- New from players' tames: Stranglethorn Tigress (Faster Attack 5: a 1.3 cat), Moonstalker Matriarch (Faster Attack 5), Feral Nightsaber (Faster Attack 3), Jaguero Stalker (Cower 5, Prowl 3), Elder Shardtooth (Claw 8), Shardtooth Bear (Claw 7), Thunderhawk Hatchling (Lightning Breath 2), Roving Tallstrider (Cower 4, Dust Cloud 3), Daggerfang (Bite 2, Dismember 1), Plains Coyote (Bite 5), Giant Webwood Spider (Bite 2) and Timber (Bite 2).
+- New spawn points from players: Grizzled Thistle Bear, Greater Thunderhawk, Silithid Creeper and Venomous Cloud Serpent, and more players confirming dozens of other beasts.
+- Hunter's Handbook data updated to 1.0.18.
+- Hunters like you have now shared skills and speeds for 170 beasts (13 the Handbook never had), plus spawn points for 48 more.
+
 ## 0.14.4
 
 - New: the **Diet** line on a beast's tooltip shows the kinds you carry food for in green, and names the food in your bags it eats. The game doesn't say what kind of food an item is, so BeastScout learns it from pets: yours (a pet of the same family always knows) and other BeastScout players', shared in game and bundled with each update. Your pet doesn't need to be out.
