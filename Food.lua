@@ -57,7 +57,7 @@ local function ItemOf(tooltip, data)
 end
 
 function ns.AddFoodLine(tooltip, data)
-    if tooltip ~= GameTooltip or not UnitExists("pet") then return end
+    if tooltip ~= GameTooltip or not UnitExists("pet") or not ns.TooltipShows("itemFood") then return end
     local itemID = ItemOf(tooltip, data)
     local eats = ns.PetCanEat(itemID)
     local name = UnitName("pet")

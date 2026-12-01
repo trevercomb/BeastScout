@@ -31,6 +31,7 @@ Type **/beastscout** or click the minimap button:
 - **Tank:** tank families ranked by health and armor, with the closest one you can tame. Forever's bonuses aren't published, so every BeastScout player's pets are measured and shared to work them out.
 - **This zone:** beasts in your zone that would teach any of your pets something new. BeastScout also lists them by itself when you arrive in a zone (**/beastscout zone auto** turns that off). Pets you haven't had out for 30 days are left out.
 - **Ignore a skill:** **/beastscout ignore cower** stops suggesting a skill for the pet you have out (Cower on a tank, say); ignore it again to bring it back. Each pet keeps its own list, and **Hide** on an Upgrades for my pet row does the same. **Hidden** lists every pet's hidden skills, with **Show** to bring one back.
+- **Settings:** every on/off in one window (**/beastscout settings**, or right-click the minimap button): the minimap button, sharing, the rare beast alert, zone listings, and each line BeastScout adds to tooltips, so you can hide the diet or attack speed if you don't need them.
 - **Search** a skill (*bite 2*), a family (*cat*), a beast's name (*mystmane*, or just *shal*), and more.
 - **Go** puts a waypoint on your map; it clears when you get there. Beasts above your level are hidden.
 - **Daylight UI** users get the window in Daylight UI's look.
@@ -52,7 +53,7 @@ Built-in data: beast data from **Hunter's Handbook** by Wood (GPLv3), family abi
 
 ## Commands
 
-/beastscout (window) · /beastscout find &lt;skill, family, name, fast, tank, upgrades, rares&gt; · /beastscout zone · /beastscout ignore &lt;skill&gt; · /beastscout wish · /beastscout wishlist · /beastscout vendors · /beastscout alert · /beastscout way &lt;number, or zone x y, or x y&gt; · /beastscout way clear · /beastscout export · /beastscout sharing · /beastscout stats · /beastscout minimap · /beastscout help
+/beastscout (window) · /beastscout settings · /beastscout find &lt;skill, family, name, fast, tank, upgrades, rares&gt; · /beastscout zone · /beastscout ignore &lt;skill&gt; · /beastscout wish · /beastscout wishlist · /beastscout vendors · /beastscout alert · /beastscout way &lt;number, or zone x y, or x y&gt; · /beastscout way clear · /beastscout export · /beastscout sharing · /beastscout stats · /beastscout minimap · /beastscout help
 
 Short form: **/bs** works for every command (/bs find tank).
 

@@ -118,8 +118,11 @@ local function AddLines(tooltip, unit)
 
     tooltip:AddLine(HEADER .. " " .. family .. (ns.OnWishlist(npcId) and (GREY .. " (on your wishlist)|r") or ""))
 
+    local Shows = ns.TooltipShows
     local speed, speedFrom = ns.PetSpeed(npcId)
-    if speed then
+    if not Shows("speed") then
+        -- hidden in the settings
+    elseif speed then
         -- Source goes on the left: long right-hand text got clipped in game.
         tooltip:AddDoubleLine("Attack speed" .. speedFrom, string.format("%.1f", speed), 1, 1, 1, 1, 1, 1)
     else
@@ -130,10 +133,12 @@ local function AddLines(tooltip, unit)
     if teaches and #teaches > 0 then
         local parts = {}
         for _, t in ipairs(teaches) do parts[#parts + 1] = t[1] .. " " .. t[2] end
-        tooltip:AddDoubleLine("Teaches" .. teachesFrom, table.concat(parts, ", "), 1, 1, 1, 0.4, 1, 0.4)
+        if Shows("teaches") then
+            tooltip:AddDoubleLine("Teaches" .. teachesFrom, table.concat(parts, ", "), 1, 1, 1, 0.4, 1, 0.4)
+        end
 
         -- Your summoned pet and every pet you've had out.
-        for _, line in ipairs(ns.UpgradeLines(teaches)) do
+        for _, line in ipairs(Shows("upgrades") and ns.UpgradeLines(teaches) or {}) do
             tooltip:AddLine(ns.UPGRADE_COLOR .. line .. "|r", nil, nil, nil, true)
         end
     end
@@ -144,17 +149,22 @@ local function AddLines(tooltip, unit)
         for _, a in ipairs(info.abilities) do
             parts[#parts + 1] = a[2] > 1 and (a[1] .. " (" .. a[2] .. ")") or a[1]
         end
-        tooltip:AddLine(GREY .. "Family: " .. table.concat(parts, ", ") .. "|r", nil, nil, nil, true)
+        if Shows("family") then
+            tooltip:AddLine(GREY .. "Family: " .. table.concat(parts, ", ") .. "|r", nil, nil, nil, true)
+        end
         -- Diet kinds you have food for in green, then that food.
         local kinds = {}
         for kind in info.diet:gmatch("[^,]+") do kinds[#kinds + 1] = kind:match("^%s*(.-)%s*$") end
-        local ok, have, food = pcall(ns.DietFood, family, kinds)
+        local ok, have, food = false, nil, nil
+        if Shows("diet") or Shows("food") then ok, have, food = pcall(ns.DietFood, family, kinds) end
         if not ok then have, food = {}, {} end
         for i, kind in ipairs(kinds) do
             if have[kind] then kinds[i] = FOOD_GREEN .. kind .. "|r" .. GREY end
         end
-        tooltip:AddLine(GREY .. "Diet: " .. table.concat(kinds, ", ") .. "|r", nil, nil, nil, true)
-        if #food > 0 then
+        if Shows("diet") then
+            tooltip:AddLine(GREY .. "Diet: " .. table.concat(kinds, ", ") .. "|r", nil, nil, nil, true)
+        end
+        if #food > 0 and Shows("food") then
             local shown = { unpack(food, 1, math.min(#food, 3)) }
             local more = #food > 3 and (" and " .. (#food - 3) .. " more") or ""
             tooltip:AddLine(GREY .. "Food in your bags: " .. FOOD_GREEN .. table.concat(shown, ", ") .. "|r"
@@ -169,7 +179,7 @@ local function OnTooltipUnit(tooltip)
     local _, unit = tooltip:GetUnit()
     if not unit or ns.IsSecret(unit) then return end
     if UnitIsUnit and UnitExists("pet") and UnitIsUnit(unit, "pet") then
-        ns.AddPetLines(tooltip)
+        if ns.TooltipShows("pet") then ns.AddPetLines(tooltip) end
         return
     end
     ns.Observe(unit)
@@ -308,6 +318,7 @@ f:SetScript("OnEvent", function(self, event, ...)
         ns.StartCollecting(self)
         ns.StartSharing(self)
         ns.CreateMinimapButton()
+        pcall(ns.RegisterOptionsPage)
         -- After the login chat spam, so it isn't lost.
         if C_Timer then C_Timer.After(8, ns.CheckInterface) end
     elseif event == "CHAT_MSG_ADDON" then
@@ -326,6 +337,9 @@ SlashCmdList.BEASTSCOUT = function(msg)
         return
     elseif msg == "export" then
         ns.ShowExport()
+        return
+    elseif msg == "settings" or msg == "options" or msg == "config" then
+        ns.ToggleSettings()
         return
     elseif msg == "minimap" then
         print(HEADER .. ": minimap button " .. (ns.ToggleMinimapButton() and "shown" or "hidden") .. ".")
@@ -435,7 +449,8 @@ SlashCmdList.BEASTSCOUT = function(msg)
     print("  " .. ns.CoverageText(cov) .. ". Every tame you share adds to it!")
     print("  " .. ns.ShareStatus())
     print("  /bs works as a short form of /beastscout for every command.")
-    print("  /beastscout - open the BeastScout window   /beastscout minimap - hide or show its minimap button")
+    print("  /beastscout - open the BeastScout window   /beastscout settings - every on/off in one window, tooltip lines too")
+    print("  /beastscout minimap - hide or show its minimap button (right-click it for settings)")
     print("  /beastscout export - copy your observations   /beastscout reset - forget them")
     print("  /beastscout find bite 2 - beasts that teach a skill (or a family, or a name), closest first   /beastscout way 1 - waypoint to one")
     print("  /beastscout way Ashenvale 42.6 72.1 - waypoint from a guide's coordinates (way 42.6 72.1: your zone)   /beastscout way clear - remove it")

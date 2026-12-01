@@ -55,12 +55,13 @@ Copy this folder to `World of Warcraft\_forever_\Interface\AddOns\BeastScout`, s
 
 ## The BeastScout window
 
-Type `/beastscout` or click the minimap button (paw icon; drag it to move, `/beastscout minimap` hides it). The window has:
+Type `/beastscout` or click the minimap button (paw icon; drag it to move, right-click for settings, `/beastscout minimap` hides it). The window has:
 
 - a search box that takes anything `find` does: a skill (`bite 2`), a family (`cat`), `fast`, `fast cat`, `tank` or `upgrades`
 - quick buttons for **Fastest**, **Tank**, **Upgrades for my pet** (beasts at your level that would teach your current pet something new) and **This zone** (beasts in your zone that would teach any of your pets something new)
 - results with a **Go** button that sets a map waypoint; hover a row to see it in full
 - **My pets** (each pet you've had out, with its skills, and Remove), **Pet stats** and **Export** buttons
+- **Settings** (also `/beastscout settings`, or right-click the minimap button): every on/off in one window, with switches for the minimap button, sharing, the rare beast alert, zone listings and each line BeastScout adds to tooltips (attack speed, skills, upgrades, family skills, diet, food in your bags, your pet's tooltip and food items). Your **Wishlist** and **Hidden skills** open from there too. It's also listed under AddOns in the game's options.
 
 It opens on your pet's upgrades when a pet is out, otherwise on the fastest beasts. If you use Daylight UI, the window takes its look: its window shell, fonts, buttons and colours. With EllesmereUI or ElvUI, the windows are skinned through their skinning APIs (EllesmereUI's can be turned off per addon in its options). This is new, so tell us if something looks off.
 
@@ -69,7 +70,7 @@ It opens on your pet's upgrades when a pet is out, otherwise on the fastest beas
 Everything in the window also works in chat. `/bs` is a short form of `/beastscout` for every command (`/bs find tank`).
 
 
-- `/beastscout`: opens the window. `/beastscout help` lists the commands and how many beasts each source covers.
+- `/beastscout`: opens the window. `/beastscout settings`: the settings window. `/beastscout help` lists the commands and how many beasts each source covers.
 - `/beastscout find upgrades`: beasts at your level that would teach your current pet something new. Grouped by skill: the best rank your pet can learn now from the 2 closest beasts (plus a weaker rank if it's closer), and, greyed, a higher rank within your level that your pet is too young for, with the pet level it needs. Shows training point costs. Skills you've already learned say **train it at Beast Training** instead of naming a beast: BeastScout reads the Beast Training window whenever you open it (Forever shows it in the class trainer window), and uses its pet level requirements over Hunter's Handbook's.
 - `/beastscout zone`: beasts in the zone you're in, up to your level, that would teach any of your pets (the one out and every one you've had out) a rank it can't already get at Beast Training. Only the best rank of each skill found in the zone is listed, closest first, with waypoints; greyed ones need an older pet. BeastScout lists them on its own when you arrive in a zone (once per zone each session); `/beastscout zone auto` turns that off or on. Pets you haven't had out for 30 days are left out, here and in tooltips' upgrade lines (they stay in My pets).
 - `/beastscout ignore cower`: stops suggesting a skill for the pet you have out (Cower on a tank, say), in tooltips, the zone list and its upgrades; ignoring it again brings it back. `/beastscout ignore` lists what that pet ignores. Each pet keeps its own list. In the window, **Hide** on an Upgrades for my pet row does the same, and **Hidden** (shown there once a skill is hidden, or `/beastscout find hidden`) lists every pet's hidden skills with a **Show** button to bring each back.

@@ -44,6 +44,7 @@ local SKINNERS = {
             input = S.EditBox and function(e) S.EditBox(e) end,
             close = S.CloseButton and function(b) S.CloseButton(b) end,
             scrollbar = S.ScrollBar and function(s) S.ScrollBar(s) end,
+            checkbox = S.CheckBox and function(c) S.CheckBox(c) end,
             font = S.Font and function(fs) S.Font(fs) end,
         }
     end,
@@ -62,6 +63,7 @@ local SKINNERS = {
             input = Method("HandleEditBox"),
             close = Method("HandleCloseButton"),
             scrollbar = Method("HandleScrollBar"),
+            checkbox = Method("HandleCheckBox"),
         }
     end,
 }
@@ -172,7 +174,7 @@ local function Close(f)
     return close
 end
 
-ns.Look = { Daylight = Daylight, Color = Color, Text = Text, Shell = Shell, Close = Close, Skin = Skin }
+ns.Look = { Daylight = Daylight, Color = Color, Text = Text, Shell = Shell, Close = Close, Skin = Skin, Button = Button }
 
 local function SavePosition(f)
     local point, _, relativePoint, x, y = f:GetPoint(1)
@@ -260,6 +262,10 @@ local function Make()
         heading:SetText("|cffabd473BeastScout|r")
     end
     Close(f)
+    local settings = Button(f, "Settings", 80)
+    f.settings = settings
+    settings:SetPoint("TOPRIGHT", -44, -12)
+    settings:SetScript("OnClick", function() ns.ToggleSettings() end)
 
     -- Search box: anything /beastscout find understands.
     local search
@@ -459,7 +465,9 @@ function ns.CreateMinimapButton()
     b:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
     b:RegisterForClicks("AnyUp")
     b:RegisterForDrag("LeftButton")
-    b:SetScript("OnClick", function() ns.ToggleUI() end)
+    b:SetScript("OnClick", function(_, button)
+        if button == "RightButton" then ns.ToggleSettings() else ns.ToggleUI() end
+    end)
     b:SetScript("OnDragStart", function(self)
         self:SetScript("OnUpdate", function()
             local mx, my = Minimap:GetCenter()
@@ -474,8 +482,7 @@ function ns.CreateMinimapButton()
     b:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:SetText("|cffabd473BeastScout|r")
-        GameTooltip:AddLine("Click to open, drag to move.", 1, 1, 1)
-        GameTooltip:AddLine("/beastscout minimap hides this button.", 0.62, 0.62, 0.62)
+        GameTooltip:AddLine("Click to open, right-click for settings, drag to move.", 1, 1, 1)
         GameTooltip:Show()
     end)
     b:SetScript("OnLeave", function() GameTooltip:Hide() end)

@@ -20,4 +20,5 @@ Advice.lua
 Food.lua
 Share.lua
 UI.lua
+Settings.lua
 BeastScout.lua

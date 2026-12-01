@@ -1,5 +1,9 @@
 # BeastScout changelog
 
+## Unreleased
+
+- New: a **Settings** window with every on/off in one place: the minimap button, sharing, the rare beast alert, listing upgrades when you arrive in a zone, and a switch for each line BeastScout adds to tooltips (attack speed, skills, upgrades, family skills, diet, food in your bags, your pet's tooltip and food items). Open it with the **Settings** button in the BeastScout window, `/beastscout settings`, right-clicking the minimap button, or from AddOns in the game's options. Your wishlist and hidden skills open from there too. The slash commands still work.
+
 ## 0.14.5
 
 - Food kinds shared by players: 52 foods are now bundled, so the green **Diet** line works for many more foods before your own pets have tried them.

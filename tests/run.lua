@@ -88,7 +88,7 @@ end
 -- Load the addon in .toc order ---------------------------------------------------
 
 local ns = {}
-for _, file in ipairs({ "Data.lua", "Training.lua", "Locale.lua", "Community.lua", "PetStats.lua", "FoodKinds.lua", "Handbook.lua", "Collect.lua", "Advice.lua", "Food.lua", "Share.lua", "UI.lua", "BeastScout.lua" }) do
+for _, file in ipairs({ "Data.lua", "Training.lua", "Locale.lua", "Community.lua", "PetStats.lua", "FoodKinds.lua", "Handbook.lua", "Collect.lua", "Advice.lua", "Food.lua", "Share.lua", "UI.lua", "Settings.lua", "BeastScout.lua" }) do
     local chunk = assert(loadfile(file))
     chunk("BeastScout", ns)
 end
@@ -709,6 +709,64 @@ check("Go button sets a waypoint (or explains why not)", printed[#printed]:find(
 SlashCmdList.BEASTSCOUT("")
 check("/beastscout again closes it", not win._shown)
 
+-- Settings window: every on/off in one place, tooltip lines included.
+do
+    local function settingRow(label)
+        for _, row in ipairs(_G.BeastScoutSettingsFrame.rows) do
+            if row.label._text == label then return row end
+        end
+    end
+    local function prairieWolf()
+        units.mouseover = { name = "Prairie Wolf", family = "Wolf", level = 6, guid = "Creature-0-1-2-3-2958-0000ABCD" }
+        resetTooltip("mouseover")
+        hooked(tooltip)
+        return tooltipText()
+    end
+    SlashCmdList.BEASTSCOUT("settings")
+    local sf = _G.BeastScoutSettingsFrame
+    check("/beastscout settings opens the settings window", sf and sf._shown)
+    check("settings: every setting has a row", sf and #sf.rows == 13, sf and #sf.rows)
+    local before = prairieWolf()
+    check("tooltip: speed and family shown by default", before:find("Attack speed", 1, true) and before:find("Family: ", 1, true), before)
+    local speedRow = settingRow("Attack speed")
+    speedRow._scripts.OnClick(speedRow)
+    local family = settingRow("Family skills")
+    family.toggle._scripts.OnClick(family.toggle) -- the box itself works too
+    text = prairieWolf()
+    check("tooltip: hidden lines go", not text:find("Attack speed", 1, true) and not text:find("Family: ", 1, true)
+        and text:find("Teaches", 1, true) and text:find("Diet: ", 1, true), text)
+    check("tooltip: only what you hid is saved", BeastScoutDB.tooltipHide.speed and BeastScoutDB.tooltipHide.family
+        and BeastScoutDB.tooltipHide.diet == nil)
+    speedRow._scripts.OnClick(speedRow)
+    family._scripts.OnClick(family)
+    check("tooltip: shown again, nothing left saved", BeastScoutDB.tooltipHide == nil and prairieWolf() == before)
+    local sharing = settingRow("Share with other BeastScout players")
+    local was = ns.SharingOn()
+    sharing._scripts.OnClick(sharing)
+    check("settings: sharing switch", ns.SharingOn() == not was)
+    sharing._scripts.OnClick(sharing)
+    local mm = settingRow("Minimap button")
+    mm._scripts.OnClick(mm)
+    check("settings: minimap switch", BeastScoutDB.minimap.hide == true)
+    mm._scripts.OnClick(mm)
+    check("settings: minimap back", not BeastScoutDB.minimap.hide)
+    local alert = settingRow("Rare beast alert")
+    alert._scripts.OnClick(alert)
+    check("settings: rare alert switch", ns.RareAlertOn() == false)
+    SlashCmdList.BEASTSCOUT("alert")
+    sf._scripts.OnShow(sf)
+    check("settings: the slash command and the window agree", ns.RareAlertOn() == true)
+    sf.lists.wishlist._scripts.OnClick(sf.lists.wishlist)
+    check("settings: Wishlist opens the list", _G.BeastScoutFrame._shown and _G.BeastScoutFrame.search._text == "wishlist",
+        _G.BeastScoutFrame.search._text)
+    SlashCmdList.BEASTSCOUT("settings")
+    check("/beastscout settings again closes it", not sf._shown)
+    _G.BeastScoutFrame.settings._scripts.OnClick(_G.BeastScoutFrame.settings)
+    check("the window's Settings button opens it", sf._shown)
+    ns.ToggleSettings()
+    SlashCmdList.BEASTSCOUT("")
+end
+
 -- With Daylight UI loaded, the window is built from its API.
 local used = {}
 local function dui(kind)
@@ -741,6 +799,24 @@ check("Daylight UI: rows still fill", dwin.rows[1]._shown and dwin.rows[1].text.
 check("Daylight UI: row buttons labelled on their own text", dwin.rows[1].way.text._text == "Go", dwin.rows[1].way.text._text)
 ns.ShowExport()
 check("Daylight UI: export window too", used.Skin == 2 and used.Close == 2, used)
+do
+    local switches = {}
+    DaylightUI.API.Switch = function()
+        local sw = UIFake()
+        sw.SetOn = function(on) sw.on = on end
+        switches[#switches + 1] = sw
+        return sw
+    end
+    ns.ResetSettings()
+    ns.ToggleSettings()
+    check("Daylight UI: settings use its switches, set from the settings", #switches == 13 and switches[1].on == true
+        and used.Skin == 3, #switches)
+    switches[1]._scripts.OnClick(switches[1])
+    check("Daylight UI: flipping a switch", switches[1].on == false and BeastScoutDB.minimap.hide == true)
+    switches[1]._scripts.OnClick(switches[1])
+    ns.ResetSettings()
+    DaylightUI.API.Switch = nil
+end
 DaylightUI = { API = { major = 2, Skin = function() end } }
 ns.ResetUI()
 used = {}
