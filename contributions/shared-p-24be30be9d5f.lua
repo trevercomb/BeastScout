@@ -6,3 +6,4 @@
     [3809] = { name="Ashenvale Bear", family="Bear", levelMin=21, levelMax=22, speed=2, speedSource="tame", teaches={ {"Claw", 3} }, teachesSource="tame", spots={ {"Ashenvale", 42.52, 59.63} }, zones={ "Ashenvale" } },
     [3823] = { name="Ghostpaw Runner", family="Wolf", levelMin=19, levelMax=20, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Ashenvale", 17.97, 32.06} }, zones={ "Ashenvale" } },
     [4067] = { name="Twilight Runner", family="Cat", levelMin=24, levelMax=24, speed=1.3, speedSource="tame", teaches={ {"Cower", 2}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stonetalon Mountains", 34.76, 8.3} }, zones={ "Stonetalon Mountains" } },
+    [271334] = { name="Maddened Rotclaw", family="Bear", levelMin=25, levelMax=26, speed=2, speedSource="tame", teaches={ {"Swipe", 2} }, teachesSource="tame", spots={ {"Wetlands", 57.88, 45.52} }, zones={ "Wetlands" } },

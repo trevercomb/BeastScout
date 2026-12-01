@@ -1,7 +1,6 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-1f7df75376c0
-    [1087] = { name="Sawtooth Snapper", family="Crocolisk", levelMin=41, levelMax=41, speed=2, speedSource="tame", teaches={ {"Bite", 6} }, teachesSource="tame", spots={ {"Swamp of Sorrows", 75.94, 6.09} }, zones={ "Swamp of Sorrows" } }, -- passed on
     [1111] = { name="Leech Stalker", family="Spider", levelMin=21, levelMax=22, teaches={ {"Web", 1} }, teachesSource="lore", spots={ {"Wetlands", 58.83, 63.97} }, zones={ "Wetlands" } }, -- passed on
     [1553] = { name="Greater Duskbat", family="Bat", levelMin=6, levelMax=7, speed=2, speedSource="tame", teaches={ {"Cower", 1} }, teachesSource="tame", spots={ {"Tirisfal Glades", 66.55, 60.58} }, zones={ "Tirisfal Glades" } }, -- passed on
     [1797] = { name="Giant Grizzled Bear", family="Bear", levelMin=12, levelMax=13, speed=2, speedSource="tame", teaches={ {"Swipe", 1} }, teachesSource="tame", spots={ {"Silverpine Forest", 52.35, 58.53} }, zones={ "Silverpine Forest" } }, -- passed on

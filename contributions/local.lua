@@ -80,6 +80,8 @@
     [2563] = { name="Plains Creeper", family="Spider", levelMin=32, levelMax=33, spots={ {"Arathi Highlands", 43.94, 75.07}, {"Arathi Highlands", 22.69, 36.94}, {"Arathi Highlands", 22.5, 34.58}, {"Arathi Highlands", 27.58, 35.84} }, zones={ "Arathi Highlands" } },
     [2578] = { name="Young Mesa Buzzard", family="Carrion Bird", levelMin=31, levelMax=32, spots={ {"Arathi Highlands", 43.09, 68.17} }, zones={ "Arathi Highlands" } },
     [2580] = { name="Elder Mesa Buzzard", family="Carrion Bird", levelMin=38, levelMax=38, spots={ {"Arathi Highlands", 27.22, 68.41} }, zones={ "Arathi Highlands" } },
+    [2923] = { name="Mangy Silvermane", family="Wolf", levelMin=41, levelMax=42, spots={ {"The Hinterlands", 14.77, 48.47}, {"The Hinterlands", 17.32, 47.65}, {"The Hinterlands", 21.4, 54.87} }, zones={ "The Hinterlands" } },
+    [2924] = { name="Silvermane Wolf", family="Wolf", levelMin=43, levelMax=44, spots={ {"The Hinterlands", 28.05, 54.33}, {"The Hinterlands", 36.8, 45.74} }, zones={ "The Hinterlands" } },
     [3244] = { name="Greater Plainstrider", family="Tallstrider", levelMin=11, levelMax=12, spots={ {"The Barrens", 48.02, 28.03} }, zones={ "The Barrens" } },
     [3245] = { name="Ornery Plainstrider", family="Tallstrider", levelMin=16, levelMax=17, spots={ {"The Barrens", 49.49, 52.03}, {"The Barrens", 38.26, 28.83}, {"The Barrens", 54.51, 48.52} }, zones={ "The Barrens" } },
     [3249] = { name="Greater Thunderhawk", family="Wind Serpent", levelMin=24, levelMax=24, spots={ {"The Barrens", 45.67, 72.86} }, zones={ "The Barrens" } },

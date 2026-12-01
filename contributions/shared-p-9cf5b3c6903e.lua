@@ -1,7 +1,6 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-9cf5b3c6903e
-    [1087] = { name="Sawtooth Snapper", family="Crocolisk", levelMin=41, levelMax=41, speed=2, speedSource="tame", teaches={ {"Bite", 6} }, teachesSource="tame", spots={ {"Swamp of Sorrows", 87.99, 32.88} }, zones={ "Swamp of Sorrows" } }, -- passed on
     [1125] = { name="Crag Boar", family="Boar", levelMin=5, levelMax=6, speed=2, speedSource="tame", teaches={ {"Charge", 1} }, teachesSource="tame", spots={ {"Dun Morogh", 42.97, 58.67} }, zones={ "Dun Morogh" } }, -- passed on
     [1132] = { name="Timber", family="Wolf", levelMin=10, levelMax=10, speed=2, speedSource="tame", teaches={ {"Bite", 2} }, teachesSource="tame", spots={ {"Dun Morogh", 35.03, 41.39} }, zones={ "Dun Morogh" } },
     [1189] = { name="Black Bear Patriarch", family="Bear", levelMin=16, levelMax=16, speed=2, speedSource="tame", teaches={ {"Claw", 3} }, teachesSource="tame", spots={ {"Loch Modan", 58.29, 23.96} }, zones={ "Loch Modan" } },
