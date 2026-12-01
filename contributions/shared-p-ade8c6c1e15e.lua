@@ -2,8 +2,13 @@
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-ade8c6c1e15e
     [628] = { name="Devastador negro", family="Wolf", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Bite", 4} }, teachesSource="tame", spots={ {"Duskwood", 52.44, 61.5} }, zones={ "Duskwood" } },
+    [684] = { name="Pantera Faucesombría", family="Cat", levelMin=37, levelMax=37, speed=1.5, speedSource="tame", teaches={ {"Faster Attack", 3}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 48.61, 20.82} }, zones={ "Stranglethorn Vale" } },
     [1015] = { name="Raptor de las Tierras Altas", family="Raptor", levelMin=23, levelMax=24, speed=2, speedSource="tame", teaches={ {"Savage Rend", 2} }, teachesSource="tame", spots={ {"Wetlands", 55.95, 28.43} }, zones={ "Wetlands" } },
     [1022] = { name="Segador jaspeado", family="Raptor", levelMin=25, levelMax=26, speed=2, speedSource="tame", teaches={ {"Savage Rend", 2} }, teachesSource="tame", spots={ {"Wetlands", 34.86, 45.23} }, zones={ "Wetlands" } },
     [1225] = { name="Viejo Tiznado", family="Bear", levelMin=20, levelMax=20, speed=2, speedSource="tame", teaches={ {"Claw", 3} }, teachesSource="tame", spots={ {"Loch Modan", 39.67, 61.9} }, zones={ "Loch Modan" } },
     [2384] = { name="León de montaña famélico", family="Cat", levelMin=23, levelMax=24, speed=1.2, speedSource="tame", teaches={ {"Cower", 2}, {"Faster Attack", 6} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 54.3, 45.93} }, zones={ "Hillsbrad Foothills" } },
+    [2563] = { name="Trepador de las llanuras", family="Spider", levelMin=32, levelMax=33, speed=2, speedSource="tame", teaches={ {"Bite", 5} }, teachesSource="tame", spots={ {"Arathi Highlands", 42.53, 53.42} }, zones={ "Arathi Highlands" } },
+    [2727] = { name="Coyote del risco", family="Wolf", levelMin=35, levelMax=36, speed=2, speedSource="tame", teaches={ {"Bite", 5}, {"Dash", 1} }, teachesSource="tame", spots={ {"Badlands", 52.62, 16.76} }, zones={ "Badlands" } },
+    [2731] = { name="Acechador de la cresta", family="Cat", levelMin=36, levelMax=37, speed=1.3, speedSource="tame", teaches={ {"Cower", 4}, {"Faster Attack", 5}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Badlands", 44.04, 36.7} }, zones={ "Badlands" } },
     [3810] = { name="Oso viejo de Vallefresno", family="Bear", levelMin=25, levelMax=25, speed=2, speedSource="tame", teaches={ {"Claw", 4} }, teachesSource="tame", spots={ {"Ashenvale", 62.9, 69.25} }, zones={ "Ashenvale" } },
+    [4697] = { name="Azotador Scorpashi", family="Scorpid", levelMin=34, levelMax=35, speed=2, speedSource="tame", teaches={ {"Claw", 5}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 71.61, 58.96} }, zones={ "Desolace" } },

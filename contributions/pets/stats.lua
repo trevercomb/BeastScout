@@ -401,6 +401,7 @@
     { author="p-53fd8759ab35", family="Bear", level=56, health=3924, armor=4223, loyalty=1, hunterStamina=202, hunterArmor=2360 },
     { author="p-53fd8759ab35", family="Bear", level=59, health=4333, armor=5092 },
     { author="p-53fd8759ab35", family="Bear", level=60, health=4484, armor=2733, loyalty=6, hunterArmor=2378 },
+    { author="p-53fd8759ab35", family="Bird of Prey", level=56, health=3677, armor=4027, loyalty=1, hunterStamina=222, hunterArmor=2265 },
     { author="p-53fd8759ab35", family="Cat", level=59, health=3960, armor=4171 },
     { author="p-53fd8759ab35", family="Cat", level=60, health=4069, armor=2934, loyalty=6, hunterArmor=2296 },
     { author="p-53fd8759ab35", family="Wolf", level=57, health=3801, armor=4283 },

@@ -1,6 +1,7 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-6467ea8a4883
+    [684] = { name="Shadowmaw Panther", family="Cat", levelMin=37, levelMax=38, speed=1.5, speedSource="tame", teaches={ {"Faster Attack", 3}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 49.72, 23.83} }, zones={ "Stranglethorn Vale" } },
     [1111] = { name="Leech Stalker", family="Spider", levelMin=21, levelMax=22, teaches={ {"Web", 1} }, teachesSource="lore", spots={ {"Wetlands", 52.45, 63.48} }, zones={ "Wetlands" } }, -- passed on
     [1553] = { name="Greater Duskbat", family="Bat", levelMin=6, levelMax=7, speed=2, speedSource="tame", teaches={ {"Cower", 1} }, teachesSource="tame", spots={ {"Tirisfal Glades", 60.69, 58.48} }, zones={ "Tirisfal Glades" } }, -- passed on
     [2350] = { name="Forest Moss Creeper", family="Spider", levelMin=20, levelMax=21, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 57.89, 29.38} }, zones={ "Hillsbrad Foothills" } },
