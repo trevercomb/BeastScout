@@ -1,8 +1,12 @@
 # BeastScout changelog
 
-## Unreleased
+## 0.14.6
 
 - New: a **Settings** window with every on/off in one place: the minimap button, sharing, the rare beast alert, listing upgrades when you arrive in a zone, and a switch for each line BeastScout adds to tooltips (attack speed, skills, upgrades, family skills, diet, food in your bags, your pet's tooltip and food items). Open it with the **Settings** button in the BeastScout window, `/beastscout settings`, right-clicking the minimap button, or from AddOns in the game's options. Your wishlist and hidden skills open from there too. The slash commands still work.
+- New from players' tames: Venomhide Ravasaur (Savage Rend 5), Cloud Serpent (Lightning Breath 3), Scorpid Reaver (Claw 4, Scorpid Poison 2), Slydris (Bite 1, Faster Attack 3: a 1.5 pet), Shadowmaw Panther (Faster Attack 3, Prowl 1), Freshwater Crocolisk (Dismember 3), Stranglethorn Raptor (Savage Rend 2), Jungle Stalker (Savage Rend 3) and Deepmoss Venomspitter (Web 1).
+- New spawn points from players: Mangy Silvermane and Silvermane Wolf in the Hinterlands, and more players confirming about 50 other beasts.
+- More food kinds shared by players: 57 foods bundled, 25 of them pinned to one kind (was 17).
+- Hunters like you have now shared skills and speeds for 178 beasts (16 the Handbook never had), plus spawn points for 49 more.
 
 ## 0.14.5
 

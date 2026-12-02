@@ -1544,6 +1544,8 @@ do
     C_PetInfo.GetPetFoodTypes = function() return diet end
     edible = { [117] = true, [4592] = true }
     BeastScoutDB.foodKinds = nil
+    -- Start from no shared food kinds; the bundled list grows with every sync.
+    ns.FOOD_KINDS = {}
     local function beast(name, family, id)
         units.mouseover = { name = name, family = family, level = 10, guid = "Creature-0-1-2-3-" .. id .. "-0000ABCD" }
         resetTooltip("mouseover")
