@@ -1,7 +1,6 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-6ad8c0809da0
-    [772] = { name="Stranglethorn Tigress", family="Cat", levelMin=37, levelMax=38, speed=1.3, speedSource="tame", teaches={ {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 39.4, 33.52} }, zones={ "Stranglethorn Vale" } }, -- passed on
     [1132] = { name="Timber", family="Wolf", levelMin=10, levelMax=10, speed=2, speedSource="tame", teaches={ {"Bite", 2} }, teachesSource="tame", spots={ {"Dun Morogh", 35.03, 41.39} }, zones={ "Dun Morogh" } },
     [1189] = { name="Black Bear Patriarch", family="Bear", levelMin=16, levelMax=16, speed=2, speedSource="tame", teaches={ {"Claw", 3} }, teachesSource="tame", spots={ {"Loch Modan", 58.29, 23.96} }, zones={ "Loch Modan" } },
     [1765] = { name="Worg", family="Wolf", levelMin=10, levelMax=11, speed=2, speedSource="tame", teaches={ {"Bite", 2}, {"Furious Howl", 1} }, teachesSource="tame", spots={ {"Silverpine Forest", 46.03, 43.78} }, zones={ "Silverpine Forest" } }, -- passed on
@@ -12,7 +11,6 @@
     [3121] = { name="Durotar Tiger", family="Cat", levelMin=7, levelMax=8, speed=1.3, speedSource="tame", teaches={ {"Cower", 1}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Durotar", 62.9, 95.96} }, zones={ "Durotar" } }, -- passed on
     [3226] = { name="Corrupted Scorpid", family="Scorpid", levelMin=10, levelMax=11, speed=2, speedSource="tame", teaches={ {"Scorpid Poison", 1} }, teachesSource="tame", spots={ {"Durotar", 34.92, 48.49} }, zones={ "Durotar" } }, -- passed on
     [3247] = { name="Thunderhawk Hatchling", family="Wind Serpent", levelMin=18, levelMax=20, speed=2, speedSource="tame", teaches={ {"Lightning Breath", 2} }, teachesSource="tame", spots={ {"The Barrens", 47.49, 50.79} }, zones={ "The Barrens" } }, -- passed on
-    [3255] = { name="Sunscale Screecher", family="Raptor", levelMin=13, levelMax=15, speed=2, speedSource="tame", teaches={ {"Savage Rend", 1} }, teachesSource="tame", spots={ {"The Barrens", 56.85, 42.64} }, zones={ "The Barrens" } }, -- passed on
     [3424] = { name="Thunderhawk Cloudscraper", family="Wind Serpent", levelMin=20, levelMax=22, speed=2, speedSource="tame", teaches={ {"Lightning Breath", 2} }, teachesSource="tame", spots={ {"The Barrens", 44.74, 63.89} }, zones={ "The Barrens" } }, -- passed on
     [3425] = { name="Savannah Prowler", family="Cat", levelMin=14, levelMax=15, speed=1.4, speedSource="tame", teaches={ {"Faster Attack", 4} }, teachesSource="tame", spots={ {"The Barrens", 42, 31.51} }, zones={ "The Barrens" } }, -- passed on
     [3461] = { name="Oasis Snapjaw", family="Turtle", levelMin=15, levelMax=16, speed=2, speedSource="tame", teaches={ {"Bite", 2} }, teachesSource="tame", spots={ {"The Barrens", 45.92, 41.05} }, zones={ "The Barrens" } }, -- passed on
@@ -20,8 +18,7 @@
     [3820] = { name="Wildthorn Venomspitter", family="Spider", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Web", 2} }, teachesSource="tame", spots={ {"Ashenvale", 69.77, 62.64} }, zones={ "Ashenvale" } }, -- passed on
     [4126] = { name="Crag Stalker", family="Cat", levelMin=25, levelMax=26, speed=1.6, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 2} }, teachesSource="tame", spots={ {"Thousand Needles", 34.57, 26.49} }, zones={ "Thousand Needles" } }, -- passed on
     [4127] = { name="Hecklefang Hyena", family="Hyena", levelMin=15, levelMax=16, speed=2, speedSource="tame", teaches={ {"Tendon Rip", 1} }, teachesSource="tame", spots={ {"The Barrens", 45.18, 17.58} }, zones={ "The Barrens" } }, -- passed on
-    [4249] = { name="Pesterhide Snarler", family="Hyena", levelMin=28, levelMax=29, teaches={ {"Tendon Rip", 2} }, teachesSource="lore", spots={ {"Thousand Needles", 26.39, 25.93} }, zones={ "Thousand Needles" } }, -- passed on
-    [5807] = { name="The Rake", family="Cat", levelMin=9, levelMax=10, speed=1.2, speedSource="tame", teaches={ {"Faster Attack", 6} }, teachesSource="tame", spots={ {"Mulgore", 51.98, 28.68} }, zones={ "Mulgore" } }, -- passed on
+    [6508] = { name="Venomhide Ravasaur", family="Raptor", levelMin=50, levelMax=51, speed=2, speedSource="tame", teaches={ {"Savage Rend", 5} }, teachesSource="tame", spots={ {"Un'Goro Crater", 66.11, 42.17} }, zones={ "Un'Goro Crater" } }, -- passed on
     [7445] = { name="Elder Shardtooth", family="Bear", levelMin=57, levelMax=58, speed=2, speedSource="tame", teaches={ {"Claw", 8} }, teachesSource="tame", spots={ {"Winterspring", 61.28, 54.13} }, zones={ "Winterspring" } }, -- passed on
     [248299] = { name="Elmpaw", family="Bear", levelMin=12, levelMax=12, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Elwynn Forest", 74.54, 38.11} }, zones={ "Elwynn Forest" } },
     [251245] = { name="Prideclaw", family="Cat", levelMin=5, levelMax=6, speed=1.4, speedSource="tame", teaches={ {"Cower", 1}, {"Faster Attack", 4} }, teachesSource="tame", spots={ {"Zephras Isle", 41.45, 49.58} }, zones={ "Zephras Isle" } },

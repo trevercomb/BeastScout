@@ -2,4 +2,5 @@
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-55eb76173616
     [2960] = { name="Prairie Wolf Alpha", family="Wolf", levelMin=9, levelMax=10, speed=1.4, speedSource="tame", teaches={ {"Bite", 2}, {"Faster Attack", 4} }, teachesSource="tame", spots={ {"Mulgore", 57.46, 64.31} }, zones={ "Mulgore" } },
+    [3110] = { name="Dreadmaw Crocolisk", family="Crocolisk", levelMin=9, levelMax=11, speed=2, speedSource="tame", teaches={ {"Bite", 1} }, teachesSource="tame", spots={ {"Durotar", 37.52, 17.41} }, zones={ "Durotar" } },
     [3127] = { name="Venomtail Scorpid", family="Scorpid", levelMin=9, levelMax=10, speed=2, speedSource="tame", teaches={ {"Claw", 2}, {"Scorpid Poison", 1} }, teachesSource="tame", spots={ {"Durotar", 41.19, 19.23} }, zones={ "Durotar" } },
