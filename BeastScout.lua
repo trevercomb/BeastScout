@@ -313,7 +313,14 @@ f:SetScript("OnEvent", function(self, event, ...)
         BeastScoutDB = BeastScoutDB or {}
         BeastScoutDB.npcs = BeastScoutDB.npcs or {}
 
-        if select(2, UnitClass("player")) ~= "HUNTER" then return end
+        -- Hunters only, unless BeastScoutDB.anyClass is set (no command or
+        -- setting; /run BeastScoutDB.anyClass=true). Then other classes get
+        -- everything, but share as passed on (Share.lua Pump): they send the
+        -- hunter's saved data under another name, which mustn't count twice.
+        if select(2, UnitClass("player")) ~= "HUNTER" then
+            if BeastScoutDB.anyClass ~= true then return end
+            ns.NOT_HUNTER = true
+        end
         HookTooltip()
         ns.StartCollecting(self)
         ns.StartSharing(self)

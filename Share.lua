@@ -544,15 +544,21 @@ local function Pump()
     end
     queued[item.key] = nil
     local msg
+    -- A non-hunter with anyClass on (see BeastScout.lua) shares the hunter's
+    -- saved data, so its own records go out as passed on (counted half, never
+    -- confirming anything alone) and its pet stats and food not at all:
+    -- otherwise one player would count as two.
     if item.food then
-        msg = ns.EncodeFood(item.itemID, BeastScoutDB.foodKinds and BeastScoutDB.foodKinds[item.itemID])
+        if not ns.NOT_HUNTER then
+            msg = ns.EncodeFood(item.itemID, BeastScoutDB.foodKinds and BeastScoutDB.foodKinds[item.itemID])
+        end
     elseif item.stat then
         local byLevel = BeastScoutDB.petStats and BeastScoutDB.petStats[item.family]
-        msg = ns.EncodeStat(item.family, item.level, byLevel and byLevel[item.level])
+        if not ns.NOT_HUNTER then msg = ns.EncodeStat(item.family, item.level, byLevel and byLevel[item.level]) end
     elseif item.passed then
         msg = ns.EncodeRecord(item.npcId, PassOnRecord(item.npcId), true)
     else
-        msg = ns.EncodeRecord(item.npcId, BeastScoutDB.npcs[item.npcId])
+        msg = ns.EncodeRecord(item.npcId, BeastScoutDB.npcs[item.npcId], ns.NOT_HUNTER)
     end
     if msg and ns.SharingOn() then Send(msg, item.channel) end
     C_Timer.After(SEND_GAP, Pump)
@@ -882,6 +888,7 @@ function ns.ShareStatus()
         and (" Virtual realm right now: " .. realm .. "; live sharing reaches players on the same one.") or ""
     return "Sharing: on, " .. where .. ". Heard from " .. Peers() .. " BeastScout players this hour; "
         .. n .. " beasts shared with you." .. realmText
+        .. (ns.NOT_HUNTER and " Not a hunter: what you send counts as passed on, and pet stats and food aren't sent." or "")
 end
 
 function ns.ForgetGuildData()

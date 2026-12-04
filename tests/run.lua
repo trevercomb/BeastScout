@@ -1802,6 +1802,25 @@ do
     ns.OnAddonMessage("BeastScout", lore("Bite2"), "GUILD", "Faramir")
     check("off: nothing sent or taken", #sent == 0 and BeastScoutDB.guildReports[1201].Faramir == nil)
     ns.ToggleSharing()
+    -- A non-hunter with anyClass on: hears shares; its own records go out passed on.
+    ns.NOT_HUNTER = true
+    sent = {}
+    ns.QueueShare(1201)
+    runTimers()
+    ns.OnAddonMessage("BeastScout", lore("Bite2"), "GUILD", "Faramir")
+    check("not a hunter: own record sent as passed on", #sent == 2 and sent[1][2]:sub(1, 3) == "P1;", sent[1] and sent[1][2])
+    check("not a hunter: shares still taken", BeastScoutDB.guildReports[1201].Faramir ~= nil)
+    sent = {}
+    BeastScoutDB.sharedAt = nil
+    BeastScoutDB.petStats = { Cat = { [20] = { health = 500, armor = 600, time = 1 } } }
+    BeastScoutDB.foodKinds = { [117] = { Meat = "ate" } }
+    ns.ShareAll()
+    runTimers()
+    local dataOut = false
+    for _, s in ipairs(sent) do dataOut = dataOut or s[2]:find("^S1;") or s[2]:find("^F1;") or s[2]:find("^R1;") end
+    check("not a hunter: no pet stats, food or first-hand records sent", #sent >= 1 and not dataOut, #sent)
+    BeastScoutDB.petStats, BeastScoutDB.foodKinds, BeastScoutDB.sharedAt = nil, nil, nil
+    ns.NOT_HUNTER = nil
     ns.ForgetGuildData()
     check("forget guild data", next(BeastScoutDB.guild) == nil)
     C_ChatInfo, IsInGuild, IsInGroup = nil, nil, nil
