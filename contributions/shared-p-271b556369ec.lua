@@ -9,3 +9,4 @@
     [2505] = { name="Saltwater Snapjaw", family="Turtle", levelMin=49, levelMax=50, speed=2, speedSource="tame", teaches={ {"Bite", 7} }, teachesSource="tame", spots={ {"The Hinterlands", 85.29, 59.17} }, zones={ "The Hinterlands" } },
     [5268] = { name="Ironfur Bear", family="Bear", levelMin=41, levelMax=42, speed=2, speedSource="tame", teaches={ {"Claw", 6}, {"Swipe", 3} }, teachesSource="tame", spots={ {"Feralas", 81.01, 39.47} }, zones={ "Feralas" } },
     [5274] = { name="Ironfur Patriarch", family="Bear", levelMin=48, levelMax=49, speed=2, speedSource="tame", teaches={ {"Claw", 7} }, teachesSource="tame", spots={ {"Feralas", 43.19, 21.43} }, zones={ "Feralas" } },
+    [8958] = { name="Angerclaw Mauler", family="Bear", levelMin=49, levelMax=50, speed=2, speedSource="tame", teaches={ {"Claw", 7}, {"Swipe", 4} }, teachesSource="tame", spots={ {"Felwood", 38.44, 46.88} }, zones={ "Felwood" } },
