@@ -2,8 +2,11 @@
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-24be30be9d5f
     [345] = { name="Bellygrub", family="Boar", levelMin=24, levelMax=24, speed=2, speedSource="tame", teaches={ {"Charge", 3} }, teachesSource="tame", spots={ {"Redridge Mountains", 12.1, 48.43} }, zones={ "Redridge Mountains" } },
+    [682] = { name="Stranglethorn Tiger", family="Cat", levelMin=32, levelMax=33, speed=1.3, speedSource="tame", teaches={ {"Dash", 1}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 29.26, 10.04} }, zones={ "Stranglethorn Vale" } },
+    [683] = { name="Young Panther", family="Cat", levelMin=30, levelMax=31, speed=1.3, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 39.56, 7.78} }, zones={ "Stranglethorn Vale" } }, -- passed on
     [1021] = { name="Mottled Screecher", family="Raptor", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Savage Rend", 2} }, teachesSource="tame", spots={ {"Wetlands", 21.85, 56.02} }, zones={ "Wetlands" } },
     [1258] = { name="Black Ravager Mastiff", family="Wolf", levelMin=25, levelMax=26, speed=2, speedSource="tame", teaches={ {"Bite", 4}, {"Furious Howl", 2} }, teachesSource="tame", spots={ {"Duskwood", 65.97, 31.89} }, zones={ "Duskwood" } },
+    [1557] = { name="Elder Mistvale Gorilla", family="Gorilla", levelMin=40, levelMax=41, speed=2, speedSource="tame", teaches={ {"Thunderstomp", 2} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 32.7, 66.51} }, zones={ "Stranglethorn Vale" } }, -- passed on
     [2070] = { name="Moonstalker Runt", family="Cat", levelMin=10, levelMax=16, speed=1.3, speedSource="tame", teaches={ {"Cower", 1}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Darkshore", 61.69, 9.29} }, zones={ "Darkshore" } },
     [3809] = { name="Ashenvale Bear", family="Bear", levelMin=21, levelMax=22, speed=2, speedSource="tame", teaches={ {"Claw", 3} }, teachesSource="tame", spots={ {"Ashenvale", 42.52, 59.63} }, zones={ "Ashenvale" } },
     [3823] = { name="Ghostpaw Runner", family="Wolf", levelMin=19, levelMax=20, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Ashenvale", 17.97, 32.06} }, zones={ "Ashenvale" } },

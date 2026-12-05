@@ -1,6 +1,8 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-52de65bd2adb
+    [681] = { name="Young Stranglethorn Tiger", family="Cat", levelMin=30, levelMax=31, speed=1.3, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 38.2, 13.65} }, zones={ "Stranglethorn Vale" } },
+    [731] = { name="King Bangalash", family="Cat", levelMin=43, levelMax=43, speed=1.4, speedSource="tame", teaches={ {"Claw", 6}, {"Faster Attack", 4}, {"Prowl", 2} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 39.08, 35.65} }, zones={ "Stranglethorn Vale" } },
     [2731] = { name="Ridge Stalker", family="Cat", levelMin=36, levelMax=37, speed=1.3, speedSource="tame", teaches={ {"Cower", 4}, {"Faster Attack", 5}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Badlands", 57.62, 53.83} }, zones={ "Badlands" } },
     [3810] = { name="Elder Ashenvale Bear", family="Bear", levelMin=25, levelMax=26, speed=2, speedSource="tame", teaches={ {"Claw", 4} }, teachesSource="tame", spots={ {"Ashenvale", 67.01, 62.78} }, zones={ "Ashenvale" } },
     [4697] = { name="Scorpashi Lasher", family="Scorpid", levelMin=34, levelMax=35, speed=2, speedSource="tame", teaches={ {"Claw", 5}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 42.43, 58.88} }, zones={ "Desolace" } },

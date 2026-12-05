@@ -1,0 +1,5 @@
+-- Shared in game by another BeastScout player, synced by tools/sync_local.py.
+-- Only beasts at least two players agreed on. Kept until that player reports again.
+-- author: p-ca186c416f9b
+    [263343] = { name="Low Plains Buzzard", family="Carrion Bird", levelMin=37, levelMax=38, speed=2, speedSource="tame", teaches={ {"Claw", 5} }, teachesSource="tame", spots={ {"Riverglades", 58.58, 58.28} }, zones={ "Riverglades" } },
+    [263348] = { name="Roving Tallstrider", family="Tallstrider", levelMin=37, levelMax=38, speed=2, speedSource="tame", teaches={ {"Cower", 4}, {"Dust Cloud", 3} }, teachesSource="tame", spots={ {"Riverglades", 59.2, 62.72} }, zones={ "Riverglades" } },

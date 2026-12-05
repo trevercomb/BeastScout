@@ -1,7 +1,6 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-dd5dcca593a9
-    [2407] = { name="Hulking Mountain Lion", family="Cat", levelMin=33, levelMax=34, speed=1.4, speedSource="tame", teaches={ {"Faster Attack", 4} }, teachesSource="tame", spots={ {"Alterac Mountains", 36.48, 85.46} }, zones={ "Alterac Mountains" } }, -- passed on
     [4697] = { name="荒土鞭尾蠍", family="Scorpid", levelMin=34, levelMax=34, speed=2, speedSource="tame", teaches={ {"Claw", 5}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 68.82, 68.61} }, zones={ "Desolace" } },
     [5268] = { name="鐵鬃熊", family="Bear", levelMin=41, levelMax=42, speed=2, speedSource="tame", teaches={ {"Claw", 6}, {"Swipe", 3} }, teachesSource="tame", spots={ {"Feralas", 72.13, 46.02} }, zones={ "Feralas" } },
     [5286] = { name="長牙奔跑者", family="Wolf", levelMin=40, levelMax=41, speed=2, speedSource="tame", teaches={ {"Bite", 6}, {"Dash", 2}, {"Furious Howl", 3} }, teachesSource="tame", spots={ {"Feralas", 70.78, 44.17} }, zones={ "Feralas" } },
