@@ -888,7 +888,7 @@ function ns.ShareStatus()
         and (" Virtual realm right now: " .. realm .. "; live sharing reaches players on the same one.") or ""
     return "Sharing: on, " .. where .. ". Heard from " .. Peers() .. " BeastScout players this hour; "
         .. n .. " beasts shared with you." .. realmText
-        .. (ns.NOT_HUNTER and " Not a hunter: what you send counts as passed on, and pet stats and food aren't sent." or "")
+        .. (ns.NOT_HUNTER and " Not a hunter: sharing and gathering only, no tooltips or alerts. What you send counts as passed on, and pet stats and food aren't sent." or "")
 end
 
 function ns.ForgetGuildData()

@@ -563,6 +563,17 @@ check("alert test on a normal beast", printed[#printed]:find("test: rare Wolf ne
 units.target = nil
 SlashCmdList.BEASTSCOUT("alert test")
 check("alert test needs a target", printed[#printed]:find("target a wild beast first", 1, true), printed[#printed])
+-- Not a hunter (anyClass): the rare is still gathered, but no alarm.
+units.nameplate6 = { name = "Quietpaw", family = "Wolf", level = 11, class = "rare",
+    guid = "Creature-0-1-2-3-990204-0000ABCD" }
+ns.HANDBOOK[990204] = { name = "Quietpaw", family = "Wolf", levelMin = 11, levelMax = 11 }
+ns.NOT_HUNTER = true
+mark = #printed
+ns.OnCollectEvent("NAME_PLATE_UNIT_ADDED", "nameplate6")
+check("not a hunter: rare gathered without an alert", #printed == mark
+    and BeastScoutDB.npcs[990204] and BeastScoutDB.npcs[990204].rare == true, printed[#printed])
+ns.NOT_HUNTER = nil
+units.nameplate6, ns.HANDBOOK[990204], BeastScoutDB.npcs[990204] = nil, nil, nil
 
 -- Wishlist: a normal beast you asked for rings the alert too.
 units.target = units.nameplate4
@@ -996,6 +1007,10 @@ BeastScoutDB.pets, time = savePets, nil
 local savedLast, savedAlert = BeastScoutDB.lastZoneAlert, BeastScoutDB.zoneAlert
 BeastScoutDB.lastZoneAlert = nil
 local before = #printed
+ns.NOT_HUNTER = true
+ns.AnnounceZoneUpgrades()
+check("zone arrival: nothing for a non-hunter", #printed == before and BeastScoutDB.lastZoneAlert == nil)
+ns.NOT_HUNTER = nil
 ns.AnnounceZoneUpgrades()
 check("zone arrival: listed", #printed > before and printed[before + 1]:find("upgrades for your pets in Dun Morogh", 1, true), printed[before + 1])
 check("zone arrival: one footer line, no waypoint hint", printed[#printed]:find("zone auto turns this off", 1, true)

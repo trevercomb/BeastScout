@@ -321,7 +321,8 @@ f:SetScript("OnEvent", function(self, event, ...)
             if BeastScoutDB.anyClass ~= true then return end
             ns.NOT_HUNTER = true
         end
-        HookTooltip()
+        -- Not a hunter: share and gather only, no tooltip lines or alerts.
+        if not ns.NOT_HUNTER then HookTooltip() end
         ns.StartCollecting(self)
         ns.StartSharing(self)
         ns.CreateMinimapButton()

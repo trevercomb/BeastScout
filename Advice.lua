@@ -1560,6 +1560,7 @@ function ns.ToggleZoneAlert()
 end
 
 function ns.AnnounceZoneUpgrades()
+    if ns.NOT_HUNTER then return end -- they're the hunter's pets, not yours
     if not ns.ZoneAlertOn() or UnitAffectingCombat("player") then return end
     local zone = ns.CurrentZoneName()
     if not zone or zonesAnnounced[zone] then return end

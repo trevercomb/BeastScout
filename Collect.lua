@@ -707,6 +707,7 @@ function ns.OnNameplate(unit, test)
     end
     local tameable = KnownTameable(npcId) or wished -- you asked to hear about it
     ns.Observe(unit) -- remembers it (as rare when it is), with a spawn point near you
+    if ns.NOT_HUNTER and not test then return end -- gathered, but no alarm
     local level = UnitLevel(unit)
     local text = (test and "test: " or "") .. ((wished and not rare) and "wishlist " or "rare ") .. family
         .. " nearby: " .. tostring(UnitName(unit))
