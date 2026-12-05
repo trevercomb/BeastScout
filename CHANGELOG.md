@@ -1,5 +1,12 @@
 # BeastScout changelog
 
+## 0.14.7
+
+- New from players' tames: Mangy Wolf (Faster Attack 1), Young Panther (Cower 3, Faster Attack 5: a 1.3 cat), Hulking Mountain Lion (Faster Attack 4), Elder Mistvale Gorilla (Thunderstomp 2), River Crocolisk (Dismember 2), Drywallow Crocolisk and Darkfang Lurker (Bite 5), Roc (Dive 2) and Lady Sathrah (Bite 2).
+- New spawn points from players: Plaguewing Vulture, Chakuyak, the Darkshore crabs and Giant Foreststrider, and more players confirming about 40 other beasts.
+- More food kinds shared by players: 66 foods bundled, 32 of them pinned to one kind (was 25).
+- Hunters like you have now shared skills and speeds for 187 beasts (16 the Handbook never had), plus spawn points for 58 more.
+
 ## 0.14.6
 
 - New: a **Settings** window with every on/off in one place: the minimap button, sharing, the rare beast alert, listing upgrades when you arrive in a zone, and a switch for each line BeastScout adds to tooltips (attack speed, skills, upgrades, family skills, diet, food in your bags, your pet's tooltip and food items). Open it with the **Settings** button in the BeastScout window, `/beastscout settings`, right-clicking the minimap button, or from AddOns in the game's options. Your wishlist and hidden skills open from there too. The slash commands still work.
