@@ -1,5 +1,12 @@
 # BeastScout changelog
 
+## 0.14.8
+
+- New from players' tames: Panther (Cower 3, Faster Attack 5: a 1.3 cat), Elder Mountain Boar (Charge 2), Ice Claw Bear (Claw 1, Slower Attack 2), Dread Ripper (Demoralizing Screech 2), Scorpashi Venomlash (Scorpid Poison 2), Rogue Vale Screecher (Dive 2, Lightning Breath 4), Winterspring Owl (Dive 3, Mine! 4), Black Widow Hatchling (Web 2) and Foreststrider Fledgling (Cower 1). Great Goretusk's Charge 2, known from Beast Lore, is now confirmed by a tame. From Beast Lore: Reef Crawler (Pinch 1).
+- New spawn points from players: Young Jungle Stalker, Cliff Lurker, Highland Thrasher, Giant Plains Creeper, Prairie Stalker, Spined Crawler, Ghostpaw Howler and Mudrock Spikeshell, and more players confirming about 100 other beasts.
+- More food kinds shared by players: 82 foods bundled, 51 of them pinned to one kind (was 32).
+- Hunters like you have now shared skills and speeds for 197 beasts (16 the Handbook never had), plus spawn points for 63 more.
+
 ## 0.14.7
 
 - New from players' tames: Mangy Wolf (Faster Attack 1), Young Panther (Cower 3, Faster Attack 5: a 1.3 cat), Hulking Mountain Lion (Faster Attack 4), Elder Mistvale Gorilla (Thunderstomp 2), River Crocolisk (Dismember 2), Drywallow Crocolisk and Darkfang Lurker (Bite 5), Roc (Dive 2) and Lady Sathrah (Bite 2).
