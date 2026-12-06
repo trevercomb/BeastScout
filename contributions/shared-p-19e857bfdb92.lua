@@ -12,3 +12,4 @@
     [2579] = { name="Busard des mésas", family="Carrion Bird", levelMin=34, levelMax=34, speed=2, speedSource="tame", teaches={ {"Dive", 1} }, teachesSource="tame", spots={ {"Arathi Highlands", 41.28, 66.2} }, zones={ "Arathi Highlands" } },
     [4696] = { name="Scorpashi mordeur", family="Scorpid", levelMin=31, levelMax=31, speed=2, speedSource="tame", teaches={ {"Claw", 4}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 66.46, 21.76} }, zones={ "Desolace" } },
     [5422] = { name="Scorpide chasseur", family="Scorpid", levelMin=40, levelMax=41, speed=2, speedSource="tame", teaches={ {"Claw", 6}, {"Scorpid Poison", 3} }, teachesSource="tame", spots={ {"Tanaris", 56.16, 34.58} }, zones={ "Tanaris" } },
+    [250927] = { name="Shadowgale Ursera", family="Bear", levelMin=10, levelMax=11, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Zephras Isle", 59.77, 34.48} }, zones={ "Zephras Isle" } }, -- passed on

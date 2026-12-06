@@ -15,3 +15,4 @@
     [3810] = { name="Elder Ashenvale Bear", family="Bear", levelMin=25, levelMax=26, speed=2, speedSource="tame", teaches={ {"Claw", 4} }, teachesSource="tame", spots={ {"Ashenvale", 67.81, 61.99} }, zones={ "Ashenvale" } },
     [3812] = { name="Clattering Crawler", family="Crab", levelMin=19, levelMax=20, speed=2, speedSource="tame", teaches={ {"Claw", 3} }, teachesSource="tame", spots={ {"Ashenvale", 13.65, 29.32} }, zones={ "Ashenvale" } },
     [3823] = { name="Ghostpaw Runner", family="Wolf", levelMin=19, levelMax=20, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Ashenvale", 16.16, 28.89} }, zones={ "Ashenvale" } },
+    [276198] = { name="Shal'ma", family="Cat", levelMin=9, levelMax=9, speed=1.3, speedSource="tame", teaches={ {"Cower", 1}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Durotar", 70.27, 71.65} }, zones={ "Durotar" } },

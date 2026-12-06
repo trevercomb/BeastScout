@@ -7,3 +7,4 @@
     [1191] = { name="Mangy Mountain Boar", family="Boar", levelMin=14, levelMax=15, speed=2, speedSource="tame", teaches={ {"Charge", 2} }, teachesSource="tame", spots={ {"Loch Modan", 63.51, 64.28} }, zones={ "Loch Modan" } },
     [2070] = { name="Moonstalker Runt", family="Cat", levelMin=10, levelMax=16, speed=1.3, speedSource="tame", teaches={ {"Cower", 1}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Darkshore", 39.61, 39.04} }, zones={ "Darkshore" } },
     [2163] = { name="Thistle Bear", family="Bear", levelMin=11, levelMax=12, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Darkshore", 46.51, 31.44} }, zones={ "Darkshore" } },
+    [2321] = { name="Foreststrider Fledgling", family="Tallstrider", levelMin=11, levelMax=13, speed=2, speedSource="tame", teaches={ {"Cower", 1} }, teachesSource="tame", spots={ {"Darkshore", 42.38, 34.9} }, zones={ "Darkshore" } },
