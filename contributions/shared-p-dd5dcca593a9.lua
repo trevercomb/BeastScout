@@ -1,7 +1,7 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-dd5dcca593a9
-    [683] = { name="Young Panther", family="Cat", levelMin=30, levelMax=31, speed=1.3, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 39.56, 7.78} }, zones={ "Stranglethorn Vale" } }, -- passed on
+    [4694] = { name="恐怖撕裂者", family="Carrion Bird", levelMin=39, levelMax=40, speed=2, speedSource="tame", teaches={ {"Demoralizing Screech", 2} }, teachesSource="tame", spots={ {"Desolace", 59.1, 83} }, zones={ "Desolace" } },
     [4697] = { name="荒土鞭尾蠍", family="Scorpid", levelMin=34, levelMax=34, speed=2, speedSource="tame", teaches={ {"Claw", 5}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 68.82, 68.61} }, zones={ "Desolace" } },
     [5268] = { name="鐵鬃熊", family="Bear", levelMin=41, levelMax=42, speed=2, speedSource="tame", teaches={ {"Claw", 6}, {"Swipe", 3} }, teachesSource="tame", spots={ {"Feralas", 72.13, 46.02} }, zones={ "Feralas" } },
     [5274] = { name="鐵鬃熊王", family="Bear", levelMin=48, levelMax=49, speed=2, speedSource="tame", teaches={ {"Claw", 7} }, teachesSource="tame", spots={ {"Feralas", 48.2, 39.13} }, zones={ "Feralas" } },

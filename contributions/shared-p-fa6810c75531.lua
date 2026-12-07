@@ -11,3 +11,4 @@
     [3820] = { name="Wildthorn Venomspitter", family="Spider", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Web", 2} }, teachesSource="tame", spots={ {"Ashenvale", 53.71, 71.68} }, zones={ "Ashenvale" } }, -- passed on
     [4248] = { name="Pesterhide Hyena", family="Hyena", levelMin=26, levelMax=27, speed=2, speedSource="tame", teaches={ {"Tendon Rip", 2} }, teachesSource="tame", spots={ {"Thousand Needles", 48.84, 53.54} }, zones={ "Thousand Needles" } },
     [5425] = { name="Starving Blisterpaw", family="Hyena", levelMin=41, levelMax=42, speed=2, speedSource="tame", teaches={ {"Dash", 2} }, teachesSource="tame", spots={ {"Tanaris", 44.72, 24.54} }, zones={ "Tanaris" } },
+    [263615] = { name="Krek the Noxious", family="Turtle", levelMin=42, levelMax=42, speed=2, speedSource="tame", teaches={ {"Bite", 6}, {"Shell Shield", 1} }, teachesSource="tame", spots={ {"Riverglades", 58.91, 30.21} }, zones={ "Riverglades" } },
