@@ -1,6 +1,7 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-689c66108676
+    [1023] = { name="Mottled Razormaw", family="Raptor", levelMin=26, levelMax=27, speed=2, speedSource="tame", teaches={ {"Savage Rend", 2} }, teachesSource="tame", spots={ {"Wetlands", 35.65, 43.85} }, zones={ "Wetlands" } },
     [1185] = { name="Wood Lurker", family="Spider", levelMin=17, levelMax=18, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Loch Modan", 58.46, 26.85} }, zones={ "Loch Modan" } },
     [1188] = { name="Grizzled Black Bear", family="Bear", levelMin=13, levelMax=14, speed=2, speedSource="tame", teaches={ {"Swipe", 1} }, teachesSource="tame", spots={ {"Loch Modan", 65.66, 41.83} }, zones={ "Loch Modan" } },
     [1189] = { name="Black Bear Patriarch", family="Bear", levelMin=16, levelMax=17, speed=2, speedSource="tame", teaches={ {"Claw", 3} }, teachesSource="tame", spots={ {"Loch Modan", 60.76, 28.66} }, zones={ "Loch Modan" } },
