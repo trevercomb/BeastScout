@@ -1,5 +1,12 @@
 # BeastScout changelog
 
+## 0.14.9
+
+- New from players' tames: Ursius (Claw 8, Slower Attack 1, Swipe 5), Winterspring Screecher (Claw 8, Mine! 5), Frostsaber Huntress (Dash 3, Faster Attack 3: a 1.5 cat), Felpaw Wolf (Bite 6, Furious Howl 3), Krek the Noxious (Bite 6, Shell Shield 1), Barnabus and Giant Plains Creeper (Bite 5), Hyjal Bear (Swipe 4), Grizzled Ironfur Bear (Swipe 3), Shanda the Spinner (Bite 3), Mottled Razormaw (Savage Rend 2), Mangeclaw (Claw 2) and Large Crag Boar (Charge 1).
+- New spawn points from players: Giant Ashenvale Bear and Cave Stalker, and more players confirming about 60 other beasts.
+- More food kinds shared by players: 90 foods bundled, 56 of them pinned to one kind (was 51).
+- Hunters like you have now shared skills and speeds for 210 beasts (18 the Handbook never had), plus spawn points for 62 more.
+
 ## 0.14.8
 
 - New from players' tames: Panther (Cower 3, Faster Attack 5: a 1.3 cat), Elder Mountain Boar (Charge 2), Ice Claw Bear (Claw 1, Slower Attack 2), Dread Ripper (Demoralizing Screech 2), Scorpashi Venomlash (Scorpid Poison 2), Rogue Vale Screecher (Dive 2, Lightning Breath 4), Winterspring Owl (Dive 3, Mine! 4), Black Widow Hatchling (Web 2) and Foreststrider Fledgling (Cower 1). Great Goretusk's Charge 2, known from Beast Lore, is now confirmed by a tame. From Beast Lore: Reef Crawler (Pinch 1).
