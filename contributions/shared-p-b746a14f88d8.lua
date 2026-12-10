@@ -3,6 +3,7 @@
 -- author: p-b746a14f88d8
     [767] = { name="Swamp Jaguar", family="Cat", levelMin=36, levelMax=37, speed=1.2, speedSource="tame", teaches={ {"Dash", 1}, {"Faster Attack", 6} }, teachesSource="tame", spots={ {"Swamp of Sorrows", 13.87, 50.99} }, zones={ "Swamp of Sorrows" } },
     [1127] = { name="Elder Crag Boar", family="Boar", levelMin=7, levelMax=8, speed=2, speedSource="tame", teaches={ {"Charge", 1} }, teachesSource="tame", spots={ {"Dun Morogh", 66.75, 51.27} }, zones={ "Dun Morogh" } },
+    [1199] = { name="Juvenile Snow Leopard", family="Cat", levelMin=5, levelMax=6, speed=1.5, speedSource="tame", teaches={ {"Cower", 1}, {"Faster Attack", 3} }, teachesSource="tame", spots={ {"Dun Morogh", 39.95, 61.19} }, zones={ "Dun Morogh" } }, -- passed on
     [2384] = { name="Starving Mountain Lion", family="Cat", levelMin=23, levelMax=24, speed=1.2, speedSource="tame", teaches={ {"Cower", 2}, {"Faster Attack", 6} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 41.15, 43.89} }, zones={ "Hillsbrad Foothills" } },
     [2385] = { name="Feral Mountain Lion", family="Cat", levelMin=27, levelMax=28, speed=1.2, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 6} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 60.08, 58.24} }, zones={ "Hillsbrad Foothills" } },
     [2563] = { name="Plains Creeper", family="Spider", levelMin=32, levelMax=33, speed=2, speedSource="tame", teaches={ {"Bite", 5} }, teachesSource="tame", spots={ {"Arathi Highlands", 61.23, 50.65} }, zones={ "Arathi Highlands" } },

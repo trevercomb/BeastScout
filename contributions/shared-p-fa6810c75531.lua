@@ -2,8 +2,6 @@
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-fa6810c75531
     [1018] = { name="Highland Razormaw", family="Raptor", levelMin=27, levelMax=28, speed=2, speedSource="tame", teaches={ {"Savage Rend", 2} }, teachesSource="tame", spots={ {"Wetlands", 68.17, 37.27} }, zones={ "Wetlands" } }, -- passed on
-    [1765] = { name="Worg", family="Wolf", levelMin=10, levelMax=11, speed=2, speedSource="tame", teaches={ {"Bite", 2}, {"Furious Howl", 1} }, teachesSource="tame", spots={ {"Silverpine Forest", 66.91, 5.85} }, zones={ "Silverpine Forest" } }, -- passed on
-    [1778] = { name="Ferocious Grizzled Bear", family="Bear", levelMin=11, levelMax=12, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Silverpine Forest", 49.82, 37.29} }, zones={ "Silverpine Forest" } }, -- passed on
     [3100] = { name="Elder Mottled Boar", family="Boar", levelMin=8, levelMax=9, speed=2, speedSource="tame", teaches={ {"Charge", 1} }, teachesSource="tame", spots={ {"Durotar", 44.09, 28.54} }, zones={ "Durotar" } }, -- passed on
     [3121] = { name="Durotar Tiger", family="Cat", levelMin=7, levelMax=8, speed=1.3, speedSource="tame", teaches={ {"Cower", 1}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Durotar", 61.18, 90.21} }, zones={ "Durotar" } }, -- passed on
     [3246] = { name="Fleeting Plainstrider", family="Tallstrider", levelMin=12, levelMax=13, speed=2, speedSource="tame", teaches={ {"Cower", 1}, {"Dust Cloud", 1} }, teachesSource="tame", spots={ {"The Barrens", 57.82, 26.24} }, zones={ "The Barrens" } }, -- passed on

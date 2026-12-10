@@ -7,4 +7,3 @@
     [251245] = { name="Prideclaw", family="Cat", levelMin=5, levelMax=6, speed=1.4, speedSource="tame", teaches={ {"Cower", 1}, {"Faster Attack", 4} }, teachesSource="tame", spots={ {"Zephras Isle", 45.74, 39.43} }, zones={ "Zephras Isle" } },
     [254588] = { name="Windsong Crawler", family="Crab", levelMin=8, levelMax=9, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Zephras Isle", 46.12, 60.85} }, zones={ "Zephras Isle" } },
     [259388] = { name="Mystmane", family="Bear", levelMin=13, levelMax=13, speed=1.6, speedSource="tame", teaches={ {"Faster Attack", 2}, {"Swipe", 1} }, teachesSource="tame", spots={ {"Zephras Isle", 59.7, 34.31} }, zones={ "Zephras Isle" } },
-    [263315] = { name="Ombassa", family="Cat", levelMin=41, levelMax=41, speed=1.7, speedSource="tame", teaches={ {"Dash", 2}, {"Faster Attack", 1} }, teachesSource="tame", spots={ {"Riverglades", 59.68, 53.78} }, zones={ "Riverglades" } },

@@ -3,7 +3,6 @@
 -- author: p-6ad8c0809da0
     [1132] = { name="Timber", family="Wolf", levelMin=10, levelMax=10, speed=2, speedSource="tame", teaches={ {"Bite", 2} }, teachesSource="tame", spots={ {"Dun Morogh", 35.03, 41.39} }, zones={ "Dun Morogh" } },
     [1189] = { name="Black Bear Patriarch", family="Bear", levelMin=16, levelMax=16, speed=2, speedSource="tame", teaches={ {"Claw", 3} }, teachesSource="tame", spots={ {"Loch Modan", 58.29, 23.96} }, zones={ "Loch Modan" } },
-    [1765] = { name="Worg", family="Wolf", levelMin=10, levelMax=11, speed=2, speedSource="tame", teaches={ {"Bite", 2}, {"Furious Howl", 1} }, teachesSource="tame", spots={ {"Silverpine Forest", 46.03, 43.78} }, zones={ "Silverpine Forest" } }, -- passed on
     [1923] = { name="Bloodsnout Worg", family="Wolf", levelMin=16, levelMax=16, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Silverpine Forest", 52.88, 74.22} }, zones={ "Silverpine Forest" } },
     [2349] = { name="Giant Moss Creeper", family="Spider", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Bite", 4}, {"Web", 2} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 81.4, 55.46} }, zones={ "Hillsbrad Foothills" } },
     [2406] = { name="Mountain Lion", family="Cat", levelMin=32, levelMax=33, speed=1.4, speedSource="tame", teaches={ {"Faster Attack", 4}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Alterac Mountains", 47.3, 77.14} }, zones={ "Alterac Mountains" } },
@@ -12,7 +11,6 @@
     [3810] = { name="Elder Ashenvale Bear", family="Bear", levelMin=25, levelMax=26, speed=2, speedSource="tame", teaches={ {"Claw", 4} }, teachesSource="tame", spots={ {"Ashenvale", 64.79, 59.52} }, zones={ "Ashenvale" } },
     [3820] = { name="Wildthorn Venomspitter", family="Spider", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Web", 2} }, teachesSource="tame", spots={ {"Ashenvale", 69.77, 62.64} }, zones={ "Ashenvale" } }, -- passed on
     [4127] = { name="Hecklefang Hyena", family="Hyena", levelMin=15, levelMax=16, speed=2, speedSource="tame", teaches={ {"Tendon Rip", 1} }, teachesSource="tame", spots={ {"The Barrens", 45.18, 17.58} }, zones={ "The Barrens" } }, -- passed on
-    [6508] = { name="Venomhide Ravasaur", family="Raptor", levelMin=50, levelMax=51, speed=2, speedSource="tame", teaches={ {"Savage Rend", 5} }, teachesSource="tame", spots={ {"Un'Goro Crater", 66.11, 42.17} }, zones={ "Un'Goro Crater" } }, -- passed on
     [248299] = { name="Elmpaw", family="Bear", levelMin=12, levelMax=12, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Elwynn Forest", 74.54, 38.11} }, zones={ "Elwynn Forest" } },
     [251245] = { name="Prideclaw", family="Cat", levelMin=5, levelMax=6, speed=1.4, speedSource="tame", teaches={ {"Cower", 1}, {"Faster Attack", 4} }, teachesSource="tame", spots={ {"Zephras Isle", 41.45, 49.58} }, zones={ "Zephras Isle" } },
     [254588] = { name="Windsong Crawler", family="Crab", levelMin=8, levelMax=9, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Zephras Isle", 54.9, 57.17} }, zones={ "Zephras Isle" } },

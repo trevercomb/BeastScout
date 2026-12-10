@@ -2,8 +2,8 @@
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-723d267f3144
     [628] = { name="Black Ravager", family="Wolf", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Bite", 4} }, teachesSource="tame", spots={ {"Duskwood", 55.39, 61.17} }, zones={ "Duskwood" } },
-    [683] = { name="Young Panther", family="Cat", levelMin=30, levelMax=30, speed=1.3, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 37.95, 12.85} }, zones={ "Stranglethorn Vale" } },
-    [684] = { name="Shadowmaw Panther", family="Cat", levelMin=37, levelMax=38, speed=1.5, speedSource="tame", teaches={ {"Faster Attack", 3}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 39.08, 40.72} }, zones={ "Stranglethorn Vale" } },
+    [683] = { name="Young Panther", family="Cat", levelMin=30, levelMax=31, speed=1.3, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 40.19, 10.15} }, zones={ "Stranglethorn Vale" } },
+    [684] = { name="Shadowmaw Panther", family="Cat", levelMin=37, levelMax=38, speed=1.5, speedSource="tame", teaches={ {"Faster Attack", 3}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 47.86, 20.43} }, zones={ "Stranglethorn Vale" } },
     [767] = { name="Swamp Jaguar", family="Cat", levelMin=36, levelMax=36, speed=1.2, speedSource="tame", teaches={ {"Dash", 1}, {"Faster Attack", 6} }, teachesSource="tame", spots={ {"Swamp of Sorrows", 25.01, 44.03} }, zones={ "Swamp of Sorrows" } },
     [1021] = { name="Mottled Screecher", family="Raptor", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Savage Rend", 2} }, teachesSource="tame", spots={ {"Wetlands", 26.08, 48.67} }, zones={ "Wetlands" } },
     [1108] = { name="Mistvale Gorilla", family="Gorilla", levelMin=32, levelMax=33, speed=2, speedSource="tame", teaches={ {"Thunderstomp", 1} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 35.98, 16.14} }, zones={ "Stranglethorn Vale" } },
