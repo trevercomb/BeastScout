@@ -251,8 +251,11 @@ def merge_contributions(paths):
         rows = list(zip([o for o, _ in rows], fill_missing_passive([b for _, b in rows])))
         latest = rows[-1][1]
         # The name most reports use (a lone report in another language loses).
+        # A name in plain English letters beats one in another script
+        # (Chinese, Russian), however many use it: most players read Latin
+        # letters, and the server's own names are English.
         names = [b["name"] for _, b in rows if b["name"]]
-        name = max(reversed(names), key=names.count) if names else latest["name"]
+        name = max(reversed(names), key=lambda n: (n.isascii(), names.count(n))) if names else latest["name"]
         out = {"name": name, "family": latest["family"]}
         lows = [b["levelMin"] for _, b in rows if b["levelMin"] is not None]
         highs = [b["levelMax"] for _, b in rows if b["levelMax"] is not None]

@@ -94,6 +94,18 @@ def main():
                 '    [900001] = { name="Cachorro de Mistral", family="Bear", teaches={ {"Swipe", 1} }, teachesSource="tame" },'),
     ]
     checks["the name most reports use wins"] = merge_contributions(langs)[900001]["name"] == "Mistral Cub"
+    scripts = [
+        contrib(tmp, "script-a.lua", "-- author: a",
+                '    [900002] = { name="Ghostfang Alpha", family="Wolf", teaches={ {"Bite", 8} }, teachesSource="tame" },'),
+        contrib(tmp, "script-b.lua", "-- author: b",
+                '    [900002] = { name="幽牙头狼", family="Wolf", teaches={ {"Bite", 8} }, teachesSource="tame" },'),
+        contrib(tmp, "script-c.lua", "-- author: c",
+                '    [900002] = { name="幽牙头狼", family="Wolf", teaches={ {"Bite", 8} }, teachesSource="tame" },'),
+    ]
+    checks["an English name beats one in another script, even outnumbered"] = (
+        merge_contributions(scripts)[900002]["name"] == "Ghostfang Alpha")
+    checks["one in another script is kept when it's all there is"] = (
+        merge_contributions(scripts[1:])[900002]["name"] == "幽牙头狼")
     out_dir = Path(tmp) / "out"
     out_dir.mkdir()
     build_bestiary.build(str(Path(tmp) / "shared-*.lua"), out_dir=out_dir)
