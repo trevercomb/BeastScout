@@ -1,5 +1,13 @@
 # BeastScout changelog
 
+## 0.14.10
+
+- New from players' tames: Rabid Shardtooth (Bite 8, Swipe 5), Ghostfang Alpha (Bite 8, Furious Howl 4), Felpaw Ravager (Bite 7), Ashmane Boar (Charge 5), Crazed Sandstrider (Cower 4, Dash 1, Dust Cloud 3), Sin'Dall (Dash 1, Faster Attack 5: a 1.3 cat), Sparkleshell Snapper (Bite 5), Drywallow Vicejaw (Dismember 3), Silvermane Wolf (Furious Howl 3) and Young Stranglethorn Raptor (Savage Rend 2). From Beast Lore: Tide Crawler (Pinch 1).
+- The first tames from the Riverglades: Ghostmaw (Bite 6, Dismember 3), Mature Paletusk (Charge 4), Shore Crawler (Pinch 4), Venomweb Spitter (Web 3) and Ombassa (Dash 2, Faster Attack 2).
+- Fixed: a beast the Hunter's Handbook doesn't know could show its name in another language (Chinese) when players with different game languages tamed it. A name in English letters now wins.
+- More players confirming about 85 other beasts, and 93 foods bundled.
+- Hunters like you have now shared skills and speeds for 225 beasts (24 the Handbook never had), plus spawn points for 60 more.
+
 ## 0.14.9
 
 - New from players' tames: Ursius (Claw 8, Slower Attack 1, Swipe 5), Winterspring Screecher (Claw 8, Mine! 5), Frostsaber Huntress (Dash 3, Faster Attack 3: a 1.5 cat), Felpaw Wolf (Bite 6, Furious Howl 3), Krek the Noxious (Bite 6, Shell Shield 1), Barnabus and Giant Plains Creeper (Bite 5), Hyjal Bear (Swipe 4), Grizzled Ironfur Bear (Swipe 3), Shanda the Spinner (Bite 3), Mottled Razormaw (Savage Rend 2), Mangeclaw (Claw 2) and Large Crag Boar (Charge 1).
