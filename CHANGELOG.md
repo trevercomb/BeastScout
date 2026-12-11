@@ -1,5 +1,11 @@
 # BeastScout changelog
 
+## 0.14.11
+
+- New from players' tames: Carrion Vulture (Demoralizing Screech 3, Dive 3), Gharrik (Demoralizing Screech 2), Mudrock Snapjaw (Bite 6), Bloodfen Scytheclaw (Savage Rend 3), Angerclaw Bear (Swipe 3) and Feral Crag Coyote (Dash 1). Prairie Stalker, known only by its spawn points until now, teaches Bite 1 and Faster Attack 4 (a 1.4 wolf).
+- More players confirming about 45 other beasts, and 95 foods bundled.
+- Hunters like you have now shared skills and speeds for 231 beasts (23 the Handbook never had), plus spawn points for 59 more.
+
 ## 0.14.10
 
 - New from players' tames: Rabid Shardtooth (Bite 8, Swipe 5), Ghostfang Alpha (Bite 8, Furious Howl 4), Felpaw Ravager (Bite 7), Ashmane Boar (Charge 5), Crazed Sandstrider (Cower 4, Dash 1, Dust Cloud 3), Sin'Dall (Dash 1, Faster Attack 5: a 1.3 cat), Sparkleshell Snapper (Bite 5), Drywallow Vicejaw (Dismember 3), Silvermane Wolf (Furious Howl 3) and Young Stranglethorn Raptor (Savage Rend 2). From Beast Lore: Tide Crawler (Pinch 1).
