@@ -3,6 +3,7 @@
 -- author: p-6ad8c0809da0
     [1132] = { name="Timber", family="Wolf", levelMin=10, levelMax=10, speed=2, speedSource="tame", teaches={ {"Bite", 2} }, teachesSource="tame", spots={ {"Dun Morogh", 35.03, 41.39} }, zones={ "Dun Morogh" } },
     [1189] = { name="Black Bear Patriarch", family="Bear", levelMin=16, levelMax=16, speed=2, speedSource="tame", teaches={ {"Claw", 3} }, teachesSource="tame", spots={ {"Loch Modan", 58.29, 23.96} }, zones={ "Loch Modan" } },
+    [1809] = { name="Carrion Vulture", family="Carrion Bird", levelMin=50, levelMax=51, speed=2, speedSource="tame", teaches={ {"Demoralizing Screech", 3}, {"Dive", 3} }, teachesSource="tame", spots={ {"Western Plaguelands", 31.68, 55.76} }, zones={ "Western Plaguelands" } }, -- passed on
     [1923] = { name="Bloodsnout Worg", family="Wolf", levelMin=16, levelMax=16, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Silverpine Forest", 52.88, 74.22} }, zones={ "Silverpine Forest" } },
     [2349] = { name="Giant Moss Creeper", family="Spider", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Bite", 4}, {"Web", 2} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 81.4, 55.46} }, zones={ "Hillsbrad Foothills" } },
     [2406] = { name="Mountain Lion", family="Cat", levelMin=32, levelMax=33, speed=1.4, speedSource="tame", teaches={ {"Faster Attack", 4}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Alterac Mountains", 47.3, 77.14} }, zones={ "Alterac Mountains" } },

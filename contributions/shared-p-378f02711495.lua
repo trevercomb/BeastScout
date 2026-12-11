@@ -2,6 +2,7 @@
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-378f02711495
     [682] = { name="Stranglethorn Tiger", family="Cat", levelMin=32, levelMax=33, speed=1.3, speedSource="tame", teaches={ {"Dash", 1}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 45.95, 16.71} }, zones={ "Stranglethorn Vale" } },
+    [1085] = { name="Elder Stranglethorn Tiger", family="Cat", levelMin=34, levelMax=35, speed=1.3, speedSource="tame", teaches={ {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 31.51, 18.7} }, zones={ "Stranglethorn Vale" } },
     [1258] = { name="Black Ravager Mastiff", family="Wolf", levelMin=25, levelMax=26, speed=2, speedSource="tame", teaches={ {"Bite", 4}, {"Furious Howl", 2} }, teachesSource="tame", spots={ {"Duskwood", 67.01, 32.76} }, zones={ "Duskwood" } },
     [1417] = { name="Young Wetlands Crocolisk", family="Crocolisk", levelMin=22, levelMax=22, speed=2, speedSource="tame", teaches={ {"Dismember", 1} }, teachesSource="tame", spots={ {"Wetlands", 7.78, 61.84} }, zones={ "Wetlands" } },
     [2349] = { name="Giant Moss Creeper", family="Spider", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Bite", 4}, {"Web", 2} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 38.35, 28.12} }, zones={ "Hillsbrad Foothills" } },
@@ -19,4 +20,6 @@
     [4158] = { name="Salt Flats Vulture", family="Carrion Bird", levelMin=32, levelMax=34, speed=2, speedSource="tame", teaches={ {"Demoralizing Screech", 2} }, teachesSource="tame", spots={ {"Thousand Needles", 77.74, 84.14} }, zones={ "Thousand Needles" } },
     [4248] = { name="Pesterhide Hyena", family="Hyena", levelMin=26, levelMax=27, speed=2, speedSource="tame", teaches={ {"Tendon Rip", 2} }, teachesSource="tame", spots={ {"Thousand Needles", 24.22, 43.95} }, zones={ "Thousand Needles" } },
     [4341] = { name="Drywallow Crocolisk", family="Crocolisk", levelMin=35, levelMax=36, speed=2, speedSource="tame", teaches={ {"Bite", 5} }, teachesSource="tame", spots={ {"Dustwallow Marsh", 54.51, 26.25} }, zones={ "Dustwallow Marsh" } },
+    [4342] = { name="Drywallow Vicejaw", family="Crocolisk", levelMin=36, levelMax=37, speed=2, speedSource="tame", teaches={ {"Dismember", 3} }, teachesSource="tame", spots={ {"Dustwallow Marsh", 59.2, 35.85} }, zones={ "Dustwallow Marsh" } },
+    [259046] = { name="Freshwater Crocolisk", family="Crocolisk", levelMin=39, levelMax=39, speed=2, speedSource="tame", teaches={ {"Dismember", 3} }, teachesSource="tame", spots={ {"Riverglades", 51.37, 54.02} }, zones={ "Riverglades" } },
     [277645] = { name="Gray Fox", family="Fox", levelMin=22, levelMax=23, speed=2, speedSource="tame", teaches={ {"Trickster's Dance", 1} }, teachesSource="tame", spots={ {"Duskwood", 14.06, 30.77} }, zones={ "Duskwood" } },
