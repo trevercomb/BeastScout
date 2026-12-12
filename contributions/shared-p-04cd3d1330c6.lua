@@ -6,3 +6,4 @@
     [4400] = { name="Mudrock Snapjaw", family="Turtle", levelMin=41, levelMax=42, speed=2, speedSource="tame", teaches={ {"Bite", 6} }, teachesSource="tame", spots={ {"Dustwallow Marsh", 58.56, 59.95} }, zones={ "Dustwallow Marsh" } },
     [4697] = { name="Scorpashi Lasher", family="Scorpid", levelMin=35, levelMax=35, speed=2, speedSource="tame", teaches={ {"Claw", 5}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 67.39, 68.22} }, zones={ "Desolace" } },
     [4724] = { name="Sandstrider", family="Tallstrider", levelMin=31, levelMax=31, speed=2, speedSource="tame", teaches={ {"Dash", 1}, {"Dust Cloud", 2} }, teachesSource="tame", spots={ {"Desolace", 38.34, 31.5} }, zones={ "Desolace" } },
+    [5268] = { name="Ironfur Bear", family="Bear", levelMin=41, levelMax=42, speed=2, speedSource="tame", teaches={ {"Claw", 6}, {"Swipe", 3} }, teachesSource="tame", spots={ {"Feralas", 77.32, 40.4} }, zones={ "Feralas" } },

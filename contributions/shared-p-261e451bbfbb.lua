@@ -7,4 +7,5 @@
     [2089] = { name="Giant Wetlands Crocolisk", family="Crocolisk", levelMin=25, levelMax=26, speed=2, speedSource="tame", teaches={ {"Bite", 4} }, teachesSource="tame", spots={ {"Wetlands", 18.56, 23} }, zones={ "Wetlands" } },
     [2163] = { name="Thistle Bear", family="Bear", levelMin=11, levelMax=12, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Darkshore", 44.68, 35.9} }, zones={ "Darkshore" } },
     [3823] = { name="Ghostpaw Runner", family="Wolf", levelMin=19, levelMax=20, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Ashenvale", 25.32, 37.91} }, zones={ "Ashenvale" } },
+    [4343] = { name="Drywallow Snapper", family="Crocolisk", levelMin=37, levelMax=38, speed=2, speedSource="tame", teaches={ {"Bite", 5} }, teachesSource="tame", spots={ {"Dustwallow Marsh", 42.55, 28.74} }, zones={ "Dustwallow Marsh" } }, -- passed on
     [259388] = { name="Mystmane", family="Bear", levelMin=13, levelMax=13, speed=1.6, speedSource="tame", teaches={ {"Faster Attack", 2}, {"Swipe", 1} }, teachesSource="tame", spots={ {"Zephras Isle", 59.75, 34.73} }, zones={ "Zephras Isle" } },

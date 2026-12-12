@@ -1,8 +1,10 @@
 -- Shared in game by another BeastScout player, synced by tools/sync_local.py.
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-689c66108676
+    [681] = { name="Young Stranglethorn Tiger", family="Cat", levelMin=30, levelMax=31, speed=1.3, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 37.38, 10.79} }, zones={ "Stranglethorn Vale" } },
     [682] = { name="Stranglethorn Tiger", family="Cat", levelMin=32, levelMax=33, speed=1.3, speedSource="tame", teaches={ {"Dash", 1}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 30.17, 9.04} }, zones={ "Stranglethorn Vale" } },
     [683] = { name="Young Panther", family="Cat", levelMin=30, levelMax=31, speed=1.3, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 43.18, 12.31} }, zones={ "Stranglethorn Vale" } },
+    [736] = { name="Panther", family="Cat", levelMin=32, levelMax=33, speed=1.3, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 28.05, 12.88} }, zones={ "Stranglethorn Vale" } },
     [855] = { name="Young Stranglethorn Raptor", family="Raptor", levelMin=30, levelMax=31, speed=2, speedSource="tame", teaches={ {"Savage Rend", 2} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 25.34, 15.66} }, zones={ "Stranglethorn Vale" } },
     [1023] = { name="Mottled Razormaw", family="Raptor", levelMin=26, levelMax=27, speed=2, speedSource="tame", teaches={ {"Savage Rend", 2} }, teachesSource="tame", spots={ {"Wetlands", 35.65, 43.85} }, zones={ "Wetlands" } },
     [1185] = { name="Wood Lurker", family="Spider", levelMin=17, levelMax=18, speed=2, speedSource="tame", teaches={ {"Bite", 3} }, teachesSource="tame", spots={ {"Loch Modan", 58.46, 26.85} }, zones={ "Loch Modan" } },
