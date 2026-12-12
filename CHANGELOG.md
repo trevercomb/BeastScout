@@ -1,5 +1,12 @@
 # BeastScout changelog
 
+## 0.14.12
+
+- New from players' tames: Frostsaber Stalker (Dash 3, Faster Attack 3, Prowl 3: a 1.5 cat), Longtooth Howler (Furious Howl 2) and Fire Roc (Dive 2). Stonetusk Boar's Charge 1 is now confirmed by a tame, and so is Tarantula's Bite 2, known until now from Beast Lore.
+- New spawn points from players: Surf Glider and Wildplains Huntress, and more players confirming about 65 other beasts.
+- More food kinds shared by players: 97 foods bundled, 57 of them pinned to one kind (was 56).
+- Hunters like you have now shared skills and speeds for 235 beasts (23 the Handbook never had), plus spawn points for 60 more.
+
 ## 0.14.11
 
 - New from players' tames: Carrion Vulture (Demoralizing Screech 3, Dive 3), Gharrik (Demoralizing Screech 2), Mudrock Snapjaw (Bite 6), Bloodfen Scytheclaw (Savage Rend 3), Angerclaw Bear (Swipe 3) and Feral Crag Coyote (Dash 1). Prairie Stalker, known only by its spawn points until now, teaches Bite 1 and Faster Attack 4 (a 1.4 wolf).
