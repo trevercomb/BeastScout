@@ -50,9 +50,10 @@ ns.SETTINGS = {
     { label = "Rare beast alert", tip = "A sound and a warning when a rare tameable beast's nameplate shows. Turn on enemy nameplates (V) for it.",
         get = function() return ns.RareAlertOn() end,
         set = function(on) if on ~= ns.RareAlertOn() then ns.ToggleRareAlert() end end },
-    { label = "List upgrades when you arrive in a zone", tip = "In chat: beasts in the zone that would teach your pets something better.",
-        get = function() return ns.ZoneAlertOn() end,
-        set = function(on) if on ~= ns.ZoneAlertOn() then ns.ToggleZoneAlert() end end },
+    { label = "Zone upgrades on arrival", tip = "Beasts in the zone that would teach your pets something better, listed when you arrive: in chat, in a small window of their own, or off.",
+        choices = ns.ZONE_LIST_MODES,
+        get = function() return ns.ZoneListMode() end,
+        set = function(mode) ns.SetZoneListMode(mode) end },
     { label = "Narrate tames in chat (debug)", tip = "Prints what BeastScout reads when you tame, for checking a tame.",
         get = function() return BeastScoutDB.debug == true end,
         set = function(on) BeastScoutDB.debug = on or nil end },
@@ -106,7 +107,26 @@ local function Toggle(parent)
 end
 
 local function Refresh()
-    for _, row in ipairs(frame.rows) do row.paint(row.setting.get() and true or false) end
+    for _, row in ipairs(frame.rows) do
+        if row.setting.choices then row.paint(row.setting.get()) else row.paint(row.setting.get() and true or false) end
+    end
+end
+
+-- A setting with a few choices: a button showing the current one; a click
+-- steps to the next.
+local function ChoiceName(s, value)
+    for _, c in ipairs(s.choices) do
+        if c[1] == value then return ns.T(c[2]) end
+    end
+    return tostring(value)
+end
+
+local function NextChoice(s)
+    local now = s.get()
+    for i, c in ipairs(s.choices) do
+        if c[1] == now then return s.choices[i % #s.choices + 1][1] end
+    end
+    return s.choices[1][1]
 end
 
 -- Language ---------------------------------------------------------------------------
@@ -191,16 +211,43 @@ local function Make()
             local row = CreateFrame("Button", nil, f)
             row:SetSize(WIDTH - 40, ROW)
             row:SetPoint("TOPLEFT", 20, y)
-            local toggle, paint = Toggle(row)
-            toggle:SetPoint("LEFT")
+            local toggle, paint
+            if s.choices then
+                -- As wide as its longest choice, so it doesn't jump as you click.
+                local widest = 90
+                for _, c in ipairs(s.choices) do
+                    local probe = Look.Button(row, ns.T(c[2]), 90, 20)
+                    widest = math.max(widest, probe:GetWidth() or 90)
+                    probe:Hide()
+                end
+                toggle = Look.Button(row, ChoiceName(s, s.get()), widest, 20)
+                toggle:SetPoint("RIGHT")
+                paint = function(value)
+                    local text = ChoiceName(s, value)
+                    if toggle.text then toggle.text:SetText(text) else toggle:SetText(text) end
+                end
+            else
+                toggle, paint = Toggle(row)
+                toggle:SetPoint("LEFT")
+            end
             local label = Look.Text(row, "small", "GameFontHighlight")
-            label:SetPoint("LEFT", toggle, "RIGHT", 8, 0)
-            label:SetPoint("RIGHT")
+            if s.choices then
+                label:SetPoint("LEFT", 4, 0)
+                label:SetPoint("RIGHT", toggle, "LEFT", -8, 0)
+            else
+                label:SetPoint("LEFT", toggle, "RIGHT", 8, 0)
+                label:SetPoint("RIGHT")
+            end
             label:SetJustifyH("LEFT")
             label:SetText(ns.T(s.label))
             if daylight then Look.Color(label, "VALUE") end
             row.setting, row.toggle, row.label, row.paint = s, toggle, label, paint
             local function Flip()
+                if s.choices then
+                    s.set(NextChoice(s))
+                    paint(s.get())
+                    return
+                end
                 s.set(not s.get())
                 paint(s.get() and true or false)
             end

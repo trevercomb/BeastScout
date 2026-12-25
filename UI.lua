@@ -513,3 +513,121 @@ function ns.ToggleMinimapButton()
     if minimapButton then minimapButton:SetShown(not BeastScoutDB.minimap.hide) end
     return not BeastScoutDB.minimap.hide
 end
+
+-- The zone window -------------------------------------------------------------------
+-- Arriving in a zone with "Zone upgrades" set to Window: a small window of
+-- its own lists the zone's beasts that would upgrade your pets, each with Go
+-- for a waypoint. Movable (BeastScoutDB.zoneWindow keeps where), closed with
+-- its button or Escape. ns.AnnounceZoneUpgrades only calls it out of combat
+-- and when there's an upgrade.
+
+local ZONE_ROWS, ZONE_WIDTH = 8, 400
+local zoneFrame
+
+local function MakeZoneWindow()
+    local f = CreateFrame("Frame", "BeastScoutZoneFrame", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+    zoneFrame = f
+    f:SetWidth(ZONE_WIDTH)
+    local pos = BeastScoutDB.zoneWindow
+    if pos and pos.point then
+        f:SetPoint(pos.point, UIParent, pos.relativePoint or pos.point, pos.x or 0, pos.y or 0)
+    else
+        f:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -220, -220)
+    end
+    f:SetFrameStrata("MEDIUM")
+    f:SetClampedToScreen(true)
+    f:EnableMouse(true)
+    f:SetMovable(true)
+    f:RegisterForDrag("LeftButton")
+    f:SetScript("OnDragStart", f.StartMoving)
+    f:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local point, _, relativePoint, x, y = self:GetPoint(1)
+        BeastScoutDB.zoneWindow = { point = point, relativePoint = relativePoint, x = x, y = y }
+    end)
+    Shell(f, 0.88)
+    table.insert(UISpecialFrames, "BeastScoutZoneFrame") -- Escape closes it
+    Close(f)
+
+    local title = Text(f, "body", "GameFontNormal")
+    title:SetPoint("TOPLEFT", 14, -14)
+    title:SetPoint("RIGHT", -36, 0)
+    title:SetJustifyH("LEFT")
+    Color(title, "TITLE")
+    f.title = title
+
+    f.rows = {}
+    for i = 1, ZONE_ROWS do
+        local row = CreateFrame("Button", nil, f)
+        row:SetSize(ZONE_WIDTH - 28, 18)
+        local text = Text(row, "small", "GameFontHighlightSmall")
+        text:SetPoint("LEFT")
+        text:SetJustifyH("LEFT")
+        text:SetWordWrap(false)
+        row.text = text
+        local go = Button(row, ns.T("Go"), 40, 18)
+        go:SetPoint("RIGHT")
+        go:SetScript("OnClick", function() if row.data then ns.WaypointTo(row.data) end end)
+        go:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText(ns.T("Set a map waypoint"))
+            GameTooltip:Show()
+        end)
+        go:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        row.go = go
+        -- Full text on hover, only when the row is cut off.
+        row:SetScript("OnEnter", function(self)
+            if not (self.text.IsTruncated and self.text:IsTruncated()) then return end
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetText(self.full or "", 1, 1, 1, 1, true)
+            GameTooltip:Show()
+        end)
+        row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        row:Hide()
+        f.rows[i] = row
+    end
+
+    local note = Text(f, "tiny", "GameFontDisableSmall")
+    note:SetPoint("LEFT", 14, 0)
+    note:SetPoint("RIGHT", -14, 0)
+    note:SetJustifyH("LEFT")
+    f.note = note
+    f:Hide()
+end
+
+-- Shows a zone result ({ title, rows, note }) in the zone window.
+function ns.ShowZoneWindow(result, footer)
+    if not zoneFrame then MakeZoneWindow() end
+    local f = zoneFrame
+    f.title:SetText(result.title:sub(1, 1):upper() .. result.title:sub(2))
+    local titleHeight = math.max(14, f.title:GetStringHeight() or 14)
+    local y, shown = -18 - titleHeight, 0
+    for i, row in ipairs(f.rows) do
+        local data = result.rows[i]
+        if data then
+            row:ClearAllPoints()
+            row:SetPoint("TOPLEFT", 14, y)
+            row.data = data.spot and data or nil
+            row.full = i .. ". " .. data.text
+            row.text:SetText(row.full)
+            Color(row.text, data.grey and "OFF" or "VALUE")
+            row.go:SetShown(data.spot ~= nil)
+            row.text:SetWidth(ZONE_WIDTH - 28 - (data.spot and ((row.go:GetWidth() or 40) + 8) or 0))
+            row:Show()
+            y, shown = y - 19, shown + 1
+        else
+            row:Hide()
+        end
+    end
+    f.note:SetText(footer or result.note or "")
+    f.note:ClearAllPoints()
+    f.note:SetPoint("TOPLEFT", 14, y - 4)
+    f.note:SetPoint("RIGHT", -14, 0)
+    local noteHeight = (f.note:GetText() or "") ~= "" and math.max(10, f.note:GetStringHeight() or 10) or 0
+    f:SetHeight(-y + noteHeight + 18)
+    f:Show()
+end
+
+function ns.HideZoneWindow()
+    if zoneFrame then zoneFrame:Hide() end
+end

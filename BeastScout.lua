@@ -415,6 +415,13 @@ SlashCmdList.BEASTSCOUT = function(msg)
     elseif msg == "zone" or msg == "here" then
         ns.Find("zone")
         return
+    elseif msg == "zone chat" or msg == "zone window" or msg == "zone off" then
+        local mode = msg:sub(6)
+        ns.SetZoneListMode(mode)
+        print(HEADER .. ": " .. (mode == "chat" and ns.T("zone upgrades are listed in chat when you arrive in a zone.")
+            or mode == "window" and ns.T("zone upgrades open in a small window when you arrive in a zone.")
+            or ns.T("beasts that would upgrade your pets aren't listed when you arrive in a zone.")))
+        return
     elseif msg == "zone auto" then
         print(HEADER .. ": " .. (ns.ToggleZoneAlert()
             and ns.T("beasts that would upgrade your pets are listed when you arrive in a zone.")
@@ -478,6 +485,7 @@ SlashCmdList.BEASTSCOUT = function(msg)
     Help(ns.ZoneAlertOn()
         and ns.T("/beastscout zone - beasts here that would upgrade your pets   /beastscout zone auto - turn listing them on arrival off")
         or ns.T("/beastscout zone - beasts here that would upgrade your pets   /beastscout zone auto - turn listing them on arrival on"))
+    Help(ns.T("/beastscout zone chat, zone window or zone off - where the zone's upgrades show when you arrive"))
     Help(ns.RareAlertOn()
         and ns.T("/beastscout find rares - rare tameable beasts seen   /beastscout alert - turn the rare beast alert (alert test: try it on your target) off")
         or ns.T("/beastscout find rares - rare tameable beasts seen   /beastscout alert - turn the rare beast alert (alert test: try it on your target) on"))

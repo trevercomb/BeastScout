@@ -1626,13 +1626,37 @@ end
 
 -- Arriving in a zone: list its beasts that would upgrade your pets, once per
 -- zone each session (and not again after a /reload in the same zone). Quiet
--- when there's nothing, in combat, or with /beastscout zone auto off.
+-- when there's nothing, in combat, or with the zone list off.
+-- BeastScoutDB.zoneList: "chat" (the default), "window" (a small window of
+-- its own, ns.ShowZoneWindow) or "off". Until 0.14.18 it was the on/off
+-- BeastScoutDB.zoneAlert, false meaning off.
 local zonesAnnounced = {}
 
-function ns.ZoneAlertOn() return BeastScoutDB.zoneAlert ~= false end
+ns.ZONE_LIST_MODES = { { "chat", "Chat" }, { "window", "Window" }, { "off", "Off" } }
 
+function ns.ZoneListMode()
+    local mode = BeastScoutDB.zoneList
+    if mode == "chat" or mode == "window" or mode == "off" then return mode end
+    return BeastScoutDB.zoneAlert == false and "off" or "chat"
+end
+
+function ns.SetZoneListMode(mode)
+    BeastScoutDB.zoneList, BeastScoutDB.zoneAlert = mode, nil
+    zonesAnnounced = {} -- the next arrival shows it the new way
+    if mode ~= "window" and ns.HideZoneWindow then ns.HideZoneWindow() end
+end
+
+function ns.ZoneAlertOn() return ns.ZoneListMode() ~= "off" end
+
+-- /beastscout zone auto: off, or back to the way it was shown (chat at first).
 function ns.ToggleZoneAlert()
-    BeastScoutDB.zoneAlert = not ns.ZoneAlertOn()
+    if ns.ZoneAlertOn() then
+        BeastScoutDB.zoneListWas = ns.ZoneListMode()
+        ns.SetZoneListMode("off")
+    else
+        ns.SetZoneListMode(BeastScoutDB.zoneListWas or "chat")
+        BeastScoutDB.zoneListWas = nil
+    end
     return ns.ZoneAlertOn()
 end
 
@@ -1649,6 +1673,10 @@ function ns.AnnounceZoneUpgrades()
     if result.noPet then return end -- try again once a pet has been out
     zonesAnnounced[zone], BeastScoutDB.lastZoneAlert = true, zone
     if result.error or result.none then return end
+    if ns.ZoneListMode() == "window" and ns.ShowZoneWindow then
+        ns.ShowZoneWindow(result, ns.T("Greyed: too young yet."))
+        return
+    end
     ns.PrintResult(result, ns.T("Greyed: too young yet. /beastscout zone auto turns this off."))
 end
 

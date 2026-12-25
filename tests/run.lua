@@ -820,7 +820,7 @@ do
     end
     ns.ResetSettings()
     ns.ToggleSettings()
-    check("Daylight UI: settings use its switches, set from the settings", #switches == 17 and switches[1].on == true
+    check("Daylight UI: settings use its switches, set from the settings", #switches == 16 and switches[1].on == true
         and used.Skin == 3, #switches)
     switches[1]._scripts.OnClick(switches[1])
     check("Daylight UI: flipping a switch", switches[1].on == false and BeastScoutDB.minimap.hide == true)
@@ -1020,9 +1020,43 @@ before = #printed
 ns.AnnounceZoneUpgrades()
 check("zone arrival: once per zone", #printed == before)
 SlashCmdList.BEASTSCOUT("zone auto")
-check("/beastscout zone auto turns it off", BeastScoutDB.zoneAlert == false and printed[#printed]:find("aren't listed", 1, true), printed[#printed])
+check("/beastscout zone auto turns it off", ns.ZoneListMode() == "off" and printed[#printed]:find("aren't listed", 1, true), printed[#printed])
 SlashCmdList.BEASTSCOUT("zone auto")
-check("and on again", ns.ZoneAlertOn())
+check("and on again", ns.ZoneAlertOn() and ns.ZoneListMode() == "chat")
+-- The old on/off switch carries over: off stays off.
+BeastScoutDB.zoneList, BeastScoutDB.zoneAlert = nil, false
+check("zone list: the old switch off means off", ns.ZoneListMode() == "off")
+BeastScoutDB.zoneAlert = nil
+check("zone list: chat by default", ns.ZoneListMode() == "chat")
+-- Window: the zone's upgrades open in a small window of their own, not in chat.
+SlashCmdList.BEASTSCOUT("zone window")
+check("/beastscout zone window", ns.ZoneListMode() == "window" and printed[#printed]:find("small window", 1, true), printed[#printed])
+BeastScoutDB.lastZoneAlert = nil
+before = #printed
+ns.AnnounceZoneUpgrades()
+local zwin = _G.BeastScoutZoneFrame
+check("zone window: opens on arrival, nothing in chat", #printed == before and zwin and zwin:IsShown(), #printed - before)
+check("zone window: lists the zone's upgrades with Go", zwin.title:GetText():find("pets in Dun Morogh", 1, true)
+    and zwin.rows[1]:IsShown() and zwin.rows[1].text:GetText():find("^1%. "), zwin.title:GetText())
+local goShown = false
+for _, row in ipairs(zwin.rows) do if row:IsShown() and row.go:IsShown() then goShown = true end end
+check("zone window: Go on rows with a known spot", goShown)
+zwin:Hide()
+-- Never in combat: it waits for the fight to end, like the chat list.
+units.player.combat = true
+ns.SetZoneListMode("window")
+BeastScoutDB.lastZoneAlert = nil
+ns.AnnounceZoneUpgrades()
+check("zone window: not in combat", not zwin:IsShown())
+units.player.combat = nil
+ns.AnnounceZoneUpgrades()
+check("zone window: after the fight", zwin:IsShown())
+-- Changing the setting away from Window closes it.
+SlashCmdList.BEASTSCOUT("zone chat")
+check("/beastscout zone chat closes the window", ns.ZoneListMode() == "chat" and not zwin:IsShown())
+SlashCmdList.BEASTSCOUT("zone off")
+check("/beastscout zone off", ns.ZoneListMode() == "off")
+ns.SetZoneListMode("chat")
 before = #printed
 SlashCmdList.BEASTSCOUT("zone")
 check("/beastscout zone lists it on demand", printed[before + 1] and printed[before + 1]:find("upgrades for your pets in Dun Morogh", 1, true), printed[before + 1])
@@ -2872,6 +2906,26 @@ do
     GetLocale = realGetLocale
     BeastScoutDB.language = saveLang
     ns.ApplyLanguage()
+end
+
+-- The zone list's setting: one button steps Chat -> Window -> Off.
+do
+    local saveMode = BeastScoutDB.zoneList
+    ns.SetZoneListMode("chat")
+    if not (_G.BeastScoutSettingsFrame and _G.BeastScoutSettingsFrame:IsShown()) then ns.ToggleSettings() end
+    local row
+    for _, r in ipairs(_G.BeastScoutSettingsFrame.rows) do if r.setting.choices then row = r end end
+    check("settings: the zone list is one choice row", row ~= nil)
+    if row then
+        row._scripts.OnClick(row)
+        local first = ns.ZoneListMode()
+        row._scripts.OnClick(row)
+        local second = ns.ZoneListMode()
+        row._scripts.OnClick(row)
+        check("settings: the zone list steps Chat, Window, Off", first == "window" and second == "off" and ns.ZoneListMode() == "chat",
+            tostring(first) .. " " .. tostring(second))
+    end
+    BeastScoutDB.zoneList = saveMode
 end
 
 print = realPrint
