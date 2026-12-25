@@ -504,12 +504,55 @@ end
 
 -- Your pets --------------------------------------------------------------------------
 -- The game only shows a pet's skills while it's summoned, so remember each
--- pet whenever it's out: BeastScoutDB.pets["name|family"] = { name, family,
--- level, known = { [ability] = rank } }. Pets are keyed by name and family
--- because a pet's GUID can change between summons.
+-- pet whenever it's out: BeastScoutDB.pets[key] = { name, family, level,
+-- known = { [ability] = rank }, petNumber, owner }. A pet's GUID can change
+-- between summons, but the game gives each pet a number that never changes,
+-- not even on a rename (C_StableInfo's petNumber), so the key is that number
+-- and the owning character: "#7|Name - Realm" (the saved data is shared by
+-- every character on the account, and each has its own numbers). Without a
+-- number (older records, a game without C_StableInfo) the key is
+-- "name|family".
 
-function ns.PetKey(name, family)
+-- "Name - Realm" of the character playing.
+function ns.CharKey()
+    local name = UnitName and UnitName("player")
+    local realm = GetRealmName and GetRealmName()
+    if IsSecret(name) or IsSecret(realm) then return nil end
+    return tostring(name or "?") .. " - " .. tostring(realm or "?")
+end
+
+function ns.PetKey(name, family, number, owner)
+    if number then return "#" .. number .. "|" .. tostring(owner or ns.CharKey()) end
     return tostring(name) .. "|" .. tostring(family)
+end
+
+-- The number of the pet that's out: the stable's slot 1 is that pet (slots
+-- shift as pets are dismissed), so its name and level must match the unit.
+function ns.OutPetNumber(name, level)
+    local get = C_StableInfo and C_StableInfo.GetStablePetInfo
+    if not get then return nil end
+    local ok, info = pcall(get, 1)
+    if not ok or type(info) ~= "table" then return nil end
+    local number = info.petNumber
+    for _, v in ipairs({ number or false, info.name or false, info.level or false }) do
+        if IsSecret(v) then return nil end
+    end
+    if type(number) ~= "number" or info.name ~= name or (info.level and info.level ~= level) then return nil end
+    return number
+end
+
+-- The key of the pet that's out, or nil.
+function ns.OutPetKey()
+    if not UnitExists("pet") then return nil end
+    local name, family, level = UnitName("pet"), ns.FamilyOf("pet"), UnitLevel("pet")
+    if not name or IsSecret(name) or not family or IsSecret(level) then return nil end
+    return ns.PetKey(name, family, ns.OutPetNumber(name, level))
+end
+
+-- A record belongs to the character playing (or to nobody yet: saved
+-- before owners were kept).
+function ns.PetIsMine(r)
+    return r.owner == nil or r.owner == ns.CharKey()
 end
 
 -- Fresh tames: in case a tame's passive was read wrong (until 0.13.15 every
@@ -674,19 +717,204 @@ function ns.RecheckPet(delay)
     end)
 end
 
+-- A pet that changes its name keeps everything BeastScout knows about it:
+-- its record, its hidden skills, the Beast Training reading and a fresh
+-- tame's link move from the old key to the new one.
+function ns.MovePet(oldKey, newKey)
+    if not oldKey or oldKey == newKey then return end
+    local pets = BeastScoutDB.pets or {}
+    if pets[oldKey] and not pets[newKey] then pets[newKey] = pets[oldKey] end
+    pets[oldKey] = nil
+    local ignore = BeastScoutDB.ignore
+    if ignore and ignore[oldKey] then
+        ignore[newKey] = ignore[newKey] or {}
+        for ability in pairs(ignore[oldKey]) do ignore[newKey][ability] = true end
+        ignore[oldKey] = nil
+    end
+    if BeastScoutDB.trainer and BeastScoutDB.trainer.pet == oldKey then BeastScoutDB.trainer.pet = newKey end
+    for _, link in pairs(BeastScoutDB.tamedPets or {}) do
+        if link.key == oldKey then link.key = newKey end
+    end
+end
+
+-- Renaming at the game's prompt: the pet's old name is still on it when
+-- PetRename is called, and the new one shows a moment later. The next
+-- reading of the pet under the new name moves its record over.
+local renaming -- { key = old key, name = new name, family, at }
+function ns.OnPetRename(newName)
+    if not UnitExists("pet") or type(newName) ~= "string" or newName == "" then return end
+    local oldName, family = UnitName("pet"), ns.FamilyOf("pet")
+    if not oldName or IsSecret(oldName) or not family or oldName == newName then return end
+    renaming = { key = ns.OutPetKey() or ns.PetKey(oldName, family), name = newName, family = family, at = GetTime() }
+    ns.RecheckPet(1)
+end
+
 function ns.RememberPet()
     if not UnitExists("pet") then return end
     local name, family, level = UnitName("pet"), ns.FamilyOf("pet"), UnitLevel("pet")
     if not name or IsSecret(name) or not family or IsSecret(level) then return end
     local known, _, unread = ns.ReadPetAbilities()
     BeastScoutDB.pets = BeastScoutDB.pets or {}
-    local key = ns.PetKey(name, family)
+    local number, owner = ns.OutPetNumber(name, level), ns.CharKey()
+    local key = ns.PetKey(name, family, number, owner)
+    if renaming and GetTime() - renaming.at > 120 then renaming = nil end
+    if renaming and renaming.name == name and renaming.family == family then
+        ns.MovePet(renaming.key, key)
+        renaming = nil
+    end
+    -- A record from before numbers were kept: this pet's, if no other
+    -- character owns it.
+    local old = BeastScoutDB.pets[ns.PetKey(name, family)]
+    if number and not BeastScoutDB.pets[key] and old and ns.PetIsMine(old) then
+        ns.MovePet(ns.PetKey(name, family), key)
+    end
     -- seen: when it was last out, so pets you've let go stop getting upgrade hints.
-    BeastScoutDB.pets[key] = { name = name, family = family, level = level, known = known, seen = time and time() or nil }
+    BeastScoutDB.pets[key] = { name = name, family = family, level = level, known = known, seen = time and time() or nil,
+        petNumber = number, owner = owner }
     local guid = UnitGUID("pet")
     guid = not IsSecret(guid) and guid or nil
     CheckTamedPet(guid, key, known)
     LearnPetSpeed(guid, name, family, level, known, unread)
+end
+
+-- Your stable -------------------------------------------------------------------------
+-- The game lists every pet you own (C_StableInfo, readable away from the
+-- stable too), each with a petNumber that never changes, not even on a rename.
+-- Each record keeps its pet's number (BeastScoutDB.pets[key].petNumber), so a
+-- renamed pet's record follows it and two pets with the same name stay apart.
+-- Records from before numbers were kept match by name and family. Pets the
+-- list doesn't have any more are forgotten, so upgrade hints cover only pets
+-- you have.
+
+-- { { name, family, petNumber } } for every pet you own, or nil when the game
+-- gives no list. family is the English key, or nil when BeastScout doesn't
+-- know the game's word for it yet.
+local function StableList()
+    local list = {}
+    local function Add(name, family, number)
+        if type(name) == "string" and name ~= "" and not IsSecret(name) and not IsSecret(family) then
+            -- The stable names the family in the game's language; it only counts
+            -- once BeastScout knows its English key, so a wrong guess never drops a pet.
+            local english = type(family) == "string" and ns.EnglishFamily(family) or nil
+            if IsSecret(number) or type(number) ~= "number" then number = nil end
+            list[#list + 1] = { name = name, family = english and ns.FAMILIES[english] and english or nil, petNumber = number }
+        end
+    end
+    if C_StableInfo and C_StableInfo.GetStablePetInfo then
+        -- Empty slots can sit between pets, and the pet that's out moves
+        -- between slots, so read them all.
+        for slot = 1, 40 do
+            local ok, info = pcall(C_StableInfo.GetStablePetInfo, slot)
+            if ok and type(info) == "table" then Add(info.name, info.familyName or info.family, info.petNumber) end
+        end
+    end
+    if #list == 0 and GetStablePetInfo then
+        -- Classic: index 0 is the pet that's out; returns icon, name, level, family.
+        local slots = GetNumStableSlots and GetNumStableSlots() or 4
+        for i = 0, math.max(slots, 1) do
+            local ok, _, name, _, family = pcall(GetStablePetInfo, i)
+            if ok then Add(name, family) end
+        end
+    end
+    if #list > 0 then return list end
+end
+ns.StableList = StableList
+
+-- Give each of the list's pets its numbered record: a record from before
+-- numbers were kept (by name and family, or by name alone while the
+-- family's word isn't known, if only one record has it) moves to the
+-- pet's number; a numbered one takes the pet's name, which follows a rename.
+local function LearnNumbers(list)
+    local pets, me = BeastScoutDB.pets, ns.CharKey()
+    for _, p in ipairs(list) do
+        if p.petNumber then
+            local key = ns.PetKey(p.name, p.family, p.petNumber, me)
+            local r = pets[key]
+            if not r then
+                local oldKey
+                if p.family then
+                    local old = pets[ns.PetKey(p.name, p.family)]
+                    if old and ns.PetIsMine(old) then oldKey = ns.PetKey(p.name, p.family) end
+                else
+                    for k, old in pairs(pets) do
+                        if old.name == p.name and not old.petNumber and ns.PetIsMine(old) then
+                            if oldKey then oldKey = nil break end
+                            oldKey = k
+                        end
+                    end
+                end
+                if oldKey then
+                    ns.MovePet(oldKey, key)
+                    r = pets[key]
+                end
+            end
+            if r then
+                r.petNumber, r.owner, r.name = p.petNumber, me, p.name
+                r.family = p.family or r.family
+            end
+        end
+    end
+end
+
+-- One of this character's records is one of the list's pets.
+local function Owned(list, r)
+    for _, p in ipairs(list) do
+        if r.petNumber then
+            if p.petNumber == r.petNumber then return true end
+        elseif p.name == r.name and (not p.family or not r.family or p.family == r.family) then
+            return true
+        end
+    end
+end
+
+local function Signature(list)
+    local names = {}
+    for _, p in ipairs(list) do names[#names + 1] = tostring(p.petNumber or "") .. ":" .. p.name end
+    table.sort(names)
+    return table.concat(names, ",")
+end
+
+-- A list read while the game is still loading it can hold only the pet
+-- that's out, so pets are forgotten only when two readings a moment apart
+-- agree, and a list with a single pet only counts at the stable itself.
+local stableOpen
+local syncQueued
+function ns.SyncStable(now)
+    if not BeastScoutDB.pets then return end
+    local first = StableList()
+    if not first then return end
+    LearnNumbers(first)
+    local function Prune(list)
+        if #list < 2 and not stableOpen then return end
+        local gone = {}
+        -- Only this character's own records: another hunter's pets aren't in
+        -- this stable, and a record with no owner yet waits until its pet is
+        -- seen again.
+        local me, outKey = ns.CharKey(), ns.OutPetKey()
+        for key, r in pairs(BeastScoutDB.pets) do
+            if me and r.owner == me and key ~= outKey and not Owned(list, r) then
+                gone[#gone + 1] = r.name
+                BeastScoutDB.pets[key] = nil
+            end
+        end
+        if #gone > 0 then
+            table.sort(gone)
+            print("|cffabd473BeastScout|r: " .. ns.T("forgot pets that aren't in your stable any more: %s.", table.concat(gone, ", ")))
+        end
+        return gone
+    end
+    if now or not C_Timer then return Prune(first) end
+    if syncQueued then return end
+    syncQueued = true
+    C_Timer.After(2, function()
+        syncQueued = false
+        local second = StableList()
+        if second and Signature(second) == Signature(first) then pcall(Prune, second) end
+    end)
+end
+
+function ns.OnStableWindow(open)
+    stableOpen = open
 end
 
 -- Pet stats ----------------------------------------------------------------------
@@ -814,6 +1042,15 @@ function ns.StartCollecting(frame)
         frame:RegisterUnitEvent(event, "player")
     end
     frame:RegisterUnitEvent("UNIT_LEVEL", "pet")
+    -- A rename shows on the pet a moment after the game's prompt.
+    pcall(frame.RegisterUnitEvent, frame, "UNIT_NAME_UPDATE", "pet")
+    if hooksecurefunc and PetRename then hooksecurefunc("PetRename", function(name) pcall(ns.OnPetRename, name) end) end
+    -- The pet list can be read away from the stable too: check it once after login.
+    if C_Timer then C_Timer.After(10, function() pcall(ns.SyncStable) end) end
+    -- The stable window: forget pets you no longer have.
+    for _, event in ipairs({ "PET_STABLE_SHOW", "PET_STABLE_UPDATE", "PET_STABLE_CLOSED" }) do
+        pcall(frame.RegisterEvent, frame, event)
+    end
     -- The pet's spellbook filling in or changing (unknown names are skipped).
     for _, event in ipairs({ "PET_BAR_UPDATE", "SPELLS_CHANGED" }) do
         pcall(frame.RegisterEvent, frame, event)
@@ -893,7 +1130,7 @@ function ns.ReadBeastTraining()
     end
     local petName = UnitExists("pet") and UnitName("pet")
     BeastScoutDB.trainer = { skills = skills, at = time and time() or 0,
-        pet = petName and not IsSecret(petName) and ns.PetKey(petName, ns.FamilyOf("pet")) or nil }
+        pet = petName and not IsSecret(petName) and ns.OutPetKey() or nil }
     Debug("read Beast Training:", n, "entries")
 end
 
@@ -1034,11 +1271,18 @@ function ns.OnCollectEvent(event, ...)
             pcall(ns.MeasurePet)
             pcall(ns.RememberPet)
             pcall(ns.LearnBagFood)
+            pcall(ns.SyncStable)
         end)
     elseif event == "BAG_UPDATE_DELAYED" then
         pcall(ns.LearnBagFood)
-    elseif event == "PET_BAR_UPDATE" or event == "SPELLS_CHANGED" then
+    elseif event == "PET_BAR_UPDATE" or event == "SPELLS_CHANGED" or event == "UNIT_NAME_UPDATE" then
         ns.RecheckPet(1)
+    elseif event == "PET_STABLE_SHOW" or event == "PET_STABLE_UPDATE" then
+        ns.OnStableWindow(true)
+        -- The list fills a moment after the window opens.
+        C_Timer.After(0.5, function() pcall(ns.SyncStable) end)
+    elseif event == "PET_STABLE_CLOSED" then
+        ns.OnStableWindow(false)
     elseif event == "MERCHANT_SHOW" then
         -- The list fills a moment after the window opens.
         C_Timer.After(0.3, function() pcall(ns.ReadMerchant) end)

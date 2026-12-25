@@ -46,7 +46,7 @@ ns.LOCALES.ptBR = {
     ["Skills it can train now"] = "Habilidades que pode treinar agora",
     ["What %s can teach it at its level, and what it needs more training points for."] = "O que %s pode ensinar no nível dele, e o que precisa de mais pontos de treinamento.",
     ["Skills it could learn from a tame"] = "Habilidades que aprenderia com uma doma",
-    ["Better ranks for its level that you'd have to tame a beast for first, with the closest one's zone."] = "Níveis melhores para o nível dele que exigem domar uma fera antes, com a zona da mais próxima.",
+    ["Better ranks for its level that you'd have to tame a beast for first, with the closest one's zone."] = "Níveis de habilidade melhores para o nível do mascote, que exigem domar uma fera antes, com a zona da mais próxima.",
     ["Item tooltips"] = "Dicas de itens",
     ["Whether your pet eats an item"] = "Se seu mascote come um item",
     ["On food in your bags, while your pet is out."] = "Na comida das suas bolsas, enquanto o mascote está invocado.",
@@ -329,7 +329,7 @@ ns.LOCALES.ptBR = {
 
     -- Collect.lua
     ["recorded tame of %s."] = "doma de %s registrada.",
-    ["recorded %s's attack speed from your pet %s: %s."] = "velocidade de ataque de %s registrada a partir do seu mascote %s: %s.",
+    ["recorded %s's attack speed from your pet %s: %s."] = "velocidade de ataque de %s registrada pelo seu mascote %s: %s.",
     ["no passive"] = "nenhuma passiva",
     ["corrected your tame of %s: %s (it showed %s at first)."] = "sua doma de %s foi corrigida: %s (no início aparecia %s).",
     [", attack speed %s"] = ", velocidade de ataque %s",
@@ -338,6 +338,7 @@ ns.LOCALES.ptBR = {
     [" (level %s)"] = " (nível %s)",
     ["test: %s"] = "teste: %s",
     ["%s. Not in the Hunter's Handbook, so it may not be tameable."] = "%s. Não está no Hunter's Handbook, então talvez não possa ser domado.",
+    ["forgot pets that aren't in your stable any more: %s."] = "esqueci os mascotes que não estão mais no seu estábulo: %s.",
     -- Food.lua
     ["Your pet"] = "Seu mascote",
     ["%s will eat this"] = "%s come isto",

@@ -2639,6 +2639,141 @@ do
     BeastScoutDB.npcs, BeastScoutDB.tamedPets, BeastScoutDB.pets = saveNpcs, saveLinks, savePets
 end
 
+-- Your current pets: renames and the stable -------------------------------------------
+do
+    local savePets, saveIgnore, saveTrainer, saveLinks = BeastScoutDB.pets, BeastScoutDB.ignore, BeastScoutDB.trainer, BeastScoutDB.tamedPets
+    local savePet, saveSpells = units.pet, petSpells
+    BeastScoutDB.pets, BeastScoutDB.tamedPets = {}, {}
+    units.pet = { name = "Cat", family = "Cat", level = 20, guid = "Pet-0-1-2-3-4-CAT" }
+    petSpells = { { "Claw", "Rank 3" } }
+    ns.RememberPet()
+    BeastScoutDB.ignore = { ["Cat|Cat"] = { Cower = true } }
+    BeastScoutDB.trainer = { skills = {}, pet = "Cat|Cat" }
+
+    -- The game's rename prompt, then the new name shows on the pet.
+    ns.OnPetRename("Gatineo")
+    runTimers()
+    units.pet.name = "Gatineo"
+    ns.RememberPet()
+    check("rename: the old name is gone", BeastScoutDB.pets["Cat|Cat"] == nil)
+    check("rename: the pet is kept under its new name", BeastScoutDB.pets["Gatineo|Cat"] ~= nil
+        and BeastScoutDB.pets["Gatineo|Cat"].known.Claw == 3)
+    check("rename: hidden skills follow the pet", BeastScoutDB.ignore["Gatineo|Cat"] and BeastScoutDB.ignore["Gatineo|Cat"].Cower
+        and BeastScoutDB.ignore["Cat|Cat"] == nil)
+    check("rename: the Beast Training reading follows the pet", BeastScoutDB.trainer.pet == "Gatineo|Cat")
+
+    -- A pet called the same but of another family isn't the renamed one.
+    BeastScoutDB.pets["Wolf|Wolf"] = { name = "Wolf", family = "Wolf", known = {}, seen = 1 }
+    ns.OnPetRename("Gatineo")
+    units.pet.family = "Wolf"
+    ns.RememberPet()
+    units.pet.family = "Cat"
+    check("rename: another family's record isn't moved", BeastScoutDB.pets["Gatineo|Cat"] ~= nil)
+
+    -- The stable: the game numbers each pet; records follow the number and
+    -- their owner, and pets not in the stable any more are forgotten.
+    local realStable, realRealm, savePlayerName = C_StableInfo, GetRealmName, units.player.name
+    units.player.name, GetRealmName = "Hunta", function() return "Forever" end
+    local ME, OTHER = "Hunta - Forever", "Alt - Forever"
+    local P = BeastScoutDB.pets
+    local function Count() local n = 0 for _ in pairs(BeastScoutDB.pets) do n = n + 1 end return n end
+    local slots = {}
+    C_StableInfo = { GetStablePetInfo = function(slot) return slots[slot] end }
+    BeastScoutDB.pets = {
+        ["Gatineo|Cat"] = { name = "Gatineo", family = "Cat", known = { Claw = 3 } },
+        ["Fang|Wolf"] = { name = "Fang", family = "Wolf", known = {} },
+        ["Bear|Bear"] = { name = "Bear", family = "Bear", known = {} }, -- no owner yet: kept until seen
+        ["#3|" .. ME] = { name = "Boar", family = "Boar", known = {}, petNumber = 3, owner = ME },
+        ["#3|" .. OTHER] = { name = "Owl", family = "Owl", known = {}, petNumber = 3, owner = OTHER },
+    }
+    BeastScoutDB.ignore = { ["Fang|Wolf"] = { Growl = true } }
+    units.pet = { name = "Gatineo", family = "Cat", level = 20, guid = "Pet-0-1-2-3-4-CAT" }
+    slots = { { name = "Gatineo", familyName = "Cat", petNumber = 7, level = 20 },
+        nil, { name = "Fang", familyName = "Lobo", petNumber = 9, level = 18 } } -- an empty slot between; a family word not known yet
+    local gone = ns.SyncStable(true)
+    P = BeastScoutDB.pets
+    check("stable: old records move to their pet's number", P["#7|" .. ME] and P["#7|" .. ME].known.Claw == 3
+        and P["#9|" .. ME] and P["Gatineo|Cat"] == nil and P["Fang|Wolf"] == nil)
+    check("stable: hidden skills follow the record", BeastScoutDB.ignore["#9|" .. ME] and BeastScoutDB.ignore["#9|" .. ME].Growl)
+    check("stable: your pets that aren't in it are forgotten", P["#3|" .. ME] == nil, table.concat(gone or {}, ","))
+    check("stable: another hunter's pets on the account stay", P["#3|" .. OTHER] ~= nil)
+    check("stable: a record with no owner waits until its pet is seen", P["Bear|Bear"] ~= nil)
+    ns.RememberPet()
+    check("stable: the pet out is read under its number", P["#7|" .. ME] and P["#7|" .. ME].owner == ME and Count() == 4)
+
+    -- A rename anywhere: the record keeps its number and takes the new name.
+    slots[3] = { name = "Presa", familyName = "Wolf", petNumber = 9, level = 18 }
+    ns.SyncStable(true)
+    check("stable: a renamed pet keeps its record", P["#9|" .. ME].name == "Presa" and BeastScoutDB.ignore["#9|" .. ME].Growl)
+
+    -- A new pet with an old pet's name: let go of Gatineo (7), tame another Gatineo (8).
+    slots = { { name = "Gatineo", familyName = "Cat", petNumber = 8, level = 10 }, { name = "Presa", familyName = "Wolf", petNumber = 9, level = 18 } }
+    units.pet.level = 10
+    petSpells = { { "Bite", "Rank 1" } }
+    ns.RememberPet()
+    check("stable: a new pet with an old name gets its own record", P["#8|" .. ME] and P["#8|" .. ME].known.Bite == 1
+        and P["#7|" .. ME].known.Claw == 3)
+    ns.SyncStable(true)
+    check("stable: then only the pet you let go is forgotten", P["#7|" .. ME] == nil and P["#8|" .. ME] ~= nil)
+
+    -- Two pets with the same name and family stay apart, and renaming one moves nothing.
+    slots[3] = { name = "Gatineo", familyName = "Cat", petNumber = 11, level = 30 }
+    P["#11|" .. ME] = { name = "Gatineo", family = "Cat", known = { Claw = 6 }, petNumber = 11, owner = ME }
+    slots[3] = { name = "Tom", familyName = "Cat", petNumber = 11, level = 30 }
+    ns.SyncStable(true)
+    check("stable: same name and family: two records, the rename keeps its skills", P["#11|" .. ME].name == "Tom"
+        and P["#11|" .. ME].known.Claw == 6 and P["#8|" .. ME].known.Claw == nil)
+
+    -- Same name, other family: both stay.
+    P["#12|" .. ME] = { name = "Rex", family = "Bear", known = {}, petNumber = 12, owner = ME }
+    P["#13|" .. ME] = { name = "Rex", family = "Boar", known = {}, petNumber = 13, owner = ME }
+    slots[4] = { name = "Rex", familyName = "Bear", petNumber = 12 }
+    slots[5] = { name = "Rex", familyName = "Boar", petNumber = 13 }
+    ns.SyncStable(true)
+    check("stable: same name, other family: both pets stay", P["#12|" .. ME] and P["#13|" .. ME])
+
+    -- A list still loading holds only the pet that's out: nothing is forgotten
+    -- away from the stable, nor when two readings disagree.
+    local before = Count()
+    local full = slots
+    slots = { full[1] }
+    ns.SyncStable(true)
+    check("stable: a list with only the pet that's out forgets nothing away from the stable", Count() == before)
+    ns.SyncStable()
+    slots = { full[1], full[2] }
+    runTimers()
+    check("stable: two readings that disagree forget nothing", Count() == before)
+    ns.SyncStable()
+    runTimers()
+    check("stable: two readings that agree forget the pets you no longer have", P["#11|" .. ME] == nil
+        and P["#12|" .. ME] == nil and P["#9|" .. ME] ~= nil and P["#3|" .. OTHER] ~= nil)
+    -- At the stable a single pet counts: you may really have only one.
+    ns.OnStableWindow(true)
+    slots = { full[1] }
+    ns.SyncStable(true)
+    ns.OnStableWindow(false)
+    check("stable: at the stable, a single pet's list counts", P["#9|" .. ME] == nil and P["#8|" .. ME] ~= nil)
+
+    -- Logging in on another hunter: the first one's pets stay.
+    units.player.name = "Alt"
+    local mine = Count()
+    slots = { { name = "Owl", familyName = "Owl", petNumber = 3 }, { name = "Hawk", familyName = "Owl", petNumber = 4 } }
+    units.pet = nil
+    ns.SyncStable(true)
+    check("stable: another hunter's stable forgets none of the first one's pets", Count() == mine and P["#8|" .. ME] ~= nil)
+    check("stable: My pets lists only this character's", ns.PetIsMine(P["#3|" .. OTHER]) and not ns.PetIsMine(P["#8|" .. ME])
+        and ns.PetIsMine(P["Bear|Bear"]))
+    units.player.name = "Hunta"
+
+    C_StableInfo = { GetStablePetInfo = function() return nil end }
+    before = Count()
+    check("stable: no list from the game forgets nothing", ns.SyncStable(true) == nil and Count() == before)
+    C_StableInfo, GetRealmName, units.player.name = realStable, realRealm, savePlayerName
+
+    BeastScoutDB.pets, BeastScoutDB.ignore, BeastScoutDB.trainer, BeastScoutDB.tamedPets = savePets, saveIgnore, saveTrainer, saveLinks
+    units.pet, petSpells = savePet, saveSpells
+end
+
 -- The attack speed of the beast behind a pet you already have.
 do
     local saveNpcs, saveLinks, savePets = BeastScoutDB.npcs, BeastScoutDB.tamedPets, BeastScoutDB.pets

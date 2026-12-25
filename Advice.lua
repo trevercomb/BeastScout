@@ -97,7 +97,7 @@ local function ReadPet(pet)
     if pet then return true, pet end
     local ok, known, name, family, level = pcall(ns.PetKnown)
     if not ok or not known then return false end
-    return true, { known = known, name = name, family = family, level = level }
+    return true, { known = known, name = name, family = family, level = level, key = ns.OutPetKey and ns.OutPetKey() }
 end
 
 -- What a beast teaches that your pet would gain:
@@ -153,7 +153,7 @@ end
 -- skips them; /beastscout ignore <skill> toggles one for your summoned pet.
 local function IgnoredFor(pet)
     local all = BeastScoutDB.ignore
-    return all and pet and pet.name and all[ns.PetKey(pet.name, pet.family)]
+    return all and pet and pet.name and all[pet.key or ns.PetKey(pet.name, pet.family)]
 end
 
 function ns.Ignored(pet, ability)
@@ -209,7 +209,7 @@ function ns.IgnoreCommand(rest)
         return
     end
     BeastScoutDB.ignore = BeastScoutDB.ignore or {}
-    local key = ns.PetKey(pet.name, pet.family)
+    local key = pet.key or ns.PetKey(pet.name, pet.family)
     local list = BeastScoutDB.ignore[key] or {}
     if list[ability] then
         list[ability] = nil
@@ -263,17 +263,18 @@ local function YourPets()
     local pets, activeKey = {}, nil
     local ok, active = ReadPet()
     if ok then
-        activeKey = ns.PetKey(active.name, active.family)
+        activeKey = active.key or ns.PetKey(active.name, active.family)
         pets[1] = active
     end
     local keys, now = {}, time and time() or 0
     for key, p in pairs(BeastScoutDB.pets or {}) do
-        if key ~= activeKey and p.seen and now - p.seen <= PET_SEEN_DAYS * 86400 then keys[#keys + 1] = key end
+        -- Another hunter's pets on this account aren't yours to upgrade.
+        if key ~= activeKey and ns.PetIsMine(p) and p.seen and now - p.seen <= PET_SEEN_DAYS * 86400 then keys[#keys + 1] = key end
     end
     table.sort(keys)
     for _, key in ipairs(keys) do
         local p = BeastScoutDB.pets[key]
-        pets[#pets + 1] = { known = p.known or {}, name = p.name, family = p.family, level = p.level }
+        pets[#pets + 1] = { known = p.known or {}, name = p.name, family = p.family, level = p.level, key = key }
     end
     return pets
 end
@@ -1520,8 +1521,10 @@ end
 -- you've abandoned, say).
 local function SearchPets()
     local pets, keys = BeastScoutDB.pets or {}, {}
-    for key in pairs(pets) do keys[#keys + 1] = key end
-    table.sort(keys)
+    for key, p in pairs(pets) do
+        if ns.PetIsMine(p) then keys[#keys + 1] = key end -- not another hunter's on this account
+    end
+    table.sort(keys, function(a, b) return (pets[a].name or a) < (pets[b].name or b) end)
     if #keys == 0 then
         return { error = ns.T("no pets remembered yet. Summon each of your pets once.") }
     end
@@ -1724,7 +1727,7 @@ function ns.TrainOptions(pet, free)
             -- Growl, Great Stamina, Natural Armor, resistances: any pet can
             -- learn them, but only Beast Training says which ranks it has, so
             -- only for the pet that was out when it was last open.
-            fits = trainer.pet ~= nil and trainer.pet == ns.PetKey(pet.name, pet.family)
+            fits = trainer.pet ~= nil and trainer.pet == (pet.key or ns.PetKey(pet.name, pet.family))
             for rank, seen in pairs(ranks) do
                 if seen.state == "used" then has = math.max(has, rank) end
             end
