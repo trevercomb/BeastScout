@@ -141,6 +141,11 @@ def main():
         [fa6, fa6, fa5, fa5, bare])[4]["teaches"] == [("Cower", 2)]
     stray = build_bestiary.fill_missing_passive([fa6, fa6, fa6, fa6, fa5, bare])
     checks["missed passive: one stray rank doesn't stop it"] = stray[5]["teaches"] == [("Cower", 2), ("Faster Attack", 6)]         and stray[4]["teaches"] == [("Cower", 2), ("Faster Attack", 5)]
+    slow = lion([("Cower", 2), ("Slower Attack", 2)], speed=2.5)
+    kept = build_bestiary.fill_missing_passive([slow, slow, bare, bare, bare])
+    checks["missed passive: not when more tames list none"] = kept[2]["teaches"] == [("Cower", 2)] and kept[2]["speed"] == 2.0
+    outvoted = build_bestiary.fill_missing_passive([slow, slow, bare, bare, bare], [True, True, True, False, False])
+    checks["missed passive: relays don't vote against it"] = ("Slower Attack", 2) in outvoted[2]["teaches"]
     checks["missed passive: relays don't vouch"] =         build_bestiary.fill_missing_passive([fa6, fa6, bare], [True, False, True])[2]["teaches"] == [("Cower", 2)]
 
     failed = [name for name, ok in checks.items() if not ok]

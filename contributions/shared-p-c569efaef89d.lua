@@ -2,6 +2,7 @@
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-c569efaef89d
     [154] = { name="Greater Fleshripper", family="Carrion Bird", levelMin=16, levelMax=17, speed=2, speedSource="tame", teaches={ {"Demoralizing Screech", 1} }, teachesSource="tame", spots={ {"Westfall", 61.02, 54.09} }, zones={ "Westfall" } },
+    [682] = { name="Stranglethorn Tiger", family="Cat", levelMin=32, levelMax=33, speed=1.3, speedSource="tame", teaches={ {"Dash", 1}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 34.26, 13.32} }, zones={ "Stranglethorn Vale" } },
     [1997] = { name="Strigid Hunter", family="Bird of Prey", levelMin=8, levelMax=9, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Teldrassil", 40.57, 31.6} }, zones={ "Teldrassil" } },
     [2000] = { name="Webwood Silkspinner", family="Spider", levelMin=8, levelMax=9, speed=2, speedSource="tame", teaches={ {"Bite", 2} }, teachesSource="tame", spots={ {"Teldrassil", 40.52, 33.21} }, zones={ "Teldrassil" } },
     [2033] = { name="Elder Nightsaber", family="Cat", levelMin=8, levelMax=9, speed=1.4, speedSource="tame", teaches={ {"Faster Attack", 4} }, teachesSource="tame", spots={ {"Teldrassil", 38.67, 34.25} }, zones={ "Teldrassil" } },

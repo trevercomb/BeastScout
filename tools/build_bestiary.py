@@ -179,19 +179,25 @@ def fill_missing_passive(beasts, counted=None):
     stray Faster Attack V among four VIs mustn't stop it): the passive was missed (some translated
     clients' names for a rank didn't match, see FindPassiveByIcon in
     Collect.lua), and a passive can't be read by mistake, so those tames get
-    it, with its speed. counted says which reports may vouch for a passive
+    it, with its speed. Not when more tames list none than vouch for it: that
+    many misses is less likely than the beast having none (Ice Claw Bear: four
+    without, two with Slower Attack II, and a pet timed at 2.0). A tame's speed
+    can't settle it, as it's worked out from the passive that was read.
+    counted says which reports may vouch for a passive, or against it
     (first-hand ones); by default all. Returns a new list."""
     counted = list(counted) if counted is not None else [True] * len(beasts)
-    votes = Counter()
+    votes, plain = Counter(), 0
     for b, ok in zip(beasts, counted):
         if ok and b.get("teachesSource") == "tame":
-            for name, rank in b.get("teaches") or []:
-                if name in PASSIVES:
-                    votes[(name, rank)] += 1
+            passives = [t for t in b.get("teaches") or [] if t[0] in PASSIVES]
+            for name, rank in passives:
+                votes[(name, rank)] += 1
+            if b.get("teaches") and not passives:
+                plain += 1
     if not votes:
         return list(beasts)
     (name, rank), n = votes.most_common(1)[0]
-    if n < 2 or n <= sum(votes.values()) - n:
+    if n < 2 or n <= sum(votes.values()) - n or plain > n:
         return list(beasts)
     speed = faster_attack_speeds().get(rank) if name == "Faster Attack" else None
     out = []

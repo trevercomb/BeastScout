@@ -7,6 +7,7 @@
     [2235] = { name="Reef Crawler", family="Crab", levelMin=15, levelMax=17, teaches={ {"Pinch", 1} }, teachesSource="lore", spots={ {"Darkshore", 36.43, 77.57} }, zones={ "Darkshore" } },
     [2236] = { name="Raging Reef Crawler", family="Crab", levelMin=20, levelMax=21, teaches={ {"Pinch", 1} }, teachesSource="lore", spots={ {"Darkshore", 55.97, 17.63} }, zones={ "Darkshore" } },
     [2321] = { name="Foreststrider Fledgling", family="Tallstrider", levelMin=12, levelMax=13, teaches={ {"Cower", 1} }, teachesSource="lore", spots={ {"Darkshore", 38.82, 64.6} }, zones={ "Darkshore" } },
+    [2322] = { name="Foreststrider", family="Tallstrider", levelMin=14, levelMax=16, teaches={ {"Dust Cloud", 1} }, teachesSource="lore", spots={ {"Darkshore", 41.31, 75.25} }, zones={ "Darkshore" } },
     [2348] = { name="Elder Moss Creeper", family="Spider", levelMin=26, levelMax=27, speed=2, speedSource="tame", teaches={ {"Bite", 4} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 56.57, 54.36} }, zones={ "Hillsbrad Foothills" } },
     [2385] = { name="Feral Mountain Lion", family="Cat", levelMin=28, levelMax=28, speed=1.2, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 6} }, teachesSource="tame", spots={ {"Hillsbrad Foothills", 57.79, 59.93} }, zones={ "Hillsbrad Foothills" } },
     [2406] = { name="Mountain Lion", family="Cat", levelMin=32, levelMax=33, speed=1.4, speedSource="tame", teaches={ {"Faster Attack", 4}, {"Prowl", 1} }, teachesSource="tame", spots={ {"Alterac Mountains", 45.51, 79.3} }, zones={ "Alterac Mountains" } },

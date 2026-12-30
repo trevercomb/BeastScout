@@ -19,4 +19,3 @@
     [254588] = { name="Windsong Crawler", family="Crab", levelMin=8, levelMax=9, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Zephras Isle", 54.9, 57.17} }, zones={ "Zephras Isle" } },
     [274300] = { name="Coldrasp", family="Wolf", levelMin=12, levelMax=12, speed=1.5, speedSource="tame", teaches={ {"Faster Attack", 3}, {"Furious Howl", 1} }, teachesSource="tame", spots={ {"Tirisfal Glades", 16.17, 67.92} }, zones={ "Tirisfal Glades" } },
     [276111] = { name="Ghostfang", family="Cat", levelMin=10, levelMax=10, speed=2, speedSource="tame", teaches={ {"Claw", 2} }, teachesSource="tame", spots={ {"Dun Morogh", 74.87, 61.67} }, zones={ "Dun Morogh" } },
-    [277882] = { name="Foothills Duskbat", family="Bat", levelMin=12, levelMax=13, speed=2, speedSource="tame", teaches={ {"Sonic Blast", 1} }, teachesSource="tame", spots={ {"Silverpine Forest", 61.24, 11.12} }, zones={ "Silverpine Forest" } }, -- passed on
