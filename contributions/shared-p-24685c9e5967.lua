@@ -3,6 +3,7 @@
 -- author: p-24685c9e5967
     [681] = { name="Tigre joven de Tuercespina", family="Cat", levelMin=30, levelMax=31, speed=1.3, speedSource="tame", teaches={ {"Cower", 3}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Stranglethorn Vale", 32.48, 9.55} }, zones={ "Stranglethorn Vale" } },
     [833] = { name="Coyote líder", family="Wolf", levelMin=11, levelMax=12, speed=2, speedSource="tame", teaches={ {"Bite", 2}, {"Furious Howl", 1} }, teachesSource="tame", spots={ {"Westfall", 62.53, 45.21} }, zones={ "Westfall" } },
+    [858] = { name="Hilapenas", family="Spider", levelMin=36, levelMax=37, speed=2, speedSource="tame", teaches={ {"Web", 3} }, teachesSource="tame", spots={ {"Swamp of Sorrows", 19.15, 52.25} }, zones={ "Swamp of Sorrows" } },
     [930] = { name="Prole de viuda negra", family="Spider", levelMin=24, levelMax=25, speed=2, speedSource="tame", teaches={ {"Web", 2} }, teachesSource="tame", spots={ {"Duskwood", 80.26, 55.18} }, zones={ "Duskwood" } },
     [1112] = { name="Viuda sanguijuela", family="Spider", levelMin=24, levelMax=24, speed=2, speedSource="tame", teaches={ {"Bite", 4} }, teachesSource="tame", spots={ {"Wetlands", 46.72, 65.66} }, zones={ "Wetlands" } },
     [1258] = { name="Mastín devastador negro", family="Wolf", levelMin=26, levelMax=26, speed=2, speedSource="tame", teaches={ {"Bite", 4}, {"Furious Howl", 2} }, teachesSource="tame", spots={ {"Duskwood", 73.42, 41.73} }, zones={ "Duskwood" } },
@@ -20,4 +21,6 @@
     [4696] = { name="Sacudidor Scorpashi", family="Scorpid", levelMin=30, levelMax=31, speed=2, speedSource="tame", teaches={ {"Claw", 4}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 67.33, 16.08} }, zones={ "Desolace" } },
     [4697] = { name="Azotador Scorpashi", family="Scorpid", levelMin=34, levelMax=35, speed=2, speedSource="tame", teaches={ {"Claw", 5}, {"Scorpid Poison", 2} }, teachesSource="tame", spots={ {"Desolace", 70.19, 58.18} }, zones={ "Desolace" } },
     [4724] = { name="Zancarena", family="Tallstrider", levelMin=30, levelMax=31, speed=2, speedSource="tame", teaches={ {"Dash", 1}, {"Dust Cloud", 2} }, teachesSource="tame", spots={ {"Desolace", 38.83, 39.93} }, zones={ "Desolace" } },
+    [5268] = { name="Oso Cueracero", family="Bear", levelMin=41, levelMax=42, speed=2, speedSource="tame", teaches={ {"Claw", 6}, {"Swipe", 3} }, teachesSource="tame", spots={ {"Feralas", 87.43, 44.56} }, zones={ "Feralas" } },
+    [5286] = { name="Corredor Dientelargo", family="Wolf", levelMin=40, levelMax=41, speed=2, speedSource="tame", teaches={ {"Bite", 6}, {"Dash", 2}, {"Furious Howl", 3} }, teachesSource="tame", spots={ {"Feralas", 85.32, 45.64} }, zones={ "Feralas" } },
     [271334] = { name="Garrapútrea enajenado", family="Bear", levelMin=25, levelMax=26, speed=2, speedSource="tame", teaches={ {"Swipe", 2} }, teachesSource="tame", spots={ {"Wetlands", 62.09, 38.01} }, zones={ "Wetlands" } },

@@ -419,26 +419,59 @@ def food_line(key, rec):
     return f'    {{ author={lua_str(author)}, item={item}, yes="{yes}", no="{no}" }},'
 
 
+def fit_food(recs):
+    """The kinds that fit every report: in all that ate it, in none that
+    refused it. None when no pet ate it, empty when the reports clash."""
+    yes, no = None, set()
+    for rec in recs:
+        if rec["yes"]:
+            yes = set(rec["yes"]) if yes is None else yes & rec["yes"]
+        no |= rec["no"]
+    return None if yes is None else yes - no
+
+
+def without_odd_one_out(by_author):
+    """Reports that clash only because of one player: (that player, the kinds
+    without them), else (None, None). Exactly one player must be to blame,
+    with at least two others whose pets ate it. Never your own pets."""
+    fits = []
+    for odd in by_author:
+        rest = [rec for author, rec in by_author.items() if author != odd]
+        if odd != "maintainer" and sum(1 for rec in rest if rec["yes"]) >= 2:
+            left = fit_food(rest)
+            if left:
+                fits.append((odd, left))
+    return fits[0] if len(fits) == 1 else (None, None)
+
+
 def combine_food(records):
     """Each food's kinds from everyone's pets: in every diet that ate it, in
     none that refused it. A food needs your own pets' word or two players'
-    before it's bundled; foods whose reports don't fit together are held back.
+    before it's bundled; foods whose reports don't fit together are held back,
+    unless a single player is the only reason they don't. A player to blame
+    for two foods or more isn't believed on any: one called all their food
+    fruit, which held back four foods dozens agreed on and quietly turned a
+    "fruit or fungus" into fruit.
     Returns ({itemID: [kinds]}, [held itemIDs])."""
     by_item = {}
     for (author, item), rec in records.items():
         by_item.setdefault(item, {})[author] = rec
+    blamed = Counter()
+    for by_author in by_item.values():
+        left = fit_food(by_author.values())
+        if left is not None and not left:
+            blamed[without_odd_one_out(by_author)[0]] += 1
+    wrong = {author for author, n in blamed.items() if author and n >= 2}
+    by_item = {item: {a: rec for a, rec in by_author.items() if a not in wrong}
+               for item, by_author in by_item.items()}
     kinds, held = {}, []
     for item, by_author in by_item.items():
         if "maintainer" not in by_author and len(by_author) < 2:
             continue
-        yes, no = None, set()
-        for rec in by_author.values():
-            if rec["yes"]:
-                yes = set(rec["yes"]) if yes is None else yes & rec["yes"]
-            no |= rec["no"]
-        if yes is None:
+        left = fit_food(by_author.values())
+        if left is None:
             continue
-        left = yes - no
+        left = left or without_odd_one_out(by_author)[1]
         if left:
             kinds[item] = sorted(left)
         else:

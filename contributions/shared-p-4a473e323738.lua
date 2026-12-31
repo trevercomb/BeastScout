@@ -2,6 +2,7 @@
 -- Only beasts at least two players agreed on. Kept until that player reports again.
 -- author: p-4a473e323738
     [118] = { name="Prowler", family="Wolf", levelMin=9, levelMax=10, speed=1.5, speedSource="tame", teaches={ {"Bite", 2}, {"Faster Attack", 3} }, teachesSource="tame", spots={ {"Elwynn Forest", 74.91, 37.87} }, zones={ "Elwynn Forest" } },
+    [1553] = { name="Greater Duskbat", family="Bat", levelMin=6, levelMax=7, speed=2, speedSource="tame", teaches={ {"Cower", 1} }, teachesSource="tame", spots={ {"Tirisfal Glades", 64.31, 55.82} }, zones={ "Tirisfal Glades" } }, -- passed on
     [1809] = { name="Carrion Vulture", family="Carrion Bird", levelMin=50, levelMax=52, speed=2, speedSource="tame", teaches={ {"Demoralizing Screech", 3}, {"Dive", 3} }, teachesSource="tame", spots={ {"Western Plaguelands", 31.68, 55.76} }, zones={ "Western Plaguelands" } }, -- passed on
     [3100] = { name="Elder Mottled Boar", family="Boar", levelMin=8, levelMax=9, speed=2, speedSource="tame", teaches={ {"Charge", 1} }, teachesSource="tame", spots={ {"Durotar", 58.81, 26.24} }, zones={ "Durotar" } }, -- passed on
     [3121] = { name="Durotar Tiger", family="Cat", levelMin=7, levelMax=8, speed=1.3, speedSource="tame", teaches={ {"Cower", 1}, {"Faster Attack", 5} }, teachesSource="tame", spots={ {"Durotar", 60.71, 88.19} }, zones={ "Durotar" } },

@@ -148,6 +148,28 @@ def main():
     checks["missed passive: relays don't vote against it"] = ("Slower Attack", 2) in outvoted[2]["teaches"]
     checks["missed passive: relays don't vouch"] =         build_bestiary.fill_missing_passive([fa6, fa6, bare], [True, False, True])[2]["teaches"] == [("Cower", 2)]
 
+    # One player whose reports clash with everyone else's doesn't hold a food back.
+    def ate(*yes, no=()):
+        return {"yes": set(yes), "no": set(no)}
+    def food(**reports):
+        return build_bestiary.combine_food({(who, 1): rec for who, rec in reports.items()})
+    checks["food: one odd player is left out"] = \
+        food(a=ate("Meat"), b=ate("Meat", "Fish"), c=ate("Fruit")) == ({1: ["Meat"]}, [])
+    checks["food: two players who disagree hold it back"] = food(a=ate("Meat"), b=ate("Fruit")) == ({}, [1])
+    checks["food: two against two hold it back"] = \
+        food(a=ate("Meat"), b=ate("Meat"), c=ate("Fruit"), d=ate("Fruit")) == ({}, [1])
+    checks["food: not clear who is wrong holds it back"] = \
+        food(a=ate("Meat", "Fish"), b=ate("Fish", "Fruit"), c=ate("Meat", "Fruit")) == ({}, [1])
+    checks["food: one odd refusal is left out"] = \
+        food(a=ate("Meat"), b=ate("Meat"), c=ate("Fish", no=["Meat"])) == ({1: ["Meat"]}, [])
+    many = {("ok1", i): ate("Meat") for i in (1, 2)} | {("ok2", i): ate("Meat") for i in (1, 2)} \
+        | {("bad", i): ate("Fruit") for i in (1, 2, 3)} \
+        | {("ok1", 3): ate("Fruit", "Fungus"), ("ok2", 3): ate("Fruit", "Fungus")}
+    checks["food: a player wrong twice isn't believed anywhere"] = \
+        build_bestiary.combine_food(many) == ({1: ["Meat"], 2: ["Meat"], 3: ["Fruit", "Fungus"]}, [])
+    checks["food: your own pets are never left out"] = \
+        food(maintainer=ate("Fruit"), a=ate("Meat"), b=ate("Meat")) == ({}, [1])
+
     failed = [name for name, ok in checks.items() if not ok]
     for name, ok in checks.items():
         print(("ok   " if ok else "FAIL ") + name)

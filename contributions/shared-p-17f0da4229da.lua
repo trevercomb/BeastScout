@@ -11,3 +11,4 @@
     [3825] = { name="Ghostpaw Alpha", family="Wolf", levelMin=27, levelMax=28, speed=1.3, speedSource="tame", teaches={ {"Bite", 4}, {"Faster Attack", 5}, {"Furious Howl", 2} }, teachesSource="tame", spots={ {"Ashenvale", 66.99, 70.44} }, zones={ "Ashenvale" } },
     [4724] = { name="Sandstrider", family="Tallstrider", levelMin=31, levelMax=31, speed=2, speedSource="tame", teaches={ {"Dash", 1}, {"Dust Cloud", 2} }, teachesSource="tame", spots={ {"Desolace", 39.34, 31.74} }, zones={ "Desolace" } },
     [5422] = { name="Scorpid Hunter", family="Scorpid", levelMin=40, levelMax=41, speed=2, speedSource="tame", teaches={ {"Claw", 6}, {"Scorpid Poison", 3} }, teachesSource="tame", spots={ {"Tanaris", 50.51, 31.83} }, zones={ "Tanaris" } },
+    [5425] = { name="Starving Blisterpaw", family="Hyena", levelMin=41, levelMax=42, speed=2, speedSource="tame", teaches={ {"Dash", 2} }, teachesSource="tame", spots={ {"Tanaris", 50.9, 32.89} }, zones={ "Tanaris" } },
