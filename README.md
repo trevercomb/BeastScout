@@ -113,7 +113,7 @@ Everyone running BeastScout shares automatically, guild or not, through hidden a
 - Shared data beats your own record only when at least two players saw it themselves.
 - Saved shared data stays small: up to 2000 beasts (the least recently heard goes first), and a report nobody has sent for a year is dropped.
 - Addon messages carry your character name like any chat, so BeastScout can count one report per player. `/beastscout sharing` turns it off and leaves the channel.
-- If the channel can't be joined, BeastScout shares with your guild and group instead.
+- If the channel can't be joined, BeastScout shares with your guild and group instead. It joins only once General has channel 1, so your channel numbers stay as they are; `/beastscout help` says when it's waiting.
 
 ## Share your observations
 

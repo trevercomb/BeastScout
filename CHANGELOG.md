@@ -1,5 +1,15 @@
 # BeastScout changelog
 
+## 0.14.20
+
+- BeastScout's sharing channel no longer takes channel 1 from General, fixed by cscoder69. It waits for General to join first, and if General takes too long, it shares with your guild and group and tries again when you change zones. /beastscout help says when it's waiting.
+- Corrected: Ice Claw Bear is a 2.0 bear with Claw 1. It was listed at 2.5 with Slower Attack 2.
+- New from players' tames, and not in the Handbook: Giant Moonstrider in Moonglade (Bite 8, Dust Cloud 5: speed 2.0), plus Tendon Rip 3 from Blisterpaw Hyena (with Dash 2) and Savage Rend 3 from Highland Fleshstalker.
+- Confirmed by players' tames, just as the Handbook says: Duskstalker (Faster Attack 4: a 1.4 cat), Vile Sting (Claw 5, Scorpid Poison 2), Elder Crag Coyote (Dash 1, Furious Howl 2), Blackrock Worg (Dash 3), Lupos (Bite 3), Pygmy Surf Crawler (Claw 1) and Humar the Pridelord (Faster Attack 5), and the 2.0 speeds of Sunscale Scytheclaw and Wetlands Crocolisk. Sorrow Spinner's 2.0 is confirmed too, and it teaches Web 3. More players confirmed 118 other beasts.
+- New spawn points: Mirrorscale, Groddoc Ape and Rabid Forest Wolf in Feralas; Skullsplitter Panther, Silverback Patriarch and Enraged Silverback Gorilla in Stranglethorn Vale; Scorpid Tail Lasher, Scorpid Dunestalker and Scorpid Duneburrower in Tanaris; Felpaw Scavenger and Angerclaw Grizzly in Felwood; Vilebranch Wolf Pup and Witherbark Broodguard in The Hinterlands; and Timberweb Recluse in Azshara.
+- More food kinds shared by players: 123 foods bundled, 80 of them pinned to one kind.
+- Hunters like you have now shared skills and speeds for 299 beasts (32 the Handbook never had), plus spawn points for 84 more.
+
 ## 0.14.19
 
 - The list of upgrades you get when you arrive in a zone can now open in a small window instead of chat, built by cscoder69. Each beast has a Go button for a waypoint, and you can drag the window where you like. Pick chat, window or off under "Zone upgrades on arrival" in the settings, or type /beastscout zone window.
