@@ -1383,6 +1383,7 @@ function ns.OnCollectEvent(event, ...)
         C_Timer.After(0.3, function() pcall(ns.ReadMerchant) end)
     elseif event == "ZONE_CHANGED_NEW_AREA" then
         C_Timer.After(2, function() pcall(ns.AnnounceZoneUpgrades) end)
+        C_Timer.After(5, function() pcall(ns.RetryShareChannel) end)
     elseif event == "PLAYER_REGEN_ENABLED" or event == "UNIT_LEVEL" then
         pcall(ns.MeasurePet)
         pcall(ns.RememberPet)

@@ -355,6 +355,8 @@ ns.LOCALES.ptBR = {
     -- Share.lua
     ["Sharing: off (/beastscout sharing turns it on)."] = "Compartilhamento: desligado (/beastscout sharing liga).",
     ["channel %s. %s"] = "canal %s. %s",
+    ["not in the BeastScoutData channel: General didn't take channel /1 within 5 minutes (joining it would have taken General's number), so guild and group only; it tries again when you change zones"] = "fora do canal BeastScoutData: o Geral não ocupou o canal /1 em 5 minutos (entrar teria tomado o número do Geral), então só guilda e grupo; tenta de novo quando você troca de zona",
+    ["waiting for General to take channel /1 before joining BeastScoutData (so General keeps its number), so guild and group only for now; if you left General on purpose, join it again (/join General) or turn sharing off"] = "esperando o Geral ocupar o canal /1 antes de entrar no BeastScoutData (para o Geral manter o número), então por enquanto só guilda e grupo; se você saiu do Geral de propósito, entre de novo (/join Geral) ou desligue o compartilhamento",
     ["not in the BeastScoutData channel yet (it's joined 20s after login), so guild and group only"] = "ainda fora do canal BeastScoutData (entra 20s depois do login), então só guilda e grupo",
     [" Virtual realm right now: %s; live sharing reaches players on the same one."] = " Reino virtual agora: %s; o compartilhamento ao vivo alcança jogadores no mesmo reino.",
     ["Sharing: on, %s. Heard from %s BeastScout players this hour; %s beasts shared with you."] = "Compartilhamento: ligado, %s. Recebido de %s jogadores do BeastScout nesta hora; %s feras compartilhadas com você.",
